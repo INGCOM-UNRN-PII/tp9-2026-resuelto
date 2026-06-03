@@ -91,7 +91,55 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
         return resultado;
     }
 
-    ///  Comparación natural por email
+    public String obtenerEmail() {
+        return this.email;
+    }
+
+    /**
+     * Retorna el nombre del contacto.
+     *
+     * @return el nombre del contacto.
+     */
+    public String obtenerNombre() {
+        return this.nombre;
+    }
+
+    /**
+     * Retorna el apellido del contacto.
+     *
+     * @return el apellido del contacto.
+     */
+    public String obtenerApellido() {
+        return this.apellido;
+    }
+
+    /**
+     * Retorna la fecha de nacimiento del contacto.
+     *
+     * @return la fecha de nacimiento.
+     */
+    public LocalDate obtenerFechaNacimiento() {
+        return this.fechaNacimiento;
+    }
+
+    /**
+     * Retorna la fecha del último contacto.
+     *
+     * @return la fecha del último contacto registrado.
+     */
+    public LocalDate obtenerFechaUltimoContacto() {
+        return this.fechaUltimoContacto;
+    }
+
+    /**
+     * Compara este contacto con otro utilizando el email como clave natural.
+     *
+     * <p>La comparación se realiza lexicográficamente sobre los valores de email.
+     * Esta es la comparación natural de Contacto.</p>
+     *
+     * @param otro el contacto a comparar.
+     * @return negativo si este email es menor, cero si son iguales, positivo si es mayor.
+     */
     @Override
     public int compareTo(Contacto otro) {
         return this.email.compareTo(otro.email);
@@ -115,9 +163,22 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
     }
 
 
-    //TODO: Crear los otros comparators por los demás campos
+    /**
+     * Crea un comparador que ordena contactos por email en orden natural.
+     *
+     * <p>Utiliza comparación lexicográfica de las direcciones de email.</p>
+     *
+     * @return un Comparator que ordena por email ascendentemente.
+     */
     public static Comparator<Contacto> porEmail() {
         return new Comparator<Contacto>() {
+            /**
+             * Compara dos contactos por email.
+             *
+             * @param o1 primer contacto.
+             * @param o2 segundo contacto.
+             * @return el resultado de comparar lexicográficamente los emails.
+             */
             @Override
             public int compare(Contacto o1, Contacto o2) {
                 return o1.email.compareTo(o2.email);
@@ -125,13 +186,203 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
         };
     }
 
-    //TODO: Crear los otros filtrators por los demás campos.
+    /**
+     * Crea un comparador que ordena contactos por nombre.
+     *
+     * <p>Utiliza comparación lexicográfica del nombre de pila.</p>
+     *
+     * @return un Comparator que ordena por nombre ascendentemente.
+     */
+    public static Comparator<Contacto> porNombre() {
+        return new Comparator<Contacto>() {
+            /**
+             * Compara dos contactos por nombre.
+             *
+             * @param o1 primer contacto.
+             * @param o2 segundo contacto.
+             * @return el resultado de comparar lexicográficamente los nombres.
+             */
+            @Override
+            public int compare(Contacto o1, Contacto o2) {
+                return o1.nombre.compareTo(o2.nombre);
+            }
+        };
+    }
 
+    /**
+     * Crea un comparador que ordena contactos por apellido.
+     *
+     * <p>Utiliza comparación lexicográfica del apellido.</p>
+     *
+     * @return un Comparator que ordena por apellido ascendentemente.
+     */
+    public static Comparator<Contacto> porApellido() {
+        return new Comparator<Contacto>() {
+            /**
+             * Compara dos contactos por apellido.
+             *
+             * @param o1 primer contacto.
+             * @param o2 segundo contacto.
+             * @return el resultado de comparar lexicográficamente los apellidos.
+             */
+            @Override
+            public int compare(Contacto o1, Contacto o2) {
+                return o1.apellido.compareTo(o2.apellido);
+            }
+        };
+    }
+
+    /**
+     * Crea un comparador que ordena contactos por fecha de nacimiento.
+     *
+     * <p>Utiliza comparación cronológica de fechas, de más antigua a más reciente.</p>
+     *
+     * @return un Comparator que ordena por fecha de nacimiento ascendentemente.
+     */
+    public static Comparator<Contacto> porFechaNacimiento() {
+        return new Comparator<Contacto>() {
+            /**
+             * Compara dos contactos por fecha de nacimiento.
+             *
+             * @param o1 primer contacto.
+             * @param o2 segundo contacto.
+             * @return el resultado de comparar cronológicamente las fechas de nacimiento.
+             */
+            @Override
+            public int compare(Contacto o1, Contacto o2) {
+                return o1.fechaNacimiento.compareTo(o2.fechaNacimiento);
+            }
+        };
+    }
+
+    /**
+     * Crea un comparador que ordena contactos por fecha de último contacto.
+     *
+     * <p>Utiliza comparación cronológica de fechas, de más antigua a más reciente.</p>
+     *
+     * @return un Comparator que ordena por fecha de último contacto ascendentemente.
+     */
+    public static Comparator<Contacto> porFechaUltimoContacto() {
+        return new Comparator<Contacto>() {
+            /**
+             * Compara dos contactos por fecha de último contacto.
+             *
+             * @param o1 primer contacto.
+             * @param o2 segundo contacto.
+             * @return el resultado de comparar cronológicamente las fechas de último contacto.
+             */
+            @Override
+            public int compare(Contacto o1, Contacto o2) {
+                return o1.fechaUltimoContacto.compareTo(o2.fechaUltimoContacto);
+            }
+        };
+    }
+
+    /**
+     * Crea un filtrator que selecciona contactos cuyo email coincide exactamente.
+     *
+     * @param email el email a buscar.
+     * @return un Filtrator que retorna true para contactos con este email exacto.
+     */
     public Filtrator<Contacto> porEmail(String email) {
         return new Filtrator<Contacto>() {
+            /**
+             * Verifica si el contacto tiene el email especificado.
+             *
+             * @param elemento el contacto a evaluar.
+             * @return true si el email del contacto coincide exactamente.
+             */
             @Override
             public boolean cumple(Contacto elemento) {
                 return elemento.email.equals(email);
+            }
+        };
+    }
+
+    /**
+     * Crea un filtrator que selecciona contactos cuyo nombre contiene la cadena indicada.
+     *
+     * <p>La búsqueda no distingue entre mayúsculas y minúsculas.</p>
+     *
+     * @param nombre la cadena a buscar dentro del nombre.
+     * @return un Filtrator que retorna true para contactos cuyo nombre contiene la cadena.
+     */
+    public Filtrator<Contacto> porNombre(String nombre) {
+        return new Filtrator<Contacto>() {
+            /**
+             * Verifica si el nombre del contacto contiene la cadena de búsqueda.
+             *
+             * @param elemento el contacto a evaluar.
+             * @return true si el nombre contiene la cadena (sin distinción de mayúsculas).
+             */
+            @Override
+            public boolean cumple(Contacto elemento) {
+                return elemento.nombre.toLowerCase().contains(nombre.toLowerCase());
+            }
+        };
+    }
+
+    /**
+     * Crea un filtrator que selecciona contactos cuyo apellido contiene la cadena indicada.
+     *
+     * <p>La búsqueda no distingue entre mayúsculas y minúsculas.</p>
+     *
+     * @param apellido la cadena a buscar dentro del apellido.
+     * @return un Filtrator que retorna true para contactos cuyo apellido contiene la cadena.
+     */
+    public Filtrator<Contacto> porApellido(String apellido) {
+        return new Filtrator<Contacto>() {
+            /**
+             * Verifica si el apellido del contacto contiene la cadena de búsqueda.
+             *
+             * @param elemento el contacto a evaluar.
+             * @return true si el apellido contiene la cadena (sin distinción de mayúsculas).
+             */
+            @Override
+            public boolean cumple(Contacto elemento) {
+                return elemento.apellido.toLowerCase().contains(apellido.toLowerCase());
+            }
+        };
+    }
+
+    /**
+     * Crea un filtrator que selecciona contactos nacidos en la fecha especificada.
+     *
+     * @param fecha la fecha de nacimiento a buscar.
+     * @return un Filtrator que retorna true para contactos nacidos en esta fecha.
+     */
+    public Filtrator<Contacto> porFechaNacimiento(LocalDate fecha) {
+        return new Filtrator<Contacto>() {
+            /**
+             * Verifica si el contacto tiene la fecha de nacimiento especificada.
+             *
+             * @param elemento el contacto a evaluar.
+             * @return true si la fecha de nacimiento del contacto coincide exactamente.
+             */
+            @Override
+            public boolean cumple(Contacto elemento) {
+                return elemento.fechaNacimiento.equals(fecha);
+            }
+        };
+    }
+
+    /**
+     * Crea un filtrator que selecciona contactos con la fecha de último contacto especificada.
+     *
+     * @param fecha la fecha de último contacto a buscar.
+     * @return un Filtrator que retorna true para contactos con este último contacto.
+     */
+    public Filtrator<Contacto> porFechaUltimoContacto(LocalDate fecha) {
+        return new Filtrator<Contacto>() {
+            /**
+             * Verifica si el contacto tiene la fecha de último contacto especificada.
+             *
+             * @param elemento el contacto a evaluar.
+             * @return true si la fecha de último contacto del contacto coincide exactamente.
+             */
+            @Override
+            public boolean cumple(Contacto elemento) {
+                return elemento.fechaUltimoContacto.equals(fecha);
             }
         };
     }

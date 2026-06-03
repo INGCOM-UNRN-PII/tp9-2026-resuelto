@@ -3,7 +3,7 @@ package ar.unrn;
 import ar.unrn.agenda.modelo.Agenda;
 import ar.unrn.agenda.modelo.Contacto;
 import ar.unrn.agenda.modelo.Grupo;
-import ar.unrn.secuencias.interfaces.Indexable;
+import ar.unrn.secuencias.base.ArregloDinamico;
 import java.time.LocalDate;
 
 /**
@@ -28,13 +28,13 @@ public class AgendaApp {
         agenda.agregarContacto(carlos);
         
         System.out.println("Contactos ordenados por nombre:");
-        Indexable<Contacto> porNombre = agenda.listarContactosOrdenadosPorNombreApellido();
+        ArregloDinamico<Contacto> porNombre = agenda.listarContactosOrdenadosPorNombreApellido();
         for (Contacto c : porNombre) {
             System.out.println(" - " + c.toString());
         }
         
         System.out.println("Contactos ordenados por edad:");
-        Indexable<Contacto> porEdad = agenda.listarContactosOrdenadosPorFechaDeNacimiento();
+        ArregloDinamico<Contacto> porEdad = agenda.listarContactosOrdenadosPorFechaDeNacimiento();
         for (Contacto c : porEdad) {
             System.out.println(" - " + c.formatear("{nombre} {apellido} nació el {nacimiento}"));
         }

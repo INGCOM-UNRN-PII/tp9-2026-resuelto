@@ -317,18 +317,42 @@ public class ArregloDinamico<T> implements
         elementos = nuevoBuffer;
     }
 
+    /**
+     * Proporciona un iterador para recorrer secuencialmente los elementos almacenados.
+     *
+     * <p>El iterador retornado itera desde el primer elemento (índice 0) hasta
+     * el último elemento (índice largo() - 1) en orden secuencial.</p>
+     *
+     * @return un iterador sobre los elementos de la secuencia.
+     * @contract.post el iterador comienza en la primera posición lógica.
+     */
     @Override
     public Iterator<T> iterator(){
-        //TODO: COMPLETAR
         return new Iterator<T>() {
+            private int indice = 0;
+
+            /**
+             * Verifica si existen más elementos por recorrer.
+             *
+             * @return true si hay al menos un elemento más; false en caso contrario.
+             */
             @Override
             public boolean hasNext() {
-                return false;
+                return indice < largo;
             }
 
+            /**
+             * Obtiene el siguiente elemento en la secuencia y avanza la posición.
+             *
+             * @return el elemento en la posición actual antes de avanzar.
+             * @throws java.util.NoSuchElementException si no hay más elementos.
+             */
             @Override
             public T next() {
-                return null;
+                if (!hasNext()) {
+                    throw new java.util.NoSuchElementException("No hay más elementos");
+                }
+                return elementos[indice++];
             }
         };
     }
