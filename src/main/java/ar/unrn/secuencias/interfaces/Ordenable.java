@@ -24,5 +24,5 @@ public interface Ordenable<T> {
      * @contract.pre comparador != null
      * @contract.post el iterador comienza en el primer elemento del orden especificado.
      */
-    Iterator<T> ordenar(Comparator<T> comparador);
+    Iterator<T> ordenadoPor(Comparator<T> comparador);
 }

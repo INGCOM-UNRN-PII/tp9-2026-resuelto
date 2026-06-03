@@ -33,7 +33,7 @@ public class ArregloOrdenable<T> extends ArregloDinamico<T> implements Ordenable
      *                 y la secuencia original permanece sin modificaciones.
      */
     @Override
-    public Iterator<T> ordenar(Comparator<T> comparador) {
+    public Iterator<T> ordenadoPor(Comparator<T> comparador) {
         return new Iterator<T>() {
             /**
              * Indica qué elementos ya han sido visitados por el iterador.
