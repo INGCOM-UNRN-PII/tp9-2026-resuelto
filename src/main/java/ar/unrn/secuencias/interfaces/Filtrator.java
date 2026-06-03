@@ -1,4 +1,4 @@
-package ar.unrn.secuencias.filtrator;
+package ar.unrn.secuencias.interfaces;
 
 /**
  * Define un contrato para objetos que actúan como predicados ofiltros sobre

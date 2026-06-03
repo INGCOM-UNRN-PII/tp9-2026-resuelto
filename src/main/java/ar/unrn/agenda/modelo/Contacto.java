@@ -1,7 +1,7 @@
 package ar.unrn.agenda.modelo;
 
 import ar.unrn.agenda.excepciones.DatoInvalidoException;
-import ar.unrn.secuencias.filtrator.Filtrator;
+import ar.unrn.secuencias.interfaces.Filtrator;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -144,7 +144,7 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
     public static Contacto crearAleatorio() {
         return new Contacto(
                 "Prueba" + System.nanoTime(),
-                "Aleatoria",
+                "Aleatoria" + System.nanoTime(),
                 "test" + System.nanoTime() + "@test.com",
                 LocalDate.of(1990, 1, 1),
                 LocalDate.now()

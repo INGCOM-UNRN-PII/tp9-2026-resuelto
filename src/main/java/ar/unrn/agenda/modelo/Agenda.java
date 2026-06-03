@@ -1,6 +1,7 @@
 package ar.unrn.agenda.modelo;
 
 import ar.unrn.agenda.excepciones.ContactoDuplicadoException;
+import ar.unrn.secuencias.base.ArregloDinamico;
 import ar.unrn.secuencias.interfaces.Indexable;
 import ar.unrn.agenda.patrones.RepositorioContactos;
 import ar.unrn.agenda.patrones.AdaptadorArregloContactos;
@@ -10,23 +11,25 @@ import ar.unrn.agenda.patrones.OrdenadorPorApellidoNombre;
 import ar.unrn.agenda.patrones.OrdenadorPorFechaNacimiento;
 
 /**
+ *
+ * //TODO: Fix genera; cambio todo y aca tiene que cambiar completamente
  * Gestiona la colección de contactos aplicando los patrones especificados.
  */
 public class Agenda {
-    private final RepositorioContactos repositorio;
+    private final ArregloDinamico<ContactoComposite> repositorio;
     
     /**
      * Construye una agenda con un repositorio por defecto (Adapter).
      */
     public Agenda() {
-        this.repositorio = new AdaptadorArregloContactos();
+        this.repositorio = new ArregloDinamico<ContactoComposite>();
     }
     
     /**
      * Construye una agenda inyectando un repositorio específico.
      * @param repositorio el motor de almacenamiento
      */
-    public Agenda(RepositorioContactos repositorio) {
+    public Agenda(ArregloDinamico<ContactoComposite> repositorio) {
         this.repositorio = repositorio;
     }
     

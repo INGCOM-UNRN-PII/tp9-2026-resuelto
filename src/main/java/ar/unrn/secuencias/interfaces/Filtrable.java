@@ -1,7 +1,5 @@
 package ar.unrn.secuencias.interfaces;
 
-import ar.unrn.secuencias.filtrator.Filtrator;
-
 import java.util.Iterator;
 
 public interface Filtrable<T> {

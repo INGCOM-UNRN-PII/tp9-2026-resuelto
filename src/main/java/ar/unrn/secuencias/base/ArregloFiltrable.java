@@ -1,8 +1,7 @@
 package ar.unrn.secuencias.base;
 
-import ar.unrn.secuencias.filtrator.Filtrator;
+import ar.unrn.secuencias.interfaces.Filtrator;
 import ar.unrn.secuencias.interfaces.Filtrable;
-import ar.unrn.secuencias.interfaces.Indexable;
 
 import java.util.Iterator;
 

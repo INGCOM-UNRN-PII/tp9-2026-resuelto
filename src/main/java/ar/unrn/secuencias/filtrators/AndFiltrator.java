@@ -1,6 +1,7 @@
-package ar.unrn.secuencias.filtrator;
+package ar.unrn.secuencias.filtrators;
 
-import ar.unrn.arreglos.filtrator.Filtrator;
+
+import ar.unrn.secuencias.interfaces.Filtrator;
 
 /**
  * Un Filtrator que aplica la operación lógica AND sobre dos Filtrators.
