@@ -31,6 +31,8 @@ public interface Buscable<T> extends Indexable<T> {
      */
     boolean contiene(T elemento);
 
+    boolean contiene(Filtrator<T> criterio);
+
     /**
      * Localiza la primera ocurrencia del elemento.
      *
@@ -40,6 +42,8 @@ public interface Buscable<T> extends Indexable<T> {
      * @contract.post {@code result == -1 || obtener(result).equals(elemento)}
      */
     int indiceDe(T elemento);
+    int indiceDe(Filtrator<T> criterio);
+
 
     /**
      * Localiza la última ocurrencia del elemento.
@@ -50,4 +54,7 @@ public interface Buscable<T> extends Indexable<T> {
      * @contract.post {@code result == -1 || obtener(result).equals(elemento)}
      */
     int ultimoIndiceDe(T elemento);
+    int ultimoIndiceDe(Filtrator<T> criterio);
+
+    int coincidencias(Filtrator<T> criterio);
 }

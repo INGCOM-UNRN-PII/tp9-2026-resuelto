@@ -5,8 +5,10 @@ import ar.unrn.secuencias.excepciones.ElementoNuloException;
 import ar.unrn.secuencias.excepciones.IndiceFueraDeRangoException;
 import ar.unrn.secuencias.interfaces.Buscable;
 import ar.unrn.secuencias.interfaces.Expandable;
+import ar.unrn.secuencias.interfaces.Filtrator;
 import ar.unrn.secuencias.interfaces.Indexable;
 
+import java.util.Arrays;
 import java.util.Iterator;
 import java.util.Objects;
 
@@ -22,7 +24,6 @@ import java.util.Objects;
  */
 public class ArregloDinamico<T> implements
         Expandable<T>,
-        Iterable<T>,
         Buscable<T> {
 
     /**
@@ -78,6 +79,12 @@ public class ArregloDinamico<T> implements
      */
     public ArregloDinamico(ArregloDinamico<T> origen) {
         this((Indexable<T>) origen);
+    }
+
+    public ArregloDinamico(T[] elementos){
+        Objects.requireNonNull(elementos, "El elementos no puede ser nulo.");
+        this.elementos = Arrays.copyOf(elementos, elementos.length);
+        this.largo = elementos.length;
     }
 
     /**
@@ -208,6 +215,14 @@ public class ArregloDinamico<T> implements
         return indiceDe(elemento) >= 0;
     }
 
+    @Override
+    public boolean contiene(Filtrator<T> criterio) {
+        if (indiceDe(criterio) == -1) {
+            return false;
+        }
+        return true;
+    }
+
     /**
      * Devuelve el primer índice del elemento.
      *
@@ -221,6 +236,16 @@ public class ArregloDinamico<T> implements
         validarNoNulo(elemento);
         for (int indice = 0; indice < largo; indice++) {
             if (Objects.equals(elementos[indice], elemento)) {
+                return indice;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public int indiceDe(Filtrator<T> criterio) {
+        for (int indice = 0; indice < largo; indice++) {
+            if (criterio.cumple(elementos[indice])) {
                 return indice;
             }
         }
@@ -244,6 +269,27 @@ public class ArregloDinamico<T> implements
             }
         }
         return -1;
+    }
+
+    @Override
+    public int ultimoIndiceDe(Filtrator<T> criterio) {
+        for (int indice = largo - 1; indice >= 0; indice--) {
+            if (criterio.cumple(elementos[indice])) {
+                return indice;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public int coincidencias(Filtrator<T> criterio) {
+        int veces = 0;
+        for (int indice = largo - 1; indice >= 0; indice--) {
+            if (criterio.cumple(elementos[indice])) {
+                veces = veces + 1;
+            }
+        }
+        return veces;
     }
 
     /**

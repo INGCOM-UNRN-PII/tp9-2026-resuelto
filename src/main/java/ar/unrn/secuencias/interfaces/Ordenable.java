@@ -14,7 +14,7 @@ import java.util.Iterator;
 public interface Ordenable<T> {
 
     /**
-     * Retorna un iterador que itera sobre los elementos en orden según el comparador.
+     * Retorna un Iterable que itera sobre los elementos en orden según el comparador.
      *
      * <p>La iteración respeta el orden definido por el comparador sin alterar
      * la estructura de datos original. El iterador es una vista de solo lectura.</p>
@@ -24,5 +24,5 @@ public interface Ordenable<T> {
      * @contract.pre comparador != null
      * @contract.post el iterador comienza en el primer elemento del orden especificado.
      */
-    Iterator<T> ordenadoPor(Comparator<T> comparador);
+    Iterable<T> ordenadoPor(Comparator<T> comparador);
 }
