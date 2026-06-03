@@ -5,7 +5,9 @@ import ar.unrn.secuencias.interfaces.Filtrator;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.time.ZoneId;
 import java.util.Comparator;
+import java.util.Locale;
 import java.util.Objects;
 
 /**
@@ -277,7 +279,7 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
              */
             @Override
             public boolean cumple(Contacto elemento) {
-                return elemento.nombre.toLowerCase().contains(nombre.toLowerCase());
+                return elemento.nombre.toLowerCase(Locale.ROOT).contains(nombre.toLowerCase(Locale.ROOT));
             }
         };
     }
@@ -300,7 +302,7 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
              */
             @Override
             public boolean cumple(Contacto elemento) {
-                return elemento.apellido.toLowerCase().contains(apellido.toLowerCase());
+                return elemento.apellido.toLowerCase(Locale.ROOT).contains(apellido.toLowerCase(Locale.ROOT));
             }
         };
     }
@@ -358,7 +360,7 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
                 "Aleatoria" + System.nanoTime(),
                 "test" + System.nanoTime() + "@test.com",
                 LocalDate.of(1990, 1, 1),
-                LocalDate.now()
+                LocalDate.now(ZoneId.systemDefault())
         );
     }
 }
