@@ -1,7 +1,6 @@
 package ar.unrn.secuencias.interfaces;
 
 import java.util.Comparator;
-import java.util.Iterator;
 
 /**
  * Define un contrato para secuencias que pueden ser iteradas en orden según un comparador.
