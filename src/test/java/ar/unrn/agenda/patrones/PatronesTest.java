@@ -9,6 +9,7 @@ import ar.unrn.agenda.patrones.factory.AgendaFactory;
 import ar.unrn.agenda.patrones.observer.ConsoleLoggerObserver;
 import ar.unrn.agenda.patrones.strategy.BusquedaEmailStrategy;
 import ar.unrn.agenda.patrones.visitor.ReporteTextoVisitor;
+import ar.unrn.secuencias.base.ArregloDinamico;
 import ar.unrn.secuencias.base.decorator.OrdenableDecorator;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -24,7 +25,7 @@ public class PatronesTest {
     @Test
     @DisplayName("Adapter: Repositorio desacopla el motor")
     void testAdapter() {
-        OrdenableDecorator<Contacto> motor = new OrdenableDecorator<>();
+        OrdenableDecorator<Contacto> motor = new OrdenableDecorator<>(new ArregloDinamico<>());
         RepositorioAdapter<Contacto> adapter = new RepositorioAdapter<>(motor);
         Agenda agenda = new Agenda(adapter);
         

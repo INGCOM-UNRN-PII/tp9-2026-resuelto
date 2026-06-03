@@ -4,6 +4,7 @@ import ar.unrn.agenda.excepciones.ContactoDuplicadoException;
 import ar.unrn.agenda.patrones.adapter.Repositorio;
 import ar.unrn.agenda.patrones.adapter.RepositorioAdapter;
 import ar.unrn.agenda.patrones.observer.AgendaObserver;
+import ar.unrn.agenda.patrones.strategy.BusquedaStrategy;
 import ar.unrn.agenda.patrones.visitor.AgendaVisitor;
 import ar.unrn.secuencias.base.ArregloDinamico;
 import ar.unrn.secuencias.base.decorator.FiltrableDecorador;
@@ -136,6 +137,18 @@ public class Agenda implements Iterable<Contacto> {
          }
          return null;
      }
+
+    /**
+     * Realiza una búsqueda delegando en una estrategia específica.
+     * Implementa el patrón Strategy.
+     *
+     * @param termino término de búsqueda.
+     * @param estrategia la estrategia de búsqueda a aplicar.
+     * @return los resultados de la búsqueda.
+     */
+    public Iterable<Contacto> buscar(String termino, BusquedaStrategy estrategia) {
+        return buscar(estrategia.crearCriterio(termino));
+    }
 
     /**
      * Realiza una búsqueda delegando en una estrategia específica.

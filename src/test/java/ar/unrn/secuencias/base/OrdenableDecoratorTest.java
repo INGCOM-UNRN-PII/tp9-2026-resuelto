@@ -15,10 +15,12 @@ public class OrdenableDecoratorTest {
     @Test
     @DisplayName("Iterar elementos en orden ascendente")
     void iterarOrdenAscendente() {
-        OrdenableDecorator<Integer> arreglo = new OrdenableDecorator<>();
-        arreglo.agregar(30);
-        arreglo.agregar(10);
-        arreglo.agregar(20);
+        ArregloDinamico<Integer> motor = new ArregloDinamico<>();
+        motor.agregar(30);
+        motor.agregar(10);
+        motor.agregar(20);
+
+        OrdenableDecorator<Integer> arreglo = new OrdenableDecorator<>(motor);
 
         Iterable<Integer> ordenado = arreglo.ordenadoPor(Comparator.naturalOrder());
         Iterator<Integer> it = ordenado.iterator();
@@ -35,10 +37,12 @@ public class OrdenableDecoratorTest {
     @Test
     @DisplayName("Iterar elementos en orden descendente")
     void iterarOrdenDescendente() {
-        OrdenableDecorator<Integer> arreglo = new OrdenableDecorator<>();
-        arreglo.agregar(10);
-        arreglo.agregar(30);
-        arreglo.agregar(20);
+        ArregloDinamico<Integer> motor = new ArregloDinamico<>();
+        motor.agregar(10);
+        motor.agregar(30);
+        motor.agregar(20);
+
+        OrdenableDecorator<Integer> arreglo = new OrdenableDecorator<>(motor);
 
         Iterable<Integer> ordenado = arreglo.ordenadoPor(Comparator.reverseOrder());
         Iterator<Integer> it = ordenado.iterator();
@@ -55,10 +59,12 @@ public class OrdenableDecoratorTest {
     @Test
     @DisplayName("Ordenamiento con elementos duplicados")
     void ordenarDuplicados() {
-        OrdenableDecorator<Integer> arreglo = new OrdenableDecorator<>();
-        arreglo.agregar(10);
-        arreglo.agregar(20);
-        arreglo.agregar(10);
+        ArregloDinamico<Integer> motor = new ArregloDinamico<>();
+        motor.agregar(10);
+        motor.agregar(20);
+        motor.agregar(10);
+
+        OrdenableDecorator<Integer> arreglo = new OrdenableDecorator<>(motor);
 
         Iterator<Integer> it = arreglo.ordenadoPor(Comparator.naturalOrder()).iterator();
 

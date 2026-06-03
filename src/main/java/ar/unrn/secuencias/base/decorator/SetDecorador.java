@@ -1,6 +1,6 @@
 package ar.unrn.secuencias.base.decorator;
 
-import ar.unrn.secuencias.interfaces.Buscable;
+import ar.unrn.secuencias.interfaces.Indexable;
 
 /**
  * Decorador que garantiza la unicidad de elementos en una secuencia buscable.
@@ -11,15 +11,29 @@ import ar.unrn.secuencias.interfaces.Buscable;
  *
  * @param <T> El tipo de elementos en la secuencia.
  */
-public class SetDecorador<T> extends BuscableDecorable<T> {
+public class SetDecorador<T> extends SecuenciaDecorator<T> {
 
     /**
      * Crea un nuevo decorador de conjunto para la secuencia especificada.
      *
      * @param elementos la secuencia a decorar con restricciones de unicidad.
      */
-    public SetDecorador(Buscable<T> elementos) {
+    public SetDecorador(Indexable<T> elementos) {
         super(elementos);
+    }
+
+    /**
+     * Agrega un elemento, verificando primero que no exista ya en la secuencia.
+     *
+     * @param valor elemento a agregar.
+     * @throws IllegalArgumentException si el valor ya existe.
+     */
+    @Override
+    public void agregar(T valor) {
+        if (this.contiene(valor)) {
+            throw new IllegalArgumentException("Elemento duplicado");
+        }
+        super.agregar(valor);
     }
 
     /**

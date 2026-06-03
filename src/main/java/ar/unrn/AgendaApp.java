@@ -3,22 +3,24 @@ package ar.unrn;
 import ar.unrn.agenda.modelo.Agenda;
 import ar.unrn.agenda.modelo.Contacto;
 import ar.unrn.agenda.modelo.Grupo;
-import ar.unrn.secuencias.base.ArregloFiltrable;
-import ar.unrn.secuencias.base.ArregloOrdenable;
-import ar.unrn.secuencias.base.decorator.BuscableSet;
+import ar.unrn.agenda.patrones.adapter.RepositorioAdapter;
+import ar.unrn.agenda.patrones.strategy.BusquedaEmailStrategy;
+import ar.unrn.agenda.patrones.strategy.BusquedaStrategy;
+import ar.unrn.secuencias.base.ArregloDinamico;
+import ar.unrn.secuencias.base.decorator.FiltrableDecorador;
+import ar.unrn.secuencias.base.decorator.OrdenableDecorator;
+import ar.unrn.secuencias.base.decorator.SetDecorador;
 import ar.unrn.secuencias.filtrators.AndFiltrator;
 import ar.unrn.secuencias.filtrators.NotFiltrator;
-import ar.unrn.secuencias.filtrators.OrFiltrator;
 import ar.unrn.secuencias.interfaces.Filtrator;
 import java.time.LocalDate;
 import java.time.ZoneId;
-import java.util.Iterator;
 
 /**
  * Aplicación de demostración para el sistema de Agenda.
  *
  * <p>Esta clase sirve como punto de entrada (main) para ejemplificar el uso
- * de los patrones de diseño aplicados (Composite, Iterator, Decorator) y
+ * de los patrones de diseño aplicados (Composite, Iterator, Decorator, Strategy) y
  * las funcionalidades de ordenamiento y filtrado de la agenda.</p>
  */
 public class AgendaApp {
@@ -39,12 +41,12 @@ public class AgendaApp {
 
         // 1. Uso de Decoradores: Garantizando unicidad con BuscableSet
         // Configuramos el motor de la agenda con un decorador de conjunto
-        ArregloOrdenable<Contacto> motorBase = new ArregloOrdenable<>();
-        BuscableSet<Contacto> decoradorSet = new BuscableSet<>(motorBase);
+        ArregloDinamico<Contacto> motorBase = new ArregloDinamico<>();
+        SetDecorador<Contacto> decoradorSet = new SetDecorador<>(motorBase);
+        OrdenableDecorator<Contacto> motorOrdenable = new OrdenableDecorator<>(decoradorSet);
         
-        // Inyectamos el motor (que es Ordenable y Buscable) en la agenda
-        // Nota: Agenda usa ArregloOrdenable, por lo que pasamos el motorBase
-        Agenda agenda = new Agenda(motorBase);
+        // Inyectamos el motor desacoplado mediante un Adapter
+        Agenda agenda = new Agenda(new RepositorioAdapter<>(motorOrdenable));
         
         System.out.println("--- 1. Carga de Contactos ---");
         Contacto juan = new Contacto("Juan", "Perez", "juan@test.com", LocalDate.of(1990, 1, 1), LocalDate.now(ZoneId.systemDefault()));
@@ -73,9 +75,8 @@ public class AgendaApp {
         // 3. Filtrado Avanzado con Composición de Filtrators
         System.out.println("\n--- 3. Filtrado con Lógica Combinada ---");
         
-        // Creamos un motor filtrable a partir de los contactos de la agenda
-        ArregloFiltrable<Contacto> filtrable = new ArregloFiltrable<>();
-        for (Contacto c : motorBase) { filtrable.agregar(c); }
+        // Aplicamos el decorador de filtrado sobre el motor de la agenda (que ya es indexable)
+        FiltrableDecorador<Contacto> filtrable = new FiltrableDecorador<>(motorBase);
 
         Filtrator<Contacto> apellidoPerez = new Filtrator<Contacto>() {
             @Override
@@ -95,16 +96,14 @@ public class AgendaApp {
         Filtrator<Contacto> criterioCombinado = new AndFiltrator<>(apellidoPerez, nacidoAntesDe1990);
         
         System.out.println("Buscando contactos con Apellido 'Perez' AND (Nacidos en 1985 o 1988):");
-        Iterator<Contacto> itFiltrado = filtrable.filtrar(criterioCombinado);
-        while (itFiltrado.hasNext()) {
-            System.out.println(" [F] " + itFiltrado.next().toString());
+        for (Contacto c : filtrable.filtrar(criterioCombinado)) {
+            System.out.println(" [F] " + c.toString());
         }
 
         // Ejemplo de NOT
         System.out.println("\nContactos que NO se apellidan Perez:");
-        Iterator<Contacto> noPerez = filtrable.filtrar(new NotFiltrator<>(apellidoPerez));
-        while (noPerez.hasNext()) {
-            System.out.println(" [!] " + noPerez.next().toString());
+        for (Contacto c : filtrable.filtrar(new NotFiltrator<>(apellidoPerez))) {
+            System.out.println(" [!] " + c.toString());
         }
 
         // 4. Estructura Jerárquica Compleja (Pattern Composite)
@@ -147,6 +146,14 @@ public class AgendaApp {
         System.out.println(" ¿Está Juan (Secundario) en la raíz? " + (contactosOrganizados.contiene(juan) ? "Sí" : "No"));
         System.out.println(" ¿Está Beatriz (Trabajo) en Círculo Social? " + (circuloSocial.contiene(beatriz) ? "Sí" : "No"));
         System.out.println(" ¿Está Carlos (Hoja directa) en la raíz? " + (contactosOrganizados.contiene(carlos) ? "Sí" : "No"));
+
+        // 5. Patrón Strategy
+        System.out.println("\n--- 5. Búsqueda por Estrategia (Pattern Strategy) ---");
+        BusquedaStrategy estrategiaEmail = new BusquedaEmailStrategy();
+        System.out.println("Buscando 'ana@test.com' usando BusquedaEmailStrategy:");
+        for (Contacto c : agenda.buscar("ana@test.com", estrategiaEmail)) {
+            System.out.println(" [S] " + c.toString());
+        }
 
         System.out.println("\n==================================================");
         System.out.println("      FIN DE LA DEMOSTRACIÓN                      ");
