@@ -107,23 +107,46 @@ public class AgendaApp {
             System.out.println(" [!] " + noPerez.next().toString());
         }
 
-        // 4. Estructura Jerárquica (Composite)
-        System.out.println("\n--- 4. Organización en Grupos (Pattern Composite) ---");
-        Grupo amigos = new Grupo("Amigos de la Uni");
-        amigos.agregarMiembro(juan);
-        amigos.agregarMiembro(ana);
+        // 4. Estructura Jerárquica Compleja (Pattern Composite)
+        System.out.println("\n--- 4. Organización Jerárquica (Composite) ---");
         
-        Grupo trabajo = new Grupo("Colegas");
+        // Nivel 3: Subgrupos muy específicos
+        Grupo amigosSecundario = new Grupo("Amigos del Secundario");
+        amigosSecundario.agregarMiembro(juan);
+        
+        Grupo amigosFacultad = new Grupo("Amigos de la Facultad");
+        amigosFacultad.agregarMiembro(ana);
+        
+        // Nivel 2: Grupos intermedios
+        Grupo circuloSocial = new Grupo("Círculo Social");
+        circuloSocial.agregarMiembro(amigosSecundario);
+        circuloSocial.agregarMiembro(amigosFacultad);
+        
+        Grupo trabajo = new Grupo("Entorno Laboral");
         trabajo.agregarMiembro(beatriz);
         
-        Grupo general = new Grupo("Todos mis Círculos");
-        general.agregarMiembro(amigos);
-        general.agregarMiembro(trabajo);
-        general.agregarMiembro(carlos); // Carlos es independiente
+        // Nivel 1: Grupo raíz de la jerarquía
+        Grupo contactosOrganizados = new Grupo("Jerarquía de Contactos");
+        contactosOrganizados.agregarMiembro(circuloSocial);
+        contactosOrganizados.agregarMiembro(trabajo);
+        contactosOrganizados.agregarMiembro(carlos); // Miembro directo (hoja)
         
-        System.out.println("Total contactos en 'Todos mis Círculos': " + general.cantidadTotal());
-        System.out.println("¿Está Beatriz en mis círculos? " + (general.contiene(beatriz) ? "Sí" : "No"));
-        System.out.println("¿Está un contacto aleatorio? " + (general.contiene(Contacto.crearAleatorio()) ? "Sí" : "No"));
+        System.out.println("Estructura creada:");
+        System.out.println(" - " + contactosOrganizados.obtenerNombre() + " (Raíz)");
+        System.out.println("    |-- " + circuloSocial.obtenerNombre());
+        System.out.println("    |    |-- " + amigosSecundario.obtenerNombre());
+        System.out.println("    |    |-- " + amigosFacultad.obtenerNombre());
+        System.out.println("    |-- " + trabajo.obtenerNombre());
+        System.out.println("    |-- " + carlos.obtenerNombre() + " (Hoja)");
+        
+        System.out.println("\nValidación Recursiva:");
+        System.out.println(" > Total en 'Jerarquía de Contactos': " + contactosOrganizados.cantidadTotal());
+        System.out.println(" > Total en 'Círculo Social': " + circuloSocial.cantidadTotal());
+        
+        System.out.println("\nBúsqueda Transparente:");
+        System.out.println(" ¿Está Juan (Secundario) en la raíz? " + (contactosOrganizados.contiene(juan) ? "Sí" : "No"));
+        System.out.println(" ¿Está Beatriz (Trabajo) en Círculo Social? " + (circuloSocial.contiene(beatriz) ? "Sí" : "No"));
+        System.out.println(" ¿Está Carlos (Hoja directa) en la raíz? " + (contactosOrganizados.contiene(carlos) ? "Sí" : "No"));
 
         System.out.println("\n==================================================");
         System.out.println("      FIN DE LA DEMOSTRACIÓN                      ");

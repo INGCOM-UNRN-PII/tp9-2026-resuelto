@@ -363,4 +363,9 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
                 LocalDate.now(ZoneId.systemDefault())
         );
     }
+
+    @Override
+    public String obtenerNombre() {
+        return this.nombre + " " + this.apellido;
+    }
 }

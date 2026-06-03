@@ -29,6 +29,9 @@ public class Grupo implements ContactoComposite {
      * @contract.pre {@code nombre != null && !nombre.isEmpty()}
      */
     public Grupo(String nombre) {
+        if (nombre == null || nombre.isEmpty()) {
+            throw new IllegalArgumentException("El nombre del grupo no puede estar vacío.");
+        }
         this.nombre = nombre;
         this.miembros = new ArregloDinamico<>();
     }
@@ -41,7 +44,35 @@ public class Grupo implements ContactoComposite {
      * @contract.post {@code cantidadTotal()} se incrementa según el tamaño del componente agregado.
      */
     public void agregarMiembro(ContactoComposite componente) {
+        if (componente == null) {
+            throw new IllegalArgumentException("El componente a agregar no puede ser nulo.");
+        }
         this.miembros.agregar(componente);
+    }
+
+    /**
+     * Elimina un componente del grupo.
+     *
+     * @param componente el componente a eliminar.
+     * @return {@code true} si el componente fue encontrado y eliminado.
+     */
+    public boolean removerMiembro(ContactoComposite componente) {
+        int indice = miembros.indiceDe(componente);
+        if (indice != -1) {
+            miembros.remover(indice);
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * Retorna el nombre del grupo.
+     *
+     * @return el nombre identificador.
+     */
+    @Override
+    public String obtenerNombre() {
+        return this.nombre;
     }
 
     /**
@@ -61,18 +92,19 @@ public class Grupo implements ContactoComposite {
     /**
      * Verifica de forma recursiva si el contacto especificado pertenece a este grupo.
      *
+     * <p>Utiliza cortocircuito: se detiene en la primera coincidencia encontrada.</p>
+     *
      * @param contacto el contacto a buscar.
      * @return {@code true} si el contacto es miembro directo o indirecto del grupo.
      */
     @Override
     public boolean contiene(Contacto contacto) {
-        boolean encontrado = false;
-        for(ContactoComposite compuestos:this.miembros){
-            if(compuestos.contiene(contacto)){
-                encontrado = true;
+        for (ContactoComposite compuestos : this.miembros) {
+            if (compuestos.contiene(contacto)) {
+                return true;
             }
         }
-        return encontrado;
+        return false;
     }
 
     /**
@@ -82,6 +114,6 @@ public class Grupo implements ContactoComposite {
      */
     @Override
     public String toString() {
-        return "Grupo: " + this.nombre + " con: " + this.miembros.toString();
+        return "Grupo: " + this.nombre + " con " + this.miembros.largo() + " miembros directos";
     }
 }

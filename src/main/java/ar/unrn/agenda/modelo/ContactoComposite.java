@@ -10,6 +10,13 @@ package ar.unrn.agenda.modelo;
 public interface ContactoComposite {
 
     /**
+     * Retorna el nombre identificador del componente.
+     *
+     * @return el nombre del grupo o el nombre completo del contacto.
+     */
+    String obtenerNombre();
+
+    /**
      * Retorna la cantidad total de contactos individuales representados por este componente.
      *
      * <p>Si el componente es una hoja (Contacto), retorna 1. Si es un nodo
@@ -23,7 +30,7 @@ public interface ContactoComposite {
     /**
      * Verifica si este componente (o cualquiera de sus descendientes) contiene al contacto especificado.
      *
-     * <p>La búsqueda se realiza basándose en la igualdad de objetos definida por {@link Contacto#equals(Object)}.</p>
+     * <p>La búsqueda se realiza basándose en la identidad del contacto (email).</p>
      *
      * @param contacto el contacto a buscar dentro de la estructura.
      * @return {@code true} si el contacto está contenido en este componente o en sus subcomponentes.
