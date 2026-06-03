@@ -1,14 +1,19 @@
 package ar.unrn.agenda.modelo;
 
 import ar.unrn.agenda.excepciones.DatoInvalidoException;
+import ar.unrn.secuencias.filtrator.Filtrator;
+
 import java.time.LocalDate;
-import java.util.Objects;
 import java.time.format.DateTimeFormatter;
+import java.util.Comparator;
+import java.util.Objects;
 
 /**
  * Representa un contacto inmutable e individual en la agenda.
+ * Tomando el email como campo principal para la identidad y ordenamiento.
  */
-public class Contacto implements ComponenteContacto, Comparable<Contacto> {
+public class Contacto implements ContactoComposite, Comparable<Contacto> {
+
     private final String nombre;
     private final String apellido;
     private final String email;
@@ -17,11 +22,13 @@ public class Contacto implements ComponenteContacto, Comparable<Contacto> {
 
     /**
      * Construye un nuevo contacto validando los datos.
-     * @param nombre nombre del contacto
-     * @param apellido apellido del contacto
-     * @param email correo electrónico único
-     * @param fechaNacimiento fecha de nacimiento
+     *
+     * @param nombre              nombre del contacto
+     * @param apellido            apellido del contacto
+     * @param email               correo electrónico único
+     * @param fechaNacimiento     fecha de nacimiento
      * @param fechaUltimoContacto fecha del último contacto
+     *
      * @throws DatoInvalidoException si algún dato es inválido
      */
     public Contacto(String nombre, String apellido, String email, LocalDate fechaNacimiento, LocalDate fechaUltimoContacto) {
@@ -47,64 +54,6 @@ public class Contacto implements ComponenteContacto, Comparable<Contacto> {
         this.fechaUltimoContacto = fechaUltimoContacto;
     }
 
-    /**
-     * Verifica si el contacto tiene un email específico.
-     * @param emailBuscado email a verificar
-     * @return verdadero si coincide
-     */
-    public boolean tieneEmail(String emailBuscado) {
-        return this.email.equals(emailBuscado);
-    }
-    
-    /**
-     * Verifica si el contacto tiene un nombre específico.
-     * @param nombreBuscado nombre a verificar
-     * @return verdadero si coincide
-     */
-    public boolean tieneNombre(String nombreBuscado) {
-        return this.nombre.equals(nombreBuscado);
-    }
-    
-    /**
-     * Verifica si el nombre o apellido contienen un texto parcial.
-     * @param texto el texto a buscar
-     * @return verdadero si está contenido
-     */
-    public boolean contieneNombre(String texto) {
-        return this.nombre.contains(texto) || this.apellido.contains(texto);
-    }
-    
-    /**
-     * Retorna el email del contacto.
-     * @return el email
-     */
-    public String obtenerEmail() {
-        return this.email;
-    }
-    
-    /**
-     * Retorna el nombre del contacto.
-     * @return el nombre
-     */
-    public String obtenerNombre() {
-        return this.nombre;
-    }
-    
-    /**
-     * Retorna el apellido del contacto.
-     * @return el apellido
-     */
-    public String obtenerApellido() {
-        return this.apellido;
-    }
-    
-    /**
-     * Retorna la fecha de nacimiento.
-     * @return la fecha de nacimiento
-     */
-    public LocalDate obtenerFechaNacimiento() {
-        return this.fechaNacimiento;
-    }
 
     @Override
     public boolean equals(Object obj) {
@@ -127,7 +76,9 @@ public class Contacto implements ComponenteContacto, Comparable<Contacto> {
 
     /**
      * Formatea los datos del contacto según una plantilla.
+     *
      * @param formato plantilla con placeholders
+     *
      * @return la cadena formateada
      */
     public String formatear(String formato) {
@@ -140,32 +91,63 @@ public class Contacto implements ComponenteContacto, Comparable<Contacto> {
         return resultado;
     }
 
+    ///  Comparación natural por email
     @Override
     public int compareTo(Contacto otro) {
         return this.email.compareTo(otro.email);
     }
 
+
+    /**
+     * Caso trivial del composite de Contacto/Grupo.
+     */
     @Override
     public int cantidadTotal() {
         return 1;
     }
 
+    /**
+     * Caso trivial del composite de Contacto/Grupo.
+     */
     @Override
     public boolean contiene(Contacto contacto) {
         return this.equals(contacto);
     }
 
+
+    //TODO: Crear los otros comparators por los demás campos
+    public static Comparator<Contacto> porEmail() {
+        return new Comparator<Contacto>() {
+            @Override
+            public int compare(Contacto o1, Contacto o2) {
+                return o1.email.compareTo(o2.email);
+            }
+        };
+    }
+
+    //TODO: Crear los otros filtrators por los demás campos.
+
+    public Filtrator<Contacto> porEmail(String email) {
+        return new Filtrator<Contacto>() {
+            @Override
+            public boolean cumple(Contacto elemento) {
+                return elemento.email.equals(email);
+            }
+        };
+    }
+
     /**
      * Fábrica para propósitos de pruebas.
+     *
      * @return un contacto con datos aleatorios
      */
     public static Contacto crearAleatorio() {
         return new Contacto(
-            "Prueba" + System.nanoTime(),
-            "Aleatoria",
-            "test" + System.nanoTime() + "@test.com",
-            LocalDate.of(1990, 1, 1),
-            LocalDate.now()
+                "Prueba" + System.nanoTime(),
+                "Aleatoria",
+                "test" + System.nanoTime() + "@test.com",
+                LocalDate.of(1990, 1, 1),
+                LocalDate.now()
         );
     }
 }

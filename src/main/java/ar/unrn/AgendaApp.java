@@ -2,8 +2,8 @@ package ar.unrn;
 
 import ar.unrn.agenda.modelo.Agenda;
 import ar.unrn.agenda.modelo.Contacto;
-import ar.unrn.agenda.modelo.GrupoContactos;
-import ar.unrn.agenda.estructuras.Indexable;
+import ar.unrn.agenda.modelo.Grupo;
+import ar.unrn.secuencias.interfaces.Indexable;
 import java.time.LocalDate;
 
 /**
@@ -40,16 +40,16 @@ public class AgendaApp {
         }
         
         System.out.println("Creando grupos (Composite)...");
-        GrupoContactos amigos = new GrupoContactos("Amigos");
-        amigos.agregarComponente(juan);
-        amigos.agregarComponente(ana);
+        Grupo amigos = new Grupo("Amigos");
+        amigos.agregarMiembro(juan);
+        amigos.agregarMiembro(ana);
         
-        GrupoContactos familia = new GrupoContactos("Familia");
-        familia.agregarComponente(carlos);
+        Grupo familia = new Grupo("Familia");
+        familia.agregarMiembro(carlos);
         
-        GrupoContactos todos = new GrupoContactos("Todos mis contactos");
-        todos.agregarComponente(amigos);
-        todos.agregarComponente(familia);
+        Grupo todos = new Grupo("Todos mis contactos");
+        todos.agregarMiembro(amigos);
+        todos.agregarMiembro(familia);
         
         System.out.println("El grupo 'Todos mis contactos' contiene: " + todos.cantidadTotal() + " personas.");
         System.out.println("¿Contiene a Juan? " + todos.contiene(juan));

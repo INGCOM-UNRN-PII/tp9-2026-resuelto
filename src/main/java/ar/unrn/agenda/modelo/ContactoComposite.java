@@ -3,7 +3,7 @@ package ar.unrn.agenda.modelo;
 /**
  * Define el tipo común para el patrón Composite.
  */
-public interface ComponenteContacto {
+public interface ContactoComposite {
     
     /**
      * @return la cantidad total de contactos individuales representados.

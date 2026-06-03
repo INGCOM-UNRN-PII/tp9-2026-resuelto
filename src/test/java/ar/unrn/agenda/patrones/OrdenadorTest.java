@@ -1,8 +1,8 @@
 package ar.unrn.agenda.patrones;
 
+import ar.unrn.secuencias.ListaIndexable;
 import ar.unrn.agenda.modelo.Contacto;
-import ar.unrn.agenda.estructuras.ListaIndexable;
-import ar.unrn.agenda.estructuras.Indexable;
+import ar.unrn.secuencias.interfaces.Indexable;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

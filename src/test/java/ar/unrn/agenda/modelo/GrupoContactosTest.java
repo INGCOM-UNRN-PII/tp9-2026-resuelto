@@ -12,8 +12,8 @@ public class GrupoContactosTest {
     private Contacto c1;
     private Contacto c2;
     private Contacto c3;
-    private GrupoContactos raiz;
-    private GrupoContactos rama;
+    private Grupo raiz;
+    private Grupo rama;
 
     @BeforeEach
     void setUp() {
@@ -21,14 +21,14 @@ public class GrupoContactosTest {
         this.c2 = new Contacto("Alumno", "A", "a@test.com", LocalDate.of(2000, 1, 1), LocalDate.now());
         this.c3 = new Contacto("Alumno", "B", "b@test.com", LocalDate.of(2001, 1, 1), LocalDate.now());
         
-        this.raiz = new GrupoContactos("Facultad");
-        this.rama = new GrupoContactos("Compañeros");
+        this.raiz = new Grupo("Facultad");
+        this.rama = new Grupo("Compañeros");
         
-        this.rama.agregarComponente(this.c2);
-        this.rama.agregarComponente(this.c3);
+        this.rama.agregarMiembro(this.c2);
+        this.rama.agregarMiembro(this.c3);
         
-        this.raiz.agregarComponente(this.rama);
-        this.raiz.agregarComponente(this.c1);
+        this.raiz.agregarMiembro(this.rama);
+        this.raiz.agregarMiembro(this.c1);
     }
 
     @Test

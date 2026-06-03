@@ -1,7 +1,7 @@
 package ar.unrn.agenda.modelo;
 
 import ar.unrn.agenda.excepciones.ContactoDuplicadoException;
-import ar.unrn.agenda.estructuras.Indexable;
+import ar.unrn.secuencias.interfaces.Indexable;
 import ar.unrn.agenda.patrones.RepositorioContactos;
 import ar.unrn.agenda.patrones.AdaptadorArregloContactos;
 import ar.unrn.agenda.patrones.Ordenador;

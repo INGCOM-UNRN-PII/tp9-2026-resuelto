@@ -1,6 +1,5 @@
 package ar.unrn.agenda.modelo;
 
-import ar.unrn.agenda.estructuras.Indexable;
 import ar.unrn.agenda.excepciones.ContactoDuplicadoException;
 import ar.unrn.agenda.excepciones.ContactoNoEncontradoException;
 import org.junit.jupiter.api.BeforeEach;
