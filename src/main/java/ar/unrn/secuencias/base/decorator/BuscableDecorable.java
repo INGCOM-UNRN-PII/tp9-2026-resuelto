@@ -6,10 +6,29 @@ import ar.unrn.secuencias.interfaces.Filtrator;
 import java.util.Iterator;
 import java.util.Objects;
 
+/**
+ * Clase base para decoradores de objetos {@link Buscable}.
+ *
+ * <p>Esta clase implementa el patrón Decorator, delegando todas las operaciones
+ * de la interfaz {@code Buscable} al objeto decorado. Sirve como punto de extensión
+ * para añadir comportamiento adicional a secuencias buscables sin modificar
+ * su implementación original.</p>
+ *
+ * @param <T> El tipo de elementos en la secuencia decorada.
+ */
 public class BuscableDecorable<T> implements Buscable<T> {
 
+    /**
+     * El objeto buscable que está siendo decorado.
+     */
     private Buscable<T> decorado;
 
+    /**
+     * Crea un nuevo decorador para la secuencia buscable especificada.
+     *
+     * @param aDecorar la secuencia buscable a la cual añadir comportamiento.
+     * @throws NullPointerException si aDecorar es null.
+     */
     public BuscableDecorable(Buscable<T> aDecorar) {
         Objects.requireNonNull(aDecorar, "elementos no puede ser nulo.");
         this.decorado = aDecorar;

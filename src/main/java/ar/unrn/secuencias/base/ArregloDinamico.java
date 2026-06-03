@@ -81,6 +81,16 @@ public class ArregloDinamico<T> implements
         this((Indexable<T>) origen);
     }
 
+    /**
+     * Crea una secuencia a partir de un arreglo existente.
+     *
+     * <p>Se realiza una copia defensiva de los elementos para asegurar
+     * la integridad de la secuencia frente a cambios externos en el arreglo.</p>
+     *
+     * @param elementos arreglo de elementos iniciales.
+     * @throws NullPointerException si elementos es null.
+     * @contract.post largo() == elementos.length
+     */
     public ArregloDinamico(T[] elementos){
         Objects.requireNonNull(elementos, "El elementos no puede ser nulo.");
         this.elementos = Arrays.copyOf(elementos, elementos.length);

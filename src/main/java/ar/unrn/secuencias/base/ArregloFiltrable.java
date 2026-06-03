@@ -5,6 +5,15 @@ import ar.unrn.secuencias.interfaces.Filtrator;
 
 import java.util.Iterator;
 
+/**
+ * Implementación de una secuencia dinámica que soporta operaciones de filtrado.
+ *
+ * <p>Esta clase extiende {@link ArregloDinamico} e implementa {@link Filtrable},
+ * permitiendo obtener vistas filtradas de los elementos almacenados. El filtrado
+ * se realiza de manera perezosa a través de un iterador personalizado.</p>
+ *
+ * @param <T> El tipo de elementos contenidos.
+ */
 public class ArregloFiltrable<T> extends ArregloDinamico<T> implements Filtrable<T> {
 
     /**

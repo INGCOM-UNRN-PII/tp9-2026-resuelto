@@ -28,14 +28,14 @@ public class Agenda {
     }
 
     /**
-     * Construye una agenda inyectando un repositorio específico.
+     * Construye una agenda inyectando un motor de almacenamiento específico.
      *
-     * <p>Permite personalizar la estrategia de almacenamiento de contactos.</p>
+     * <p>Permite personalizar la estrategia de almacenamiento y ordenamiento de contactos.</p>
      *
-     * @param contactos el motor de almacenamiento a utilizar.
+     * @param contactos el motor de almacenamiento {@link ArregloOrdenable} a utilizar.
      *
-     * @contract.pre repositorio != null
-     * @contract.post cantidadTotalDeContactos() == repositorio.largo()
+     * @contract.pre {@code contactos != null}
+     * @contract.post {@code cantidadTotalDeContactos() == contactos.largo()}
      */
     public Agenda(ArregloOrdenable<Contacto> contactos) {
         this.contactos = contactos;
@@ -107,17 +107,17 @@ public class Agenda {
     }
 
     /**
-     * Verifica si existe un contacto con el email especificado.
+     * Verifica si el contacto especificado ya existe en la agenda.
      *
-     * <p>Realiza una búsqueda de existencia sin retornar el objeto.</p>
+     * <p>La comprobación se basa en la identidad del contacto (normalmente el email).</p>
      *
-     * @param otro a ver si ya esta en la agenda.
+     * @param contacto el contacto cuya existencia se desea verificar.
      *
-     * @return true si existe un contacto con este email; false en caso contrario.
-     * @contract.pre otro != null
+     * @return {@code true} si el contacto ya está registrado en la agenda; {@code false} en caso contrario.
+     * @contract.pre {@code contacto != null}
      */
-    public boolean verificarExistenciaDeContacto(Contacto otro) {
-        return contactos.contiene(otro);
+    public boolean verificarExistenciaDeContacto(Contacto contacto) {
+        return contactos.contiene(contacto);
     }
 
     /**
