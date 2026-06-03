@@ -26,11 +26,8 @@ public class ExpandableDecorable<T> extends IndexableDecorable<T> implements Exp
      * @throws IllegalArgumentException si aDecorar no implementa Expandable.
      */
     @SuppressWarnings("unchecked")
-    public ExpandableDecorable(Indexable<T> aDecorar) {
+    public ExpandableDecorable(Expandable<T> aDecorar) {
         super(aDecorar);
-        if (!(aDecorar instanceof Expandable)) {
-            throw new IllegalArgumentException("El objeto decorado debe implementar Expandable");
-        }
         this.decoradoExpandable = (Expandable<T>) aDecorar;
     }
 
