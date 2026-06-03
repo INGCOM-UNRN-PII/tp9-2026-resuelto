@@ -1,6 +1,5 @@
 package ar.unrn.secuencias.base.decorator;
 
-import ar.unrn.agenda.modelo.Contacto;
 import ar.unrn.secuencias.interfaces.Buscable;
 import ar.unrn.secuencias.interfaces.Filtrator;
 
@@ -11,8 +10,9 @@ public class BuscableDecorable<T> implements Buscable<T> {
 
     private Buscable<T> decorado;
 
-    public BuscableDecorable(Buscable<T> elementos) {
-        Objects.requireNonNull(elementos, "elementos no puede ser nulo.");
+    public BuscableDecorable(Buscable<T> aDecorar) {
+        Objects.requireNonNull(aDecorar, "elementos no puede ser nulo.");
+        this.decorado = aDecorar;
     }
 
     @Override
