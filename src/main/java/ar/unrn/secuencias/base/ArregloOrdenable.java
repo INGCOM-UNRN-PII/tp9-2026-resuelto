@@ -10,7 +10,9 @@ import java.util.Iterator;
  *
  * <p>Esta clase extiende ArregloDinamico e implementa la interfaz Ordenable,
  * permitiendo obtener un iterador que retorna los elementos ordenados según
- * un comparador especificado, sin modificar la estructura original.</p>
+ * un comparador especificado. Utiliza búsqueda perezosa (lazy search) sin
+ * crear copias, haciendo que el espacio sea O(n) pero el tiempo sea O(n²)
+ * en la iteración.</p>
  *
  * @param <T> tipo de elemento almacenado.
  */
@@ -19,9 +21,10 @@ public class ArregloOrdenable<T> extends ArregloDinamico<T> implements Ordenable
     /**
      * Retorna un iterador que itera sobre los elementos en orden según el comparador.
      *
-     * <p>El método crea una copia de los elementos, la ordena usando algoritmo
-     * de inserción, y retorna un iterador sobre la copia ordenada. La secuencia
-     * original permanece inalterada.</p>
+     * <p>El iterador realiza búsqueda perezosa (lazy) del próximo elemento en orden
+     * sin crear copias. Para cada llamada a next(), busca linealmente el elemento
+     * más pequeño no visitado según el comparador. La secuencia original permanece
+     * inalterada.</p>
      *
      * @param comparador el criterio de ordenamiento a aplicar.
      * @return un iterador que retorna los elementos ordenados según el comparador.
@@ -33,27 +36,30 @@ public class ArregloOrdenable<T> extends ArregloDinamico<T> implements Ordenable
     public Iterator<T> ordenar(Comparator<T> comparador) {
         return new Iterator<T>() {
             /**
-             * Copia de elementos ordenada según el comparador.
+             * Indica qué elementos ya han sido visitados por el iterador.
              */
-            private final ArregloDinamico<T> ordenados = crearCopiaOrdenada(comparador);
+            private final boolean[] visitados = new boolean[ArregloOrdenable.this.largo()];
 
             /**
-             * Índice actual de iteración.
+             * Cantidad de elementos visitados hasta ahora.
              */
-            private int indice = 0;
+            private int elementosVisitados = 0;
 
             /**
              * Verifica si existen más elementos por recorrer en orden.
              *
-             * @return true si hay al menos un elemento más en la secuencia ordenada.
+             * @return true si hay al menos un elemento más no visitado.
              */
             @Override
             public boolean hasNext() {
-                return indice < ordenados.largo();
+                return elementosVisitados < ArregloOrdenable.this.largo();
             }
 
             /**
              * Obtiene el siguiente elemento en orden.
+             *
+             * <p>Busca linealmente el elemento más pequeño (según el comparador)
+             * entre los elementos no visitados, lo marca como visitado y lo retorna.</p>
              *
              * @return el próximo elemento según el orden especificado.
              * @throws java.util.NoSuchElementException si no hay más elementos.
@@ -63,53 +69,38 @@ public class ArregloOrdenable<T> extends ArregloDinamico<T> implements Ordenable
                 if (!hasNext()) {
                     throw new java.util.NoSuchElementException("No hay más elementos");
                 }
-                return ordenados.obtener(indice++);
+
+                int indiceMenor = obtenerIndiceElementoMenor(comparador);
+                visitados[indiceMenor] = true;
+                elementosVisitados++;
+
+                return ArregloOrdenable.this.obtener(indiceMenor);
+            }
+
+            /**
+             * Localiza el índice del elemento no visitado más pequeño según el comparador.
+             *
+             * <p>Recorre linealmente todos los elementos sin visitar y retorna el índice
+             * del que es menor según el criterio de comparación.</p>
+             *
+             * @param comparador el criterio de comparación.
+             * @return el índice del elemento más pequeño no visitado.
+             */
+            private int obtenerIndiceElementoMenor(Comparator<T> comparador) {
+                int indiceMenor = -1;
+
+                for (int i = 0; i < ArregloOrdenable.this.largo(); i++) {
+                    if (!visitados[i]) {
+                        if (indiceMenor == -1 ||
+                                comparador.compare(ArregloOrdenable.this.obtener(i),
+                                        ArregloOrdenable.this.obtener(indiceMenor)) < 0) {
+                            indiceMenor = i;
+                        }
+                    }
+                }
+
+                return indiceMenor;
             }
         };
-    }
-
-    /**
-     * Crea una copia de la secuencia y la ordena según el comparador.
-     *
-     * <p>Método privado que realiza la copia profunda de elementos y aplica
-     * ordenamiento por inserción. Garantiza que la secuencia original no sea
-     * modificada.</p>
-     *
-     * @param comparador el criterio de comparación para ordenar.
-     * @return un nuevo ArregloDinamico con los elementos ordenados.
-     */
-    private ArregloDinamico<T> crearCopiaOrdenada(Comparator<T> comparador) {
-        ArregloDinamico<T> copia = new ArregloDinamico<>();
-
-        for (int i = 0; i < this.largo(); i++) {
-            copia.agregar(this.obtener(i));
-        }
-
-        ordenarPorInsercion(copia, comparador);
-        return copia;
-    }
-
-    /**
-     * Ordena in-place una secuencia usando el algoritmo de inserción.
-     *
-     * <p>Algoritmo estable que recorre la secuencia e inserta cada elemento
-     * en la posición correcta respecto a los elementos ya ordenados. Complejidad
-     * O(n²) en peor caso, pero eficiente para secuencias pequeñas.</p>
-     *
-     * @param arreglo la secuencia a ordenar.
-     * @param comparador el criterio de comparación.
-     */
-    private void ordenarPorInsercion(ArregloDinamico<T> arreglo, Comparator<T> comparador) {
-        for (int i = 1; i < arreglo.largo(); i++) {
-            T clave = arreglo.obtener(i);
-            int j = i - 1;
-
-            while (j >= 0 && comparador.compare(arreglo.obtener(j), clave) > 0) {
-                arreglo.modificar(j + 1, arreglo.obtener(j));
-                j--;
-            }
-
-            arreglo.modificar(j + 1, clave);
-        }
     }
 }
