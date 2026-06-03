@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("Tests para BuscableSet")
-public class BuscableSetTest {
+public class SetDecoratorTest {
 
     @Test
     @DisplayName("No permitir elementos duplicados al modificar")
@@ -16,7 +16,7 @@ public class BuscableSetTest {
         motor.agregar("A");
         motor.agregar("B");
 
-        BuscableSet<String> set = new BuscableSet<>(motor);
+        SetDecorador<String> set = new SetDecorador<>(motor);
 
         // Modificar 0 a "C" está bien
         set.modificar(0, "C");
@@ -32,7 +32,7 @@ public class BuscableSetTest {
         ArregloDinamico<String> motor = new ArregloDinamico<>();
         motor.agregar("Original");
 
-        BuscableSet<String> set = new BuscableSet<>(motor);
+        SetDecorador<String> set = new SetDecorador<>(motor);
 
         assertEquals(1, set.largo());
         assertEquals("Original", set.obtener(0));

@@ -1,6 +1,7 @@
 package ar.unrn.agenda.modelo;
 
 import ar.unrn.agenda.excepciones.DatoInvalidoException;
+import ar.unrn.agenda.patrones.visitor.AgendaVisitor;
 import ar.unrn.secuencias.interfaces.Filtrator;
 
 import java.time.LocalDate;
@@ -367,5 +368,15 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
     @Override
     public String obtenerNombre() {
         return this.nombre + " " + this.apellido;
+    }
+
+    /**
+     * Acepta la visita de un objeto para realizar operaciones externas.
+     * Implementa el patrón Visitor.
+     *
+     * @param visitor el objeto que visita este contacto.
+     */
+    public void aceptar(AgendaVisitor visitor) {
+        visitor.visitarContacto(this);
     }
 }

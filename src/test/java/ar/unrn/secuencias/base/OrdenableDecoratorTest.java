@@ -1,5 +1,6 @@
 package ar.unrn.secuencias.base;
 
+import ar.unrn.secuencias.base.decorator.OrdenableDecorator;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -9,12 +10,12 @@ import java.util.Iterator;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("Tests para ArregloOrdenable")
-public class ArregloOrdenableTest {
+public class OrdenableDecoratorTest {
 
     @Test
     @DisplayName("Iterar elementos en orden ascendente")
     void iterarOrdenAscendente() {
-        ArregloOrdenable<Integer> arreglo = new ArregloOrdenable<>();
+        OrdenableDecorator<Integer> arreglo = new OrdenableDecorator<>();
         arreglo.agregar(30);
         arreglo.agregar(10);
         arreglo.agregar(20);
@@ -34,7 +35,7 @@ public class ArregloOrdenableTest {
     @Test
     @DisplayName("Iterar elementos en orden descendente")
     void iterarOrdenDescendente() {
-        ArregloOrdenable<Integer> arreglo = new ArregloOrdenable<>();
+        OrdenableDecorator<Integer> arreglo = new OrdenableDecorator<>();
         arreglo.agregar(10);
         arreglo.agregar(30);
         arreglo.agregar(20);
@@ -54,7 +55,7 @@ public class ArregloOrdenableTest {
     @Test
     @DisplayName("Ordenamiento con elementos duplicados")
     void ordenarDuplicados() {
-        ArregloOrdenable<Integer> arreglo = new ArregloOrdenable<>();
+        OrdenableDecorator<Integer> arreglo = new OrdenableDecorator<>();
         arreglo.agregar(10);
         arreglo.agregar(20);
         arreglo.agregar(10);

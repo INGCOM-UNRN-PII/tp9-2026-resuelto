@@ -292,7 +292,48 @@ public class ArregloDinamico<T> implements
     }
 
     @Override
-    public int coincidencias(Filtrator<T> criterio) {
+    public Iterable<T> coincidencias(Filtrator<T> criterio) {
+        return new Iterable<T>() {
+            @Override
+            public Iterator<T> iterator() {
+                return new Iterator<T>() {
+                    private int indice = 0;
+                    private Integer proximoIndiceValido = buscarProximo(0);
+
+                    @javax.annotation.Nullable
+                    private Integer buscarProximo(int desde) {
+                        Integer resultado = null;
+                        for (int i = desde; i < largo; i++) {
+                            if (criterio.cumple(elementos[i])) {
+                                resultado = i;
+                                break;
+                            }
+                        }
+                        return resultado;
+                    }
+
+                    @Override
+                    public boolean hasNext() {
+                        return proximoIndiceValido != null;
+                    }
+
+                    @Override
+                    public T next() {
+                        if (!hasNext()) {
+                            throw new java.util.NoSuchElementException();
+                        }
+                        T valor = elementos[proximoIndiceValido];
+                        indice = proximoIndiceValido + 1;
+                        proximoIndiceValido = buscarProximo(indice);
+                        return valor;
+                    }
+                };
+            }
+        };
+    }
+
+    @Override
+    public int cuantosCoinciden(Filtrator<T> criterio) {
         int veces = 0;
         for (int indice = largo - 1; indice >= 0; indice--) {
             if (criterio.cumple(elementos[indice])) {

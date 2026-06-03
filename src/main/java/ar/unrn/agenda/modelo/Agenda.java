@@ -1,22 +1,34 @@
 package ar.unrn.agenda.modelo;
 
 import ar.unrn.agenda.excepciones.ContactoDuplicadoException;
-import ar.unrn.secuencias.base.ArregloOrdenable;
+import ar.unrn.agenda.patrones.adapter.Repositorio;
+import ar.unrn.agenda.patrones.adapter.RepositorioAdapter;
+import ar.unrn.agenda.patrones.observer.AgendaObserver;
+import ar.unrn.agenda.patrones.visitor.AgendaVisitor;
+import ar.unrn.secuencias.base.ArregloDinamico;
+import ar.unrn.secuencias.base.decorator.FiltrableDecorador;
+import ar.unrn.secuencias.base.decorator.OrdenableDecorator;
 import ar.unrn.secuencias.comparators.ComparatorCompuesto;
+import ar.unrn.secuencias.interfaces.Filtrable;
 import ar.unrn.secuencias.interfaces.Filtrator;
+import java.util.Iterator;
+import java.util.Objects;
 
 /**
  * Gestiona la colección de contactos aplicando los patrones especificados.
- *
- * <p>La agenda mantiene una colección de contactos individuales accesibles por email.
- * Garantiza la unicidad de emails y proporciona operaciones básicas de búsqueda
- * y gestión de la colección.</p>
+ * Implementa el patrón Observer (Sujeto) y permite visitas (Visitor).
  */
-public class Agenda {
+public class Agenda implements Iterable<Contacto> {
+
     /**
-     * Almacenamiento central de contactos.
+     * Motor de almacenamiento desacoplado mediante el patrón Adapter.
      */
-    private final ArregloOrdenable<Contacto> contactos;
+    private final Repositorio<Contacto> contactos;
+
+    /**
+     * Lista de observadores interesados en cambios en la agenda.
+     */
+    private final ArregloDinamico<AgendaObserver> observadores;
 
     /**
      * Construye una agenda vacía con un repositorio por defecto.
@@ -24,21 +36,29 @@ public class Agenda {
      * @contract.post cantidadTotalDeContactos() == 0
      */
     public Agenda() {
-        this.contactos = new ArregloOrdenable<Contacto>();
+        this(new RepositorioAdapter<>(new OrdenableDecorator<>(new ArregloDinamico<Contacto>())));
     }
 
     /**
-     * Construye una agenda inyectando un motor de almacenamiento específico.
+     * Construye una agenda inyectando un repositorio específico (Adapter).
      *
-     * <p>Permite personalizar la estrategia de almacenamiento y ordenamiento de contactos.</p>
-     *
-     * @param contactos el motor de almacenamiento {@link ArregloOrdenable} a utilizar.
+     * @param contactos el motor de almacenamiento {@link OrdenableDecorator} a utilizar.
      *
      * @contract.pre {@code contactos != null}
      * @contract.post {@code cantidadTotalDeContactos() == contactos.largo()}
      */
-    public Agenda(ArregloOrdenable<Contacto> contactos) {
+    public Agenda(Repositorio<Contacto> contactos) {
         this.contactos = contactos;
+        this.observadores = new ArregloDinamico<>();
+    }
+
+    /**
+     * Suscribe un observador a los cambios de la agenda.
+     */
+    public void agregarObservador(AgendaObserver observador) {
+        if (observador != null) {
+            this.observadores.agregar(observador);
+        }
     }
 
     /**
@@ -47,7 +67,6 @@ public class Agenda {
      * <p>Verifica que no exista otro contacto con el mismo email antes de agregar.</p>
      *
      * @param contacto el contacto a agregar (no null).
-     *
      * @throws ContactoDuplicadoException si un contacto con este email ya existe.
      * @contract.pre contacto != null && !verificarExistenciaDeContacto(contacto.obtenerEmail())
      * @contract.post verificarExistenciaDeContacto(contacto.obtenerEmail ())
@@ -58,6 +77,13 @@ public class Agenda {
             throw new ContactoDuplicadoException("El contacto ya existe en la agenda.");
         }
         this.contactos.agregar(contacto);
+        this.notificarContactoAgregado(contacto);
+    }
+
+    private void notificarContactoAgregado(Contacto contacto) {
+        for (AgendaObserver obs : observadores) {
+            obs.contactoAgregado(contacto);
+        }
     }
 
     /**
@@ -76,9 +102,18 @@ public class Agenda {
         Filtrator<Contacto> criterio = Contacto.filtroPorEmail(email);
         int posicion = contactos.indiceDe(criterio);
         if (posicion != -1) {
+            Contacto removido = contactos.obtener(posicion);
             contactos.remover(posicion);
+            this.notificarContactoEliminado(removido);
+            return true;
         }
-        return posicion != -1;
+        return false;
+    }
+
+    private void notificarContactoEliminado(Contacto contacto) {
+        for (AgendaObserver obs : observadores) {
+            obs.contactoEliminado(contacto);
+        }
     }
 
     /**
@@ -90,11 +125,39 @@ public class Agenda {
      * @param email el email del contacto a buscar.
      *
      * @return el contacto con el email especificado, o null si no existe.
-     * @contract.pre email != null
+     /**
+      * Busca un contacto individual por su email.
+      */
+     public Contacto buscarContactoPorEmail(String email) {
+         Objects.requireNonNull(email);
+         int posicion = contactos.indiceDe(Contacto.filtroPorEmail(email));
+         if (posicion != -1) {
+             return contactos.obtener(posicion);
+         }
+         return null;
+     }
+
+    /**
+     * Realiza una búsqueda delegando en una estrategia específica.
+     * Implementa el patrón Strategy.
+     *
+     * @param criterio término de búsqueda.
+     * @return los resultados de la búsqueda.
      */
-    public Contacto buscarContactoPorEmail(String email) {
-        int posicion = contactos.indiceDe(Contacto.filtroPorEmail(email));
-        return contactos.obtener(posicion);
+    public Iterable<Contacto> buscar(Filtrator<Contacto> criterio) {
+        return new FiltrableDecorador<>(this.contactos).filtrar(criterio);
+    }
+
+
+    /**
+     * Acepta la visita de un objeto para realizar operaciones externas.
+     * Implementa el patrón Visitor.
+     */
+    public void aceptar(AgendaVisitor visitor) {
+        visitor.visitarAgenda(this);
+        for (Contacto c : contactos) {
+            c.aceptar(visitor);
+        }
     }
 
     /**
@@ -174,5 +237,13 @@ public class Agenda {
         while (this.contactos.largo() > 0) {
             this.contactos.remover(0);
         }
+        for (AgendaObserver obs : observadores) {
+            obs.agendaLimpiada();
+        }
+    }
+
+    @Override
+    public Iterator<Contacto> iterator() {
+        return contactos.iterator();
     }
 }

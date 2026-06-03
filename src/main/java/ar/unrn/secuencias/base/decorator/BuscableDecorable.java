@@ -16,7 +16,7 @@ import java.util.Objects;
  *
  * @param <T> El tipo de elementos en la secuencia decorada.
  */
-public class BuscableDecorable<T> implements Buscable<T> {
+public class BuscableDecorable<T> extends IndexableDecorable<T> implements Buscable<T> {
 
     /**
      * El objeto buscable que está siendo decorado.
@@ -30,24 +30,11 @@ public class BuscableDecorable<T> implements Buscable<T> {
      * @throws NullPointerException si aDecorar es null.
      */
     public BuscableDecorable(Buscable<T> aDecorar) {
-        Objects.requireNonNull(aDecorar, "elementos no puede ser nulo.");
-        this.decorado = aDecorar;
+        super(aDecorar);
+        decorado = aDecorar;
     }
 
-    @Override
-    public void modificar(int indice, T valor) {
-        this.decorado.modificar(indice, valor);
-    }
 
-    @Override
-    public T obtener(int indice) {
-        return this.decorado.obtener(indice);
-    }
-
-    @Override
-    public int largo() {
-        return this.decorado.largo();
-    }
 
     @Override
     public boolean contiene(T elemento) {
@@ -81,12 +68,12 @@ public class BuscableDecorable<T> implements Buscable<T> {
     }
 
     @Override
-    public int coincidencias(Filtrator<T> criterio) {
+    public Iterable<T> coincidencias(Filtrator<T> criterio){
         return this.decorado.coincidencias(criterio);
     }
 
     @Override
-    public Iterator<T> iterator() {
-        return this.decorado.iterator();
+    public int cuantosCoinciden(Filtrator<T> criterio) {
+        return this.decorado.cuantosCoinciden(criterio);
     }
 }

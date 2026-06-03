@@ -25,6 +25,6 @@ public interface Filtrable<T> {
      * @contract.pre {@code criterio != null}
      * @contract.post El iterador retornado solo contiene elementos donde {@code criterio.cumple(elemento)} es {@code true}.
      */
-    Iterator<T> filtrar(Filtrator<T> criterio);
+    Iterable<T> filtrar(Filtrator<T> criterio);
 }
 

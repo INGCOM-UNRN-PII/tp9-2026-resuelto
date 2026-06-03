@@ -84,5 +84,8 @@ public interface Buscable<T> extends Indexable<T> {
      * @contract.pre {@code criterio != null}
      * @contract.post {@code result >= 0 && result <= largo()}
      */
-    int coincidencias(Filtrator<T> criterio);
+    int cuantosCoinciden(Filtrator<T> criterio);
+
+
+    Iterable<T> coincidencias(Filtrator<T> criterio);
 }

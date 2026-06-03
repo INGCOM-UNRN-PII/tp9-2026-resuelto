@@ -25,7 +25,7 @@ public class BuscableDecorableTest {
         assertTrue(decorador.contiene("Elemento"));
         assertEquals(0, decorador.indiceDe("Elemento"));
         assertEquals(0, decorador.ultimoIndiceDe("Elemento"));
-        assertEquals(1, decorador.coincidencias(s -> true));
+        assertEquals(1, decorador.cuantosCoinciden(s -> true));
         
         Iterator<String> it = decorador.iterator();
         assertTrue(it.hasNext());

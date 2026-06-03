@@ -11,14 +11,14 @@ import ar.unrn.secuencias.interfaces.Buscable;
  *
  * @param <T> El tipo de elementos en la secuencia.
  */
-public class BuscableSet<T> extends BuscableDecorable<T> {
+public class SetDecorador<T> extends BuscableDecorable<T> {
 
     /**
      * Crea un nuevo decorador de conjunto para la secuencia especificada.
      *
      * @param elementos la secuencia a decorar con restricciones de unicidad.
      */
-    public BuscableSet(Buscable<T> elementos) {
+    public SetDecorador(Buscable<T> elementos) {
         super(elementos);
     }
 

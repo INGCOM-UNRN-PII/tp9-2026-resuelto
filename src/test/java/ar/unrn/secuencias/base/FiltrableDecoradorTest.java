@@ -1,5 +1,6 @@
 package ar.unrn.secuencias.base;
 
+import ar.unrn.secuencias.base.decorator.FiltrableDecorador;
 import ar.unrn.secuencias.interfaces.Filtrator;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -10,12 +11,12 @@ import java.util.NoSuchElementException;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("Tests para ArregloFiltrable")
-public class ArregloFiltrableTest {
+public class FiltrableDecoradorTest {
 
     @Test
     @DisplayName("Filtrar elementos que cumplen una condición")
     void filtrarElementos() {
-        ArregloFiltrable<Integer> arreglo = new ArregloFiltrable<>();
+        FiltrableDecorador<Integer> arreglo = new FiltrableDecorador<>();
         arreglo.agregar(1);
         arreglo.agregar(2);
         arreglo.agregar(3);
@@ -35,7 +36,7 @@ public class ArregloFiltrableTest {
     @Test
     @DisplayName("Filtrar en secuencia vacía")
     void filtrarVacio() {
-        ArregloFiltrable<String> arreglo = new ArregloFiltrable<>();
+        FiltrableDecorador<String> arreglo = new FiltrableDecorador<>();
         Iterator<String> it = arreglo.filtrar(s -> true);
         assertFalse(it.hasNext());
     }
@@ -43,7 +44,7 @@ public class ArregloFiltrableTest {
     @Test
     @DisplayName("Filtrar cuando ningún elemento coincide")
     void filtrarSinCoincidencias() {
-        ArregloFiltrable<Integer> arreglo = new ArregloFiltrable<>();
+        FiltrableDecorador<Integer> arreglo = new FiltrableDecorador<>();
         arreglo.agregar(1);
         arreglo.agregar(3);
 

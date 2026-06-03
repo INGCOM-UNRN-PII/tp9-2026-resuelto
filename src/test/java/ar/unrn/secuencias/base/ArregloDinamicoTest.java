@@ -195,8 +195,8 @@ public class ArregloDinamicoTest {
         arreglo.agregar(10);
         arreglo.agregar(20);
         arreglo.agregar(30);
-        assertEquals(2, arreglo.coincidencias(n -> n >= 20));
-        assertEquals(0, arreglo.coincidencias(n -> n < 0));
+        assertEquals(2, arreglo.cuantosCoinciden(n -> n >= 20));
+        assertEquals(0, arreglo.cuantosCoinciden(n -> n < 0));
     }
 
     @Test
