@@ -3,6 +3,7 @@ package ar.unrn.secuencias.base;
 import ar.unrn.secuencias.interfaces.Filtrable;
 import ar.unrn.secuencias.interfaces.Filtrator;
 
+import javax.annotation.Nullable;
 import java.util.Iterator;
 
 /**
@@ -37,6 +38,7 @@ public class ArregloFiltrable<T> extends ArregloDinamico<T> implements Filtrable
             /*
              * Verificar que al menos exista uno que cumpla con este criterio es fundamental para respetar el contrato de Iterable.
              */
+            @Nullable
             private Integer proximoIndiceValido = obtenerProximoIndiceValido(indice);
 
             /**
@@ -76,6 +78,7 @@ public class ArregloFiltrable<T> extends ArregloDinamico<T> implements Filtrable
              * @param desde la posición desde donde comenzar la búsqueda (inclusive).
              * @return el índice del próximo elemento que cumple, o null si no existe.
              */
+            @Nullable
             private Integer obtenerProximoIndiceValido(int desde) {
                 for (int i = desde; i < largo(); i++) {
                     if (criterio.cumple(obtener(i))) {

@@ -328,20 +328,6 @@ public class ArregloDinamico<T> implements
     }
 
     /**
-     * Verifica que un rango sea válido para sub-secuencias.
-     *
-     * @param indiceDesde límite inferior.
-     * @param indiceHasta límite superior.
-     */
-    private void validarRango(int indiceDesde, int indiceHasta) {
-        if (indiceDesde < 0 || indiceHasta < indiceDesde || indiceHasta > largo) {
-            throw new IndiceFueraDeRangoException(
-                    "Rango inválido [" + indiceDesde + ", " + indiceHasta + ") para largo " + largo
-            );
-        }
-    }
-
-    /**
      * Verifica política no-null del motor base.
      *
      * @param valor elemento a validar.

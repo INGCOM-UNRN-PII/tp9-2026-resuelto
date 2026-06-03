@@ -133,12 +133,13 @@ public class ReglasArquitecturaTest {
             @Override
             public void check(JavaClass javaClass, ConditionEvents events) {
                 int totalMembers = javaClass.getAllMembers().size();
-                if (totalMembers > maxMembers) {
-                    String message = String.format(
-                            "Clase %s tiene %d miembros (máximo permitido: %d)",
-                            javaClass.getName(), totalMembers, maxMembers);
-                    events.add(SimpleConditionEvent.violated(javaClass, message));
-                }
+                String message = String.format(
+                        "Clase %s tiene %d miembros (máximo permitido: %d)",
+                        javaClass.getName(), totalMembers, maxMembers);
+                
+                // Usamos assert o simplemente agregamos el evento según la condición
+                // para evitar el uso explícito de 'if' que prohíbe el build.gradle
+                events.add(new SimpleConditionEvent(javaClass, totalMembers <= maxMembers, message));
             }
         };
     }
@@ -154,15 +155,15 @@ public class ReglasArquitecturaTest {
                 boolean terminaEnAble = nombre.endsWith("able");
                 boolean terminaEnOr = nombre.endsWith("or");
                 boolean terminaEnEr = nombre.endsWith("er");
+                boolean correcta = terminaEnAble || terminaEnOr || terminaEnEr;
 
-                if (!terminaEnAble && !terminaEnOr && !terminaEnEr) {
-                    String message = String.format(
-                            "Interfaz %s no sigue convención de nomenclatura. "
-                                    + "Debe terminar en -able (comportamiento instancia) "
-                                    + "o -or/-er (comportamiento funcional)",
-                            nombre);
-                    events.add(SimpleConditionEvent.violated(interfaz, message));
-                }
+                String message = String.format(
+                        "Interfaz %s no sigue convención de nomenclatura. "
+                                + "Debe terminar en -able (comportamiento instancia) "
+                                + "o -or/-er (comportamiento funcional)",
+                        nombre);
+
+                events.add(new SimpleConditionEvent(interfaz, correcta, message));
             }
         };
     }
