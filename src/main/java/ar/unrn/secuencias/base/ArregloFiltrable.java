@@ -1,11 +1,11 @@
 package ar.unrn.secuencias.base;
 
-import ar.unrn.secuencias.interfaces.Filtrator;
 import ar.unrn.secuencias.interfaces.Filtrable;
+import ar.unrn.secuencias.interfaces.Filtrator;
 
 import java.util.Iterator;
 
-public class ArregloFiltrable <T> extends ArregloDinamico<T> implements Filtrable<T> {
+public class ArregloFiltrable<T> extends ArregloDinamico<T> implements Filtrable<T> {
 
     /**
      * Retorna un iterador que itera únicamente sobre los elementos que cumplen el criterio.
@@ -15,15 +15,19 @@ public class ArregloFiltrable <T> extends ArregloDinamico<T> implements Filtrabl
      * El orden de iteración se preserva respecto al orden original de la secuencia.</p>
      *
      * @param criterio el predicado que define qué elementos incluir.
+     *
      * @return un iterador que retorna solo los elementos que cumplen el criterio.
      * @contract.pre criterio != null
      * @contract.post el iterador comienza en el primer elemento que cumple el criterio,
-     *                o hasNext() retorna false si ninguno cumple.
+     * o hasNext() retorna false si ninguno cumple.
      */
     @Override
     public Iterator<T> filtrar(Filtrator<T> criterio) {
         return new Iterator<T>() {
             private int indice = 0;
+            /*
+             * Verificar que al menos exista uno que cumpla con este criterio es fundamental para respetar el contrato de Iterable.
+             */
             private Integer proximoIndiceValido = obtenerProximoIndiceValido(indice);
 
             /**
