@@ -91,46 +91,6 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
         return resultado;
     }
 
-    public String obtenerEmail() {
-        return this.email;
-    }
-
-    /**
-     * Retorna el nombre del contacto.
-     *
-     * @return el nombre del contacto.
-     */
-    public String obtenerNombre() {
-        return this.nombre;
-    }
-
-    /**
-     * Retorna el apellido del contacto.
-     *
-     * @return el apellido del contacto.
-     */
-    public String obtenerApellido() {
-        return this.apellido;
-    }
-
-    /**
-     * Retorna la fecha de nacimiento del contacto.
-     *
-     * @return la fecha de nacimiento.
-     */
-    public LocalDate obtenerFechaNacimiento() {
-        return this.fechaNacimiento;
-    }
-
-    /**
-     * Retorna la fecha del último contacto.
-     *
-     * @return la fecha del último contacto registrado.
-     */
-    public LocalDate obtenerFechaUltimoContacto() {
-        return this.fechaUltimoContacto;
-    }
-
     /**
      * Compara este contacto con otro utilizando el email como clave natural.
      *
@@ -170,7 +130,7 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
      *
      * @return un Comparator que ordena por email ascendentemente.
      */
-    public static Comparator<Contacto> porEmail() {
+    public static Comparator<Contacto> ordenPorEmail() {
         return new Comparator<Contacto>() {
             /**
              * Compara dos contactos por email.
@@ -193,7 +153,7 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
      *
      * @return un Comparator que ordena por nombre ascendentemente.
      */
-    public static Comparator<Contacto> porNombre() {
+    public static Comparator<Contacto> ordenPorNombre() {
         return new Comparator<Contacto>() {
             /**
              * Compara dos contactos por nombre.
@@ -216,7 +176,7 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
      *
      * @return un Comparator que ordena por apellido ascendentemente.
      */
-    public static Comparator<Contacto> porApellido() {
+    public static Comparator<Contacto> ordenPorApellido() {
         return new Comparator<Contacto>() {
             /**
              * Compara dos contactos por apellido.
@@ -239,7 +199,7 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
      *
      * @return un Comparator que ordena por fecha de nacimiento ascendentemente.
      */
-    public static Comparator<Contacto> porFechaNacimiento() {
+    public static Comparator<Contacto> ordenPorFechaNacimiento() {
         return new Comparator<Contacto>() {
             /**
              * Compara dos contactos por fecha de nacimiento.
@@ -262,7 +222,7 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
      *
      * @return un Comparator que ordena por fecha de último contacto ascendentemente.
      */
-    public static Comparator<Contacto> porFechaUltimoContacto() {
+    public static Comparator<Contacto> ordenPorFechaUltimoContacto() {
         return new Comparator<Contacto>() {
             /**
              * Compara dos contactos por fecha de último contacto.
@@ -284,7 +244,7 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
      * @param email el email a buscar.
      * @return un Filtrator que retorna true para contactos con este email exacto.
      */
-    public Filtrator<Contacto> porEmail(String email) {
+    public static Filtrator<Contacto> filtroPorEmail(String email) {
         return new Filtrator<Contacto>() {
             /**
              * Verifica si el contacto tiene el email especificado.
@@ -307,7 +267,7 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
      * @param nombre la cadena a buscar dentro del nombre.
      * @return un Filtrator que retorna true para contactos cuyo nombre contiene la cadena.
      */
-    public Filtrator<Contacto> porNombre(String nombre) {
+    public static Filtrator<Contacto> filtroPorNombre(String nombre) {
         return new Filtrator<Contacto>() {
             /**
              * Verifica si el nombre del contacto contiene la cadena de búsqueda.
@@ -330,7 +290,7 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
      * @param apellido la cadena a buscar dentro del apellido.
      * @return un Filtrator que retorna true para contactos cuyo apellido contiene la cadena.
      */
-    public Filtrator<Contacto> porApellido(String apellido) {
+    public Filtrator<Contacto> filtroPorApellido(String apellido) {
         return new Filtrator<Contacto>() {
             /**
              * Verifica si el apellido del contacto contiene la cadena de búsqueda.
@@ -351,7 +311,7 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
      * @param fecha la fecha de nacimiento a buscar.
      * @return un Filtrator que retorna true para contactos nacidos en esta fecha.
      */
-    public Filtrator<Contacto> porFechaNacimiento(LocalDate fecha) {
+    public Filtrator<Contacto> filtroPorFechaNacimiento(LocalDate fecha) {
         return new Filtrator<Contacto>() {
             /**
              * Verifica si el contacto tiene la fecha de nacimiento especificada.
@@ -372,7 +332,7 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
      * @param fecha la fecha de último contacto a buscar.
      * @return un Filtrator que retorna true para contactos con este último contacto.
      */
-    public Filtrator<Contacto> porFechaUltimoContacto(LocalDate fecha) {
+    public Filtrator<Contacto> filtroPorFechaUltimoContacto(LocalDate fecha) {
         return new Filtrator<Contacto>() {
             /**
              * Verifica si el contacto tiene la fecha de último contacto especificada.
