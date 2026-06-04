@@ -1,5 +1,6 @@
 package ar.unrn.secuencias.base;
 
+import ar.unrn.secuencias.base.decorator.FiltrableDecorador;
 import ar.unrn.secuencias.excepciones.ConfiguracionInvalidaException;
 import ar.unrn.secuencias.excepciones.ElementoNuloException;
 import ar.unrn.secuencias.excepciones.IndiceFueraDeRangoException;
@@ -329,73 +330,7 @@ public class ArregloDinamico<T> implements
      */
     @Override
     public Iterable<T> coincidencias(Filtrator<T> criterio) {
-        return new Iterable<T>() {
-            /**
-             * Crea un iterador sobre las coincidencias del criterio.
-             *
-             * @return iterador de elementos coincidentes.
-             */
-            @Override
-            public Iterator<T> iterator() {
-                return new Iterator<T>() {
-                    /**
-                     * Próxima posición de búsqueda para el recorrido perezoso.
-                     */
-                    private int indice = 0;
-
-                    /**
-                     * Índice actual listo para devolver o null si no quedan coincidencias.
-                     */
-                    private Integer proximoIndiceValido = buscarProximo(0);
-
-                    /**
-                     * Busca el próximo índice válido desde una posición dada.
-                     *
-                     * @param desde posición inicial de búsqueda.
-                     *
-                     * @return índice válido o null cuando no hay más coincidencias.
-                     */
-                    @javax.annotation.Nullable
-                    private Integer buscarProximo(int desde) {
-                        Integer resultado = null;
-                        for (int i = desde; i < largo; i++) {
-                            if (criterio.cumple(elementos[i])) {
-                                resultado = i;
-                                break;
-                            }
-                        }
-                        return resultado;
-                    }
-
-                    /**
-                     * Informa si existe una coincidencia pendiente de devolver.
-                     *
-                     * @return true si existe un próximo elemento; false en caso contrario.
-                     */
-                    @Override
-                    public boolean hasNext() {
-                        return proximoIndiceValido != null;
-                    }
-
-                    /**
-                     * Retorna la próxima coincidencia y avanza el cursor interno.
-                     *
-                     * @return siguiente elemento que cumple el criterio.
-                     * @throws java.util.NoSuchElementException cuando no hay más coincidencias.
-                     */
-                    @Override
-                    public T next() {
-                        if (!hasNext()) {
-                            throw new java.util.NoSuchElementException();
-                        }
-                        T valor = elementos[proximoIndiceValido];
-                        indice = proximoIndiceValido + 1;
-                        proximoIndiceValido = buscarProximo(indice);
-                        return valor;
-                    }
-                };
-            }
-        };
+        return new FiltrableDecorador<T>(this).filtrar(criterio);
     }
 
     /**
