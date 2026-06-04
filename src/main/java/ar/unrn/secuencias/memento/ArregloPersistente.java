@@ -34,12 +34,13 @@ public class ArregloPersistente<T> implements
     private final ArregloDinamico<T> motor;
 
     /**
-     * Crea un arreglo persistente usando serialización Java por defecto.
+     * Crea un arreglo persistente con serialización explícita para el tipo de elemento.
      *
      * @param storage almacenamiento de snapshots.
+     * @param codec   codec para serializar y deserializar elementos.
      */
-    public ArregloPersistente(MementoStorage storage) {
-        this(storage, new JavaStateSerializer<>());
+    public ArregloPersistente(MementoStorage storage, ElementoCodec<T> codec) {
+        this(storage, new SnapshotSerializer<>(codec));
     }
 
     /**
@@ -227,8 +228,14 @@ public class ArregloPersistente<T> implements
      * @param <T> tipo de elemento.
      */
     public static final class Snapshot<T> implements EstadoMemento {
-        private static final long serialVersionUID = 1L;
         private final ArregloDinamico<T> elementos;
+
+        /**
+         * Crea un snapshot vacío.
+         */
+        public Snapshot() {
+            this.elementos = new ArregloDinamico<>();
+        }
 
         /**
          * Construye el snapshot copiando defensivamente los elementos.
@@ -245,9 +252,29 @@ public class ArregloPersistente<T> implements
          * @param elementos origen de elementos.
          */
         public Snapshot(Iterable<T> elementos) {
-            this.elementos = new ArregloDinamico<>(
-                    Objects.requireNonNull(elementos, "Los elementos del snapshot no pueden ser null.")
-            );
+            this();
+            Objects.requireNonNull(elementos, "Los elementos del snapshot no pueden ser null.");
+            for (T elemento : elementos) {
+                this.elementos.agregar(elemento);
+            }
+        }
+
+        /**
+         * Agrega un elemento al snapshot.
+         *
+         * @param valor elemento a agregar.
+         */
+        public void agregar(T valor) {
+            this.elementos.agregar(valor);
+        }
+
+        /**
+         * Devuelve la cantidad de elementos del snapshot.
+         *
+         * @return largo del snapshot.
+         */
+        public int largo() {
+            return this.elementos.largo();
         }
 
         /**

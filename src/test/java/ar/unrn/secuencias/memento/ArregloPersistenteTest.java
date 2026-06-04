@@ -13,7 +13,7 @@ class ArregloPersistenteTest {
 
     @Test
     void persistirYRestaurarEnMemoria() {
-        ArregloPersistente<String> arreglo = new ArregloPersistente<>(new InMemoryMementoStorage());
+        ArregloPersistente<String> arreglo = new ArregloPersistente<>(new InMemoryMementoStorage(), CodecsBasicos.STRING);
         arreglo.agregar("a");
         arreglo.agregar("b");
         arreglo.guardarSnapshot("v1");
@@ -27,7 +27,7 @@ class ArregloPersistenteTest {
 
     @Test
     void eliminarYValidarSnapshotsEnMemoria() {
-        ArregloPersistente<Integer> arreglo = new ArregloPersistente<>(new InMemoryMementoStorage());
+        ArregloPersistente<Integer> arreglo = new ArregloPersistente<>(new InMemoryMementoStorage(), CodecsBasicos.INTEGER);
         arreglo.agregar(1);
         arreglo.guardarSnapshot("base");
         assertTrue(arreglo.existeSnapshot("base"));
@@ -40,12 +40,12 @@ class ArregloPersistenteTest {
     @Test
     void persistirEnDisco(@TempDir Path tempDir) {
         FileMementoStorage storage = new FileMementoStorage(tempDir);
-        ArregloPersistente<String> arreglo1 = new ArregloPersistente<>(storage);
+        ArregloPersistente<String> arreglo1 = new ArregloPersistente<>(storage, CodecsBasicos.STRING);
         arreglo1.agregar("uno");
         arreglo1.agregar("dos");
         arreglo1.guardarSnapshot("en-disco");
 
-        ArregloPersistente<String> arreglo2 = new ArregloPersistente<>(storage);
+        ArregloPersistente<String> arreglo2 = new ArregloPersistente<>(storage, CodecsBasicos.STRING);
         arreglo2.restaurarSnapshot("en-disco");
         assertEquals(List.of("uno", "dos"), arreglo2.comoLista());
     }
@@ -63,19 +63,22 @@ class ArregloPersistenteTest {
     }
 
     @Test
-    void serializadorJavaCubreErroresYExito() {
-        JavaStateSerializer<EstadoPrueba> serializer = new JavaStateSerializer<>();
+    void serializadorSnapshotCubreErroresYExito() {
+        SnapshotSerializer<String> serializer = new SnapshotSerializer<>(CodecsBasicos.STRING);
         assertThrows(NullPointerException.class, () -> serializer.serializar(null));
         assertThrows(NullPointerException.class, () -> serializer.deserializar(null));
 
-        JavaStateSerializer<EstadoPrueba> okSerializer = new JavaStateSerializer<>();
-        BloqueSerializado datos = okSerializer.serializar(new EstadoPrueba("valor"));
-        assertEquals("valor", okSerializer.deserializar(datos).valor());
+        ArregloPersistente.Snapshot<String> snapshot = new ArregloPersistente.Snapshot<>();
+        snapshot.agregar("valor");
+        BloqueSerializado datos = serializer.serializar(snapshot);
+        ArregloPersistente.Snapshot<String> deserializado = serializer.deserializar(datos);
+        assertEquals(1, deserializado.largo());
+        assertEquals("valor", deserializado.elementos().obtener(0));
     }
 
     @Test
     void comportamientoTransparenteComoArregloDinamico() {
-        ArregloPersistente<String> arreglo = new ArregloPersistente<>(new InMemoryMementoStorage());
+        ArregloPersistente<String> arreglo = new ArregloPersistente<>(new InMemoryMementoStorage(), CodecsBasicos.STRING);
         arreglo.agregar("c");
         arreglo.agregar("a");
         arreglo.agregar("b");
@@ -97,18 +100,5 @@ class ArregloPersistenteTest {
         assertEquals("a", ordenados.next());
         assertEquals("b", ordenados.next());
         assertEquals("d", ordenados.next());
-    }
-
-    private static final class EstadoPrueba implements EstadoMemento {
-        private static final long serialVersionUID = 1L;
-        private final String valor;
-
-        private EstadoPrueba(String valor) {
-            this.valor = valor;
-        }
-
-        private String valor() {
-            return valor;
-        }
     }
 }
