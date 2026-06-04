@@ -17,6 +17,10 @@ import ar.unrn.secuencias.excepciones.ElementoNuloException;
  * </ul>
  *
  * @param <T> Tipo de los elementos.
+ *
+ * @contract.invar para todo e, si contiene(e) entonces indiceDe(e) >= 0 y
+ * ultimoIndiceDe(e) >= indiceDe(e)
+ * @contract.invar para todo criterio c válido, 0 <= cuantosCoinciden(c) <= largo()
  */
 public interface Buscable<T> extends Indexable<T> {
 
@@ -29,6 +33,7 @@ public interface Buscable<T> extends Indexable<T> {
      * {@link Object#equals(Object)}.
      *
      * @throws ElementoNuloException si la implementación no permite buscar nulos.
+     * @contract.post {@code result == (indiceDe(elemento) != -1)}
      */
     boolean contiene(T elemento);
 
@@ -40,6 +45,7 @@ public interface Buscable<T> extends Indexable<T> {
      * @return {@code true} si al menos un elemento satisface {@code criterio.cumple(e)}.
      *
      * @contract.pre {@code criterio != null}
+     * @contract.post {@code result == (indiceDe(criterio) != -1)}
      */
     boolean contiene(Filtrator<T> criterio);
 
@@ -50,6 +56,7 @@ public interface Buscable<T> extends Indexable<T> {
      *
      * @return Índice base cero o -1 si no se encuentra.
      *
+     * @contract.post {@code result >= -1 && result < largo()}
      * @contract.post {@code result == -1 || obtener(result).equals(elemento)}
      */
     int indiceDe(T elemento);
@@ -62,6 +69,7 @@ public interface Buscable<T> extends Indexable<T> {
      * @return Índice base cero de la primera coincidencia o -1 si no se encuentra.
      *
      * @contract.pre {@code criterio != null}
+     * @contract.post {@code result >= -1 && result < largo()}
      * @contract.post {@code result == -1 || criterio.cumple(obtener(result))}
      */
     int indiceDe(Filtrator<T> criterio);
@@ -73,6 +81,7 @@ public interface Buscable<T> extends Indexable<T> {
      *
      * @return Índice base cero o -1 si no se encuentra.
      *
+     * @contract.post {@code result >= -1 && result < largo()}
      * @contract.post {@code result == -1 || obtener(result).equals(elemento)}
      */
     int ultimoIndiceDe(T elemento);
@@ -85,6 +94,7 @@ public interface Buscable<T> extends Indexable<T> {
      * @return Índice base cero de la última coincidencia o -1 si no se encuentra.
      *
      * @contract.pre {@code criterio != null}
+     * @contract.post {@code result >= -1 && result < largo()}
      * @contract.post {@code result == -1 || criterio.cumple(obtener(result))}
      */
     int ultimoIndiceDe(Filtrator<T> criterio);
@@ -101,6 +111,20 @@ public interface Buscable<T> extends Indexable<T> {
      */
     int cuantosCoinciden(Filtrator<T> criterio);
 
-
+    /**
+     * Retorna una vista iterable de las coincidencias para el criterio dado.
+     *
+     * <p>La iteración debe exponer únicamente elementos que cumplan el criterio,
+     * respetando el orden lógico de la secuencia original.</p>
+     *
+     * @param criterio El predicado a evaluar.
+     *
+     * @return Un iterable con todas las coincidencias en orden de aparición.
+     *
+     * @contract.pre {@code criterio != null}
+     * @contract.post cada elemento e iterado cumple {@code criterio.cumple(e)}
+     * @contract.post la cantidad de elementos iterados es exactamente
+     * {@code cuantosCoinciden(criterio)}
+     */
     Iterable<T> coincidencias(Filtrator<T> criterio);
 }

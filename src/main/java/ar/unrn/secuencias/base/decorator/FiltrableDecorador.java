@@ -17,7 +17,8 @@ import java.util.Iterator;
  *
  * @param <T> El tipo de elementos contenidos.
  */
-public class FiltrableDecorador<T> extends IndexableDecorable<T> implements Filtrable<T> {
+public class FiltrableDecorador<T> extends IndexableDecorable<T>
+                                   implements Filtrable<T> {
 
     /**
      * Crea un nuevo decorador de filtrado para la secuencia especificada.

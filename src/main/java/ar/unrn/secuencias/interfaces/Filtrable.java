@@ -1,7 +1,5 @@
 package ar.unrn.secuencias.interfaces;
 
-import java.util.Iterator;
-
 /**
  * Define un contrato para secuencias que pueden ser filtradas basándose en un criterio.
  *
@@ -23,7 +21,7 @@ public interface Filtrable<T> {
      *
      * @param criterio El predicado que define qué elementos incluir en el resultado.
      *
-     * @return Un {@link Iterator} que contiene solo los elementos que satisfacen
+     * @return Un {@link Iterable} que contiene solo los elementos que satisfacen
      * {@code criterio.cumple(e)}.
      *
      * @contract.pre {@code criterio != null}

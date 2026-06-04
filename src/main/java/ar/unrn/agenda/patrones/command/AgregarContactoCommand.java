@@ -22,12 +22,12 @@ public class AgregarContactoCommand implements AgendaCommand {
     /**
      * Crea un nuevo comando para insertar un contacto.
      *
-     * @param agenda   la agenda de destino.
-     * @param contacto el contacto a añadir.
+     * @param unaAgenda   como destino.
+     * @param unContacto  a añadir.
      */
-    public AgregarContactoCommand(Agenda agenda, Contacto contacto) {
-        this.agenda = agenda;
-        this.contacto = contacto;
+    public AgregarContactoCommand(Agenda unaAgenda, Contacto unContacto) {
+        this.agenda = unaAgenda;
+        this.contacto = unContacto;
     }
 
     /**
