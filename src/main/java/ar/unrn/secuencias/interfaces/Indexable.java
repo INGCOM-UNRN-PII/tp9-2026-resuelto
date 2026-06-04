@@ -22,7 +22,7 @@ import ar.unrn.secuencias.excepciones.IndiceFueraDeRangoException;
  *
  * @param <T> El tipo de los elementos contenidos. Debe ser consistente en toda la secuencia.
  */
-public interface Indexable<T> extends Iterable<T>{
+public interface Indexable<T> extends Iterable<T> {
 
     /**
      * Reemplaza el elemento en la posición especificada por el valor provisto.

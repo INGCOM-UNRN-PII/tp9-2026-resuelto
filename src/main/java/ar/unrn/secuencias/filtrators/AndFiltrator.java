@@ -18,6 +18,7 @@ public class AndFiltrator<T> implements Filtrator<T> {
      *
      * @param filtro1 El primer filtro.
      * @param filtro2 El segundo filtro.
+     *
      * @throws NullPointerException si alguno de los filtros es null.
      */
     public AndFiltrator(Filtrator<T> filtro1, Filtrator<T> filtro2) {
@@ -32,6 +33,7 @@ public class AndFiltrator<T> implements Filtrator<T> {
      * Verifica si el elemento cumple ambas condiciones (AND lógico).
      *
      * @param elemento El elemento a evaluar.
+     *
      * @return true si el elemento cumple ambas condiciones, false en caso contrario.
      */
     @Override

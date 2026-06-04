@@ -9,9 +9,6 @@ import java.io.IOException;
  */
 public final class CodecsBasicos {
 
-    private CodecsBasicos() {
-    }
-
     /**
      * Codec para {@link String}.
      */
@@ -26,7 +23,6 @@ public final class CodecsBasicos {
             return in.readUTF();
         }
     };
-
     /**
      * Codec para {@link Integer}.
      */
@@ -41,4 +37,7 @@ public final class CodecsBasicos {
             return in.readInt();
         }
     };
+
+    private CodecsBasicos() {
+    }
 }

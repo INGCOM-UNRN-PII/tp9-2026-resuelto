@@ -1,7 +1,6 @@
 package ar.unrn.agenda.modelo;
 
 import ar.unrn.secuencias.base.ArregloDinamico;
-import ar.unrn.secuencias.interfaces.Buscable;
 
 /**
  * Representa una colección nombrada de contactos o subgrupos, implementando el patrón Composite.
@@ -26,6 +25,7 @@ public class Grupo implements ContactoComposite {
      * Inicializa un nuevo grupo vacío con el nombre especificado.
      *
      * @param nombre el nombre que identifica al grupo.
+     *
      * @contract.pre {@code nombre != null && !nombre.isEmpty()}
      */
     public Grupo(String nombre) {
@@ -40,6 +40,7 @@ public class Grupo implements ContactoComposite {
      * Agrega un nuevo componente (contacto o subgrupo) al grupo.
      *
      * @param componente el componente a integrar al grupo.
+     *
      * @contract.pre {@code componente != null}
      * @contract.post {@code cantidadTotal()} se incrementa según el tamaño del componente agregado.
      */
@@ -54,6 +55,7 @@ public class Grupo implements ContactoComposite {
      * Elimina un componente del grupo.
      *
      * @param componente el componente a eliminar.
+     *
      * @return {@code true} si el componente fue encontrado y eliminado.
      */
     public boolean removerMiembro(ContactoComposite componente) {
@@ -83,7 +85,7 @@ public class Grupo implements ContactoComposite {
     @Override
     public int cantidadTotal() {
         int total = 0;
-        for(ContactoComposite compuestos: this.miembros){
+        for (ContactoComposite compuestos : this.miembros) {
             total = total + compuestos.cantidadTotal();
         }
         return total;
@@ -95,6 +97,7 @@ public class Grupo implements ContactoComposite {
      * <p>Utiliza cortocircuito: se detiene en la primera coincidencia encontrada.</p>
      *
      * @param contacto el contacto a buscar.
+     *
      * @return {@code true} si el contacto es miembro directo o indirecto del grupo.
      */
     @Override

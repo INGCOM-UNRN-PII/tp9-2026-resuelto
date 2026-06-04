@@ -13,6 +13,7 @@ import ar.unrn.secuencias.base.decorator.SetDecorador;
 import ar.unrn.secuencias.filtrators.AndFiltrator;
 import ar.unrn.secuencias.filtrators.NotFiltrator;
 import ar.unrn.secuencias.interfaces.Filtrator;
+
 import java.time.LocalDate;
 import java.time.ZoneId;
 
@@ -44,21 +45,21 @@ public class AgendaApp {
         ArregloDinamico<Contacto> motorBase = new ArregloDinamico<>();
         SetDecorador<Contacto> decoradorSet = new SetDecorador<>(motorBase);
         OrdenableDecorator<Contacto> motorOrdenable = new OrdenableDecorator<>(decoradorSet);
-        
+
         // Inyectamos el motor desacoplado mediante un Adapter
         Agenda agenda = new Agenda(new RepositorioAdapter<>(motorOrdenable));
-        
+
         System.out.println("--- 1. Carga de Contactos ---");
         Contacto juan = new Contacto("Juan", "Perez", "juan@test.com", LocalDate.of(1990, 1, 1), LocalDate.now(ZoneId.systemDefault()));
         Contacto ana = new Contacto("Ana", "Gomez", "ana@test.com", LocalDate.of(1992, 5, 5), LocalDate.now(ZoneId.systemDefault()));
         Contacto carlos = new Contacto("Carlos", "Alvarez", "carlos@test.com", LocalDate.of(1985, 3, 10), LocalDate.now(ZoneId.systemDefault()));
         Contacto beatriz = new Contacto("Beatriz", "Perez", "beatriz@test.com", LocalDate.of(1988, 8, 20), LocalDate.now(ZoneId.systemDefault()));
-        
+
         agenda.agregarContacto(juan);
         agenda.agregarContacto(ana);
         agenda.agregarContacto(carlos);
         agenda.agregarContacto(beatriz);
-        
+
         try {
             System.out.println("Intentando agregar un duplicado (juan@test.com)...");
             agenda.agregarContacto(new Contacto("Juan", "Perez", "juan@test.com", LocalDate.now(ZoneId.systemDefault()), LocalDate.now(ZoneId.systemDefault())));
@@ -74,7 +75,7 @@ public class AgendaApp {
 
         // 3. Filtrado Avanzado con Composición de Filtrators
         System.out.println("\n--- 3. Filtrado con Lógica Combinada ---");
-        
+
         // Aplicamos el decorador de filtrado sobre el motor de la agenda (que ya es indexable)
         FiltrableDecorador<Contacto> filtrable = new FiltrableDecorador<>(motorBase);
 
@@ -94,7 +95,7 @@ public class AgendaApp {
 
         // Composición: (Apellido Perez) AND (Nacido en 1985 o 1988)
         Filtrator<Contacto> criterioCombinado = new AndFiltrator<>(apellidoPerez, nacidoAntesDe1990);
-        
+
         System.out.println("Buscando contactos con Apellido 'Perez' AND (Nacidos en 1985 o 1988):");
         for (Contacto c : filtrable.filtrar(criterioCombinado)) {
             System.out.println(" [F] " + c.toString());
@@ -108,28 +109,28 @@ public class AgendaApp {
 
         // 4. Estructura Jerárquica Compleja (Pattern Composite)
         System.out.println("\n--- 4. Organización Jerárquica (Composite) ---");
-        
+
         // Nivel 3: Subgrupos muy específicos
         Grupo amigosSecundario = new Grupo("Amigos del Secundario");
         amigosSecundario.agregarMiembro(juan);
-        
+
         Grupo amigosFacultad = new Grupo("Amigos de la Facultad");
         amigosFacultad.agregarMiembro(ana);
-        
+
         // Nivel 2: Grupos intermedios
         Grupo circuloSocial = new Grupo("Círculo Social");
         circuloSocial.agregarMiembro(amigosSecundario);
         circuloSocial.agregarMiembro(amigosFacultad);
-        
+
         Grupo trabajo = new Grupo("Entorno Laboral");
         trabajo.agregarMiembro(beatriz);
-        
+
         // Nivel 1: Grupo raíz de la jerarquía
         Grupo contactosOrganizados = new Grupo("Jerarquía de Contactos");
         contactosOrganizados.agregarMiembro(circuloSocial);
         contactosOrganizados.agregarMiembro(trabajo);
         contactosOrganizados.agregarMiembro(carlos); // Miembro directo (hoja)
-        
+
         System.out.println("Estructura creada:");
         System.out.println(" - " + contactosOrganizados.obtenerNombre() + " (Raíz)");
         System.out.println("    |-- " + circuloSocial.obtenerNombre());
@@ -137,11 +138,11 @@ public class AgendaApp {
         System.out.println("    |    |-- " + amigosFacultad.obtenerNombre());
         System.out.println("    |-- " + trabajo.obtenerNombre());
         System.out.println("    |-- " + carlos.obtenerNombre() + " (Hoja)");
-        
+
         System.out.println("\nValidación Recursiva:");
         System.out.println(" > Total en 'Jerarquía de Contactos': " + contactosOrganizados.cantidadTotal());
         System.out.println(" > Total en 'Círculo Social': " + circuloSocial.cantidadTotal());
-        
+
         System.out.println("\nBúsqueda Transparente:");
         System.out.println(" ¿Está Juan (Secundario) en la raíz? " + (contactosOrganizados.contiene(juan) ? "Sí" : "No"));
         System.out.println(" ¿Está Beatriz (Trabajo) en Círculo Social? " + (circuloSocial.contiene(beatriz) ? "Sí" : "No"));

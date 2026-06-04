@@ -26,6 +26,7 @@ public class SetDecorador<T> extends SecuenciaDecorator<T> {
      * Agrega un elemento, verificando primero que no exista ya en la secuencia.
      *
      * @param valor elemento a agregar.
+     *
      * @throws IllegalArgumentException si el valor ya existe.
      */
     @Override
@@ -41,6 +42,7 @@ public class SetDecorador<T> extends SecuenciaDecorator<T> {
      *
      * @param indice índice a modificar.
      * @param valor  nuevo valor a insertar.
+     *
      * @throws IllegalArgumentException si el valor ya existe en cualquier posición de la secuencia.
      */
     @Override

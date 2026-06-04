@@ -2,6 +2,7 @@ package ar.unrn.secuencias.comparators;
 
 import ar.unrn.secuencias.base.ArregloDinamico;
 import ar.unrn.secuencias.interfaces.Indexable;
+
 import java.util.Comparator;
 
 /**
@@ -38,6 +39,7 @@ public class ComparatorCompuesto<T> implements Comparator<T> {
      *
      * @param o1 el primer objeto a comparar.
      * @param o2 el segundo objeto a comparar.
+     *
      * @return el resultado del primer comparador que encuentre una diferencia, o cero si son iguales para todos.
      */
     @Override

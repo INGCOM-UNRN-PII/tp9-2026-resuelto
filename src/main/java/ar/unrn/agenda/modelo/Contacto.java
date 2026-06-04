@@ -5,8 +5,8 @@ import ar.unrn.agenda.patrones.visitor.AgendaVisitor;
 import ar.unrn.secuencias.interfaces.Filtrator;
 
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.Comparator;
 import java.util.Locale;
 import java.util.Objects;
@@ -56,75 +56,6 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
         this.fechaNacimiento = fechaNacimiento;
         this.fechaUltimoContacto = fechaUltimoContacto;
     }
-
-
-    @Override
-    public boolean equals(Object obj) {
-        boolean esIgual = false;
-        if (obj instanceof Contacto otro) {
-            esIgual = this.email.equals(otro.email);
-        }
-        return esIgual;
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(this.email);
-    }
-
-    @Override
-    public String toString() {
-        return this.nombre + " " + this.apellido + " <" + this.email + ">";
-    }
-
-    /**
-     * Formatea los datos del contacto según una plantilla.
-     *
-     * @param formato plantilla con placeholders
-     *
-     * @return la cadena formateada
-     */
-    public String formatear(String formato) {
-        String resultado = formato;
-        resultado = resultado.replace("{nombre}", this.nombre);
-        resultado = resultado.replace("{apellido}", this.apellido);
-        resultado = resultado.replace("{email}", this.email);
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        resultado = resultado.replace("{nacimiento}", this.fechaNacimiento.format(formatter));
-        return resultado;
-    }
-
-    /**
-     * Compara este contacto con otro utilizando el email como clave natural.
-     *
-     * <p>La comparación se realiza lexicográficamente sobre los valores de email.
-     * Esta es la comparación natural de Contacto.</p>
-     *
-     * @param otro el contacto a comparar.
-     * @return negativo si este email es menor, cero si son iguales, positivo si es mayor.
-     */
-    @Override
-    public int compareTo(Contacto otro) {
-        return this.email.compareTo(otro.email);
-    }
-
-
-    /**
-     * Caso trivial del composite de Contacto/Grupo.
-     */
-    @Override
-    public int cantidadTotal() {
-        return 1;
-    }
-
-    /**
-     * Caso trivial del composite de Contacto/Grupo.
-     */
-    @Override
-    public boolean contiene(Contacto contacto) {
-        return this.equals(contacto);
-    }
-
 
     /**
      * Crea un comparador que ordena contactos por email en orden natural.
@@ -245,6 +176,7 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
      * Crea un filtrator que selecciona contactos cuyo email coincide exactamente.
      *
      * @param email el email a buscar.
+     *
      * @return un Filtrator que retorna true para contactos con este email exacto.
      */
     public static Filtrator<Contacto> filtroPorEmail(String email) {
@@ -268,6 +200,7 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
      * <p>La búsqueda no distingue entre mayúsculas y minúsculas.</p>
      *
      * @param nombre la cadena a buscar dentro del nombre.
+     *
      * @return un Filtrator que retorna true para contactos cuyo nombre contiene la cadena.
      */
     public static Filtrator<Contacto> filtroPorNombre(String nombre) {
@@ -286,11 +219,94 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
     }
 
     /**
+     * Fábrica para propósitos de pruebas.
+     *
+     * @return un contacto con datos aleatorios
+     */
+    public static Contacto crearAleatorio() {
+        return new Contacto(
+                "Prueba" + System.nanoTime(),
+                "Aleatoria" + System.nanoTime(),
+                "test" + System.nanoTime() + "@test.com",
+                LocalDate.of(1990, 1, 1),
+                LocalDate.now(ZoneId.systemDefault())
+        );
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        boolean esIgual = false;
+        if (obj instanceof Contacto otro) {
+            esIgual = this.email.equals(otro.email);
+        }
+        return esIgual;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(this.email);
+    }
+
+    @Override
+    public String toString() {
+        return this.nombre + " " + this.apellido + " <" + this.email + ">";
+    }
+
+    /**
+     * Formatea los datos del contacto según una plantilla.
+     *
+     * @param formato plantilla con placeholders
+     *
+     * @return la cadena formateada
+     */
+    public String formatear(String formato) {
+        String resultado = formato;
+        resultado = resultado.replace("{nombre}", this.nombre);
+        resultado = resultado.replace("{apellido}", this.apellido);
+        resultado = resultado.replace("{email}", this.email);
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        resultado = resultado.replace("{nacimiento}", this.fechaNacimiento.format(formatter));
+        return resultado;
+    }
+
+    /**
+     * Compara este contacto con otro utilizando el email como clave natural.
+     *
+     * <p>La comparación se realiza lexicográficamente sobre los valores de email.
+     * Esta es la comparación natural de Contacto.</p>
+     *
+     * @param otro el contacto a comparar.
+     *
+     * @return negativo si este email es menor, cero si son iguales, positivo si es mayor.
+     */
+    @Override
+    public int compareTo(Contacto otro) {
+        return this.email.compareTo(otro.email);
+    }
+
+    /**
+     * Caso trivial del composite de Contacto/Grupo.
+     */
+    @Override
+    public int cantidadTotal() {
+        return 1;
+    }
+
+    /**
+     * Caso trivial del composite de Contacto/Grupo.
+     */
+    @Override
+    public boolean contiene(Contacto contacto) {
+        return this.equals(contacto);
+    }
+
+    /**
      * Crea un filtrator que selecciona contactos cuyo apellido contiene la cadena indicada.
      *
      * <p>La búsqueda no distingue entre mayúsculas y minúsculas.</p>
      *
      * @param apellido la cadena a buscar dentro del apellido.
+     *
      * @return un Filtrator que retorna true para contactos cuyo apellido contiene la cadena.
      */
     public Filtrator<Contacto> filtroPorApellido(String apellido) {
@@ -312,6 +328,7 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
      * Crea un filtrator que selecciona contactos nacidos en la fecha especificada.
      *
      * @param fecha la fecha de nacimiento a buscar.
+     *
      * @return un Filtrator que retorna true para contactos nacidos en esta fecha.
      */
     public Filtrator<Contacto> filtroPorFechaNacimiento(LocalDate fecha) {
@@ -333,6 +350,7 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
      * Crea un filtrator que selecciona contactos con la fecha de último contacto especificada.
      *
      * @param fecha la fecha de último contacto a buscar.
+     *
      * @return un Filtrator que retorna true para contactos con este último contacto.
      */
     public Filtrator<Contacto> filtroPorFechaUltimoContacto(LocalDate fecha) {
@@ -348,21 +366,6 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
                 return elemento.fechaUltimoContacto.equals(fecha);
             }
         };
-    }
-
-    /**
-     * Fábrica para propósitos de pruebas.
-     *
-     * @return un contacto con datos aleatorios
-     */
-    public static Contacto crearAleatorio() {
-        return new Contacto(
-                "Prueba" + System.nanoTime(),
-                "Aleatoria" + System.nanoTime(),
-                "test" + System.nanoTime() + "@test.com",
-                LocalDate.of(1990, 1, 1),
-                LocalDate.now(ZoneId.systemDefault())
-        );
     }
 
     @Override

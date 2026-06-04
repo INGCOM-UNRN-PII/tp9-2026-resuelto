@@ -2,58 +2,12 @@ package ar.unrn.excepciones;
 
 import ar.unrn.LoaderApp;
 import ar.unrn.agenda.excepciones.ContactoNoEncontradoException;
-import ar.unrn.secuencias.excepciones.CapacidadExcedidaException;
-import ar.unrn.secuencias.excepciones.ElementoInvalidoException;
-import ar.unrn.secuencias.excepciones.ElementoNuloException;
-import ar.unrn.secuencias.excepciones.IndiceFueraDeRangoException;
-import ar.unrn.secuencias.excepciones.SecuenciaException;
+import ar.unrn.secuencias.excepciones.*;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 class ExcepcionesCoverageTest {
-
-    private static final class CheckedFake extends UNRNException {
-        private static final long serialVersionUID = 1L;
-
-        private CheckedFake() {
-            super();
-        }
-
-        private CheckedFake(String message) {
-            super(message);
-        }
-
-        private CheckedFake(String message, Throwable cause) {
-            super(message, cause);
-        }
-
-        private CheckedFake(Throwable cause) {
-            super(cause);
-        }
-    }
-
-    private static final class RuntimeFake extends UNRNRuntimeException {
-        private static final long serialVersionUID = 1L;
-
-        private RuntimeFake() {
-            super();
-        }
-
-        private RuntimeFake(String message) {
-            super(message);
-        }
-
-        private RuntimeFake(String message, Throwable cause) {
-            super(message, cause);
-        }
-
-        private RuntimeFake(Throwable cause) {
-            super(cause);
-        }
-    }
 
     @Test
     void cubrirConstructoresBaseYDerivadas() {
@@ -96,5 +50,45 @@ class ExcepcionesCoverageTest {
         LoaderApp.InternalLoaderException ex = new LoaderApp.InternalLoaderException("loader", cause);
         assertEquals("loader", ex.getMessage());
         assertSame(cause, ex.getCause());
+    }
+
+    private static final class CheckedFake extends UNRNException {
+        private static final long serialVersionUID = 1L;
+
+        private CheckedFake() {
+            super();
+        }
+
+        private CheckedFake(String message) {
+            super(message);
+        }
+
+        private CheckedFake(String message, Throwable cause) {
+            super(message, cause);
+        }
+
+        private CheckedFake(Throwable cause) {
+            super(cause);
+        }
+    }
+
+    private static final class RuntimeFake extends UNRNRuntimeException {
+        private static final long serialVersionUID = 1L;
+
+        private RuntimeFake() {
+            super();
+        }
+
+        private RuntimeFake(String message) {
+            super(message);
+        }
+
+        private RuntimeFake(String message, Throwable cause) {
+            super(message, cause);
+        }
+
+        private RuntimeFake(Throwable cause) {
+            super(cause);
+        }
     }
 }

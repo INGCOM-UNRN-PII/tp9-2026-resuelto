@@ -24,6 +24,7 @@ public class BuscableDecorable<T> extends IndexableDecorable<T> implements Busca
      * Crea un nuevo decorador para la secuencia buscable especificada.
      *
      * @param aDecorar la secuencia buscable a la cual añadir comportamiento.
+     *
      * @throws NullPointerException si aDecorar es null.
      */
     public BuscableDecorable(Buscable<T> aDecorar) {
@@ -76,7 +77,7 @@ public class BuscableDecorable<T> extends IndexableDecorable<T> implements Busca
      */
     @Override
     public int indiceDe(Filtrator<T> criterio) {
-        return this.decorado.indiceDe( criterio);
+        return this.decorado.indiceDe(criterio);
     }
 
     /**
@@ -111,7 +112,7 @@ public class BuscableDecorable<T> extends IndexableDecorable<T> implements Busca
      * @return iterable con los elementos coincidentes.
      */
     @Override
-    public Iterable<T> coincidencias(Filtrator<T> criterio){
+    public Iterable<T> coincidencias(Filtrator<T> criterio) {
         return this.decorado.coincidencias(criterio);
     }
 

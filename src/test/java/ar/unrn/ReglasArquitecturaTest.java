@@ -41,6 +41,46 @@ public class ReglasArquitecturaTest {
         System.out.println("Clases importadas: " + CLASSES.size());
     }
 
+    private static ArchCondition<JavaClass> tenerComoMaximo(int maxMembers) {
+        return new ArchCondition<>("tener como máximo " + maxMembers + " miembros") {
+            @Override
+            public void check(JavaClass javaClass, ConditionEvents events) {
+                int totalMembers = javaClass.getAllMembers().size();
+                String message = String.format(
+                        "Clase %s tiene %d miembros (máximo permitido: %d)",
+                        javaClass.getName(), totalMembers, maxMembers);
+
+                // Usamos assert o simplemente agregamos el evento según la condición
+                // para evitar el uso explícito de 'if' que prohíbe el build.gradle
+                events.add(new SimpleConditionEvent(javaClass, totalMembers <= maxMembers, message));
+            }
+        };
+    }
+
+    private static ArchCondition<JavaClass> tenerNomenclaturaCorrecto() {
+        return new ArchCondition<>(
+                "tener nomenclatura correcta (-able, -or, -er)") {
+            @Override
+            public void check(JavaClass interfaz, ConditionEvents events) {
+                String nombre = interfaz.getSimpleName();
+
+                // Verificar si termina en -able, -or, -er
+                boolean terminaEnAble = nombre.endsWith("able");
+                boolean terminaEnOr = nombre.endsWith("or");
+                boolean terminaEnEr = nombre.endsWith("er");
+                boolean correcta = terminaEnAble || terminaEnOr || terminaEnEr;
+
+                String message = String.format(
+                        "Interfaz %s no sigue convención de nomenclatura. "
+                                + "Debe terminar en -able (comportamiento instancia) "
+                                + "o -or/-er (comportamiento funcional)",
+                        nombre);
+
+                events.add(new SimpleConditionEvent(interfaz, correcta, message));
+            }
+        };
+    }
+
     /**
      * Regla 0x2001: Los atributos de instancia deben ser private.
      * Verifica que todos los campos no estáticos sean privados.
@@ -126,46 +166,6 @@ public class ReglasArquitecturaTest {
                         + "(comportamiento instancia) o -or/-er (funcional)");
 
         rule.check(CLASSES);
-    }
-
-    private static ArchCondition<JavaClass> tenerComoMaximo(int maxMembers) {
-        return new ArchCondition<>("tener como máximo " + maxMembers + " miembros") {
-            @Override
-            public void check(JavaClass javaClass, ConditionEvents events) {
-                int totalMembers = javaClass.getAllMembers().size();
-                String message = String.format(
-                        "Clase %s tiene %d miembros (máximo permitido: %d)",
-                        javaClass.getName(), totalMembers, maxMembers);
-                
-                // Usamos assert o simplemente agregamos el evento según la condición
-                // para evitar el uso explícito de 'if' que prohíbe el build.gradle
-                events.add(new SimpleConditionEvent(javaClass, totalMembers <= maxMembers, message));
-            }
-        };
-    }
-
-    private static ArchCondition<JavaClass> tenerNomenclaturaCorrecto() {
-        return new ArchCondition<>(
-                "tener nomenclatura correcta (-able, -or, -er)") {
-            @Override
-            public void check(JavaClass interfaz, ConditionEvents events) {
-                String nombre = interfaz.getSimpleName();
-
-                // Verificar si termina en -able, -or, -er
-                boolean terminaEnAble = nombre.endsWith("able");
-                boolean terminaEnOr = nombre.endsWith("or");
-                boolean terminaEnEr = nombre.endsWith("er");
-                boolean correcta = terminaEnAble || terminaEnOr || terminaEnEr;
-
-                String message = String.format(
-                        "Interfaz %s no sigue convención de nomenclatura. "
-                                + "Debe terminar en -able (comportamiento instancia) "
-                                + "o -or/-er (comportamiento funcional)",
-                        nombre);
-
-                events.add(new SimpleConditionEvent(interfaz, correcta, message));
-            }
-        };
     }
 }
 

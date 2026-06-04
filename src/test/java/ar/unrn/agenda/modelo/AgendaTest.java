@@ -64,7 +64,7 @@ public class AgendaTest {
     void listarOrdenadosNombre() {
         agenda.agregarContacto(juan); // Juan Perez
         agenda.agregarContacto(ana);  // Ana Gomez
-        
+
         Iterator<Contacto> it = agenda.listarContactosOrdenadosPorNombreApellido().iterator();
         assertEquals(ana, it.next());
         assertEquals(juan, it.next());
@@ -75,7 +75,7 @@ public class AgendaTest {
     void listarOrdenadosApellido() {
         agenda.agregarContacto(juan); // Perez Juan
         agenda.agregarContacto(ana);  // Gomez Ana
-        
+
         Iterator<Contacto> it = agenda.listarContactosOrdenadosPorApellidoNombre().iterator();
         assertEquals(ana, it.next());
         assertEquals(juan, it.next());
@@ -86,7 +86,7 @@ public class AgendaTest {
     void listarOrdenadosFecha() {
         agenda.agregarContacto(juan); // 1990
         agenda.agregarContacto(ana);  // 1992
-        
+
         Iterator<Contacto> it = agenda.listarContactosOrdenadosPorFechaDeNacimiento().iterator();
         assertEquals(juan, it.next());
         assertEquals(ana, it.next());

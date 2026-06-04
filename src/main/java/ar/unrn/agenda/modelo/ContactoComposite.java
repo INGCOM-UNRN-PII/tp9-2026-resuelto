@@ -33,6 +33,7 @@ public interface ContactoComposite {
      * <p>La búsqueda se realiza basándose en la identidad del contacto (email).</p>
      *
      * @param contacto el contacto a buscar dentro de la estructura.
+     *
      * @return {@code true} si el contacto está contenido en este componente o en sus subcomponentes.
      * @contract.pre {@code contacto != null}
      */

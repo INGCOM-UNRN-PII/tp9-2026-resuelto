@@ -15,6 +15,7 @@ public interface AgendaObserver {
      * Notificado inmediatamente después de agregar exitosamente un contacto.
      *
      * @param contacto el contacto que fue añadido a la agenda.
+     *
      * @contract.pre {@code contacto != null}
      */
     void contactoAgregado(Contacto contacto);
@@ -23,6 +24,7 @@ public interface AgendaObserver {
      * Notificado inmediatamente después de remover exitosamente un contacto.
      *
      * @param contacto el contacto que fue eliminado de la agenda.
+     *
      * @contract.pre {@code contacto != null}
      */
     void contactoEliminado(Contacto contacto);

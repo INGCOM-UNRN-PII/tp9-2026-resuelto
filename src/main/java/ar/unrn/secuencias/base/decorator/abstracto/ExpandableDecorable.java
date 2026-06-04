@@ -22,6 +22,7 @@ public class ExpandableDecorable<T> extends IndexableDecorable<T> implements Exp
      * Crea un nuevo decorador para la secuencia expandable especificada.
      *
      * @param aDecorar la secuencia expandable a decorar.
+     *
      * @throws NullPointerException si aDecorar es null.
      */
     @SuppressWarnings("unchecked")

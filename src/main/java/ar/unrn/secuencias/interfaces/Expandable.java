@@ -1,7 +1,7 @@
 package ar.unrn.secuencias.interfaces;
 
-import ar.unrn.secuencias.excepciones.ElementoNuloException;
 import ar.unrn.secuencias.excepciones.CapacidadExcedidaException;
+import ar.unrn.secuencias.excepciones.ElementoNuloException;
 import ar.unrn.secuencias.excepciones.IndiceFueraDeRangoException;
 
 /**

@@ -21,7 +21,7 @@ public class FiltrableDecoradorTest {
         motor.agregar(2);
         motor.agregar(3);
         motor.agregar(4);
-        
+
         FiltrableDecorador<Integer> arreglo = new FiltrableDecorador<>(motor);
 
         Filtrator<Integer> pares = n -> n % 2 == 0;
@@ -50,7 +50,7 @@ public class FiltrableDecoradorTest {
         ArregloDinamico<Integer> motor = new ArregloDinamico<>();
         motor.agregar(1);
         motor.agregar(3);
-        
+
         FiltrableDecorador<Integer> arreglo = new FiltrableDecorador<>(motor);
 
         Iterator<Integer> it = arreglo.filtrar(n -> n % 2 == 0).iterator();

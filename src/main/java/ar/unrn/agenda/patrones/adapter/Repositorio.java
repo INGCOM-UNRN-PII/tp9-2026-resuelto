@@ -15,8 +15,8 @@ import ar.unrn.secuencias.interfaces.Ordenable;
  * @param <T> el tipo de elementos almacenados.
  */
 public interface Repositorio<T> extends
-                            Indexable<T>,
-                            Buscable<T>,
-                            Ordenable<T>,
-                            Expandable<T> {
+        Indexable<T>,
+        Buscable<T>,
+        Ordenable<T>,
+        Expandable<T> {
 }

@@ -7,7 +7,8 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Iterator;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @DisplayName("Tests para BuscableDecorable")
 public class BuscableDecorableTest {
@@ -17,9 +18,9 @@ public class BuscableDecorableTest {
     void delegacionTotal() {
         ArregloDinamico<String> motor = new ArregloDinamico<>();
         motor.agregar("Elemento");
-        
+
         BuscableDecorable<String> decorador = new BuscableDecorable<>(motor);
-        
+
         assertEquals(1, decorador.largo());
         assertEquals("Elemento", decorador.obtener(0));
         assertTrue(decorador.contiene("Elemento"));
@@ -30,11 +31,11 @@ public class BuscableDecorableTest {
         assertEquals(0, decorador.ultimoIndiceDe(s -> s.endsWith("to")));
         assertEquals(1, decorador.cuantosCoinciden(s -> true));
         assertTrue(decorador.coincidencias(s -> s.equals("Elemento")).iterator().hasNext());
-        
+
         Iterator<String> it = decorador.iterator();
         assertTrue(it.hasNext());
         assertEquals("Elemento", it.next());
-        
+
         decorador.modificar(0, "Nuevo");
         assertEquals("Nuevo", motor.obtener(0));
     }

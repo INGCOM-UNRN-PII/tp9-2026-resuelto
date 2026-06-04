@@ -16,6 +16,7 @@ public class NotFiltrator<T> implements Filtrator<T> {
      * Crea un NotFiltrator.
      *
      * @param filtro El filtro a negar.
+     *
      * @throws NullPointerException si el filtro es null.
      */
     public NotFiltrator(Filtrator<T> filtro) {
@@ -29,6 +30,7 @@ public class NotFiltrator<T> implements Filtrator<T> {
      * Verifica si el elemento NO cumple la condición (NOT lógico).
      *
      * @param elemento El elemento a evaluar.
+     *
      * @return true si el elemento no cumple la condición, false en caso contrario.
      */
     @Override

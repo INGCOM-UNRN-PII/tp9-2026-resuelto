@@ -18,6 +18,7 @@ public class OrFiltrator<T> implements Filtrator<T> {
      *
      * @param filtro1 El primer filtro.
      * @param filtro2 El segundo filtro.
+     *
      * @throws NullPointerException si alguno de los filtros es null.
      */
     public OrFiltrator(Filtrator<T> filtro1, Filtrator<T> filtro2) {
@@ -32,6 +33,7 @@ public class OrFiltrator<T> implements Filtrator<T> {
      * Verifica si el elemento cumple al menos una de las condiciones (OR lógico).
      *
      * @param elemento El elemento a evaluar.
+     *
      * @return true si el elemento cumple alguna de las condiciones, false en caso contrario.
      */
     @Override

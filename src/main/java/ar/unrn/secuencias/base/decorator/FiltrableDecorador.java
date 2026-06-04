@@ -23,6 +23,7 @@ public class FiltrableDecorador<T> extends IndexableDecorable<T> implements Filt
      * Crea un nuevo decorador de filtrado para la secuencia especificada.
      *
      * @param decorado la secuencia a la cual añadir capacidades de filtrado.
+     *
      * @throws NullPointerException si decorado es null.
      */
     public FiltrableDecorador(Indexable<T> decorado) {

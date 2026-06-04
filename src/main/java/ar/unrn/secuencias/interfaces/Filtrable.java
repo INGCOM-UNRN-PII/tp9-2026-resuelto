@@ -21,6 +21,7 @@ public interface Filtrable<T> {
      * de la secuencia original.</p>
      *
      * @param criterio El predicado que define qué elementos incluir en el resultado.
+     *
      * @return Un {@link Iterator} que contiene solo los elementos que satisfacen {@code criterio.cumple(e)}.
      * @contract.pre {@code criterio != null}
      * @contract.post El iterador retornado solo contiene elementos donde {@code criterio.cumple(elemento)} es {@code true}.

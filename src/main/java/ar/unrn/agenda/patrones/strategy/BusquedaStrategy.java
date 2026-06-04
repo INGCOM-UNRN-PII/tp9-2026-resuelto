@@ -13,6 +13,7 @@ public interface BusquedaStrategy {
      * Crea un criterio de filtrado basado en un término de búsqueda.
      *
      * @param termino el texto o valor a buscar.
+     *
      * @return un {@link Filtrator} configurado con el término.
      */
     Filtrator<Contacto> crearCriterio(String termino);

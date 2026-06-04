@@ -16,6 +16,7 @@ public interface ElementoCodec<T> {
      *
      * @param valor elemento a escribir.
      * @param out   salida binaria.
+     *
      * @throws IOException si falla la escritura.
      */
     void escribir(T valor, DataOutput out) throws IOException;
@@ -24,6 +25,7 @@ public interface ElementoCodec<T> {
      * Lee un elemento desde el stream de entrada.
      *
      * @param in entrada binaria.
+     *
      * @return elemento leído.
      * @throws IOException si falla la lectura.
      */

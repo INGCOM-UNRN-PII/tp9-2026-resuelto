@@ -14,6 +14,7 @@ public interface AgendaVisitor {
      * Define la operación a realizar cuando se visita un contacto individual.
      *
      * @param contacto que está siendo visitado.
+     *
      * @contract.pre {@code contacto != null}
      */
     void visitarContacto(Contacto contacto);
@@ -22,6 +23,7 @@ public interface AgendaVisitor {
      * Define la operación a realizar cuando se visita la agenda como un todo.
      *
      * @param agenda que está siendo visitada.
+     *
      * @contract.pre {@code agenda != null}
      */
     void visitarAgenda(Agenda agenda);

@@ -19,6 +19,7 @@ public interface Ordenable<T> {
      * la estructura de datos original. El iterador es una vista de solo lectura.</p>
      *
      * @param comparador el criterio de ordenamiento a aplicar.
+     *
      * @return un iterador que retorna los elementos ordenados.
      * @contract.pre comparador != null
      * @contract.post el iterador comienza en el primer elemento del orden especificado.

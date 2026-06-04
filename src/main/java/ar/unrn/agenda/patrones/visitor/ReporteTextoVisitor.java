@@ -32,8 +32,8 @@ public class ReporteTextoVisitor implements AgendaVisitor {
     @Override
     public void visitarAgenda(Agenda agenda) {
         reporte.append("REPORTE DE AGENDA (Total: ")
-               .append(agenda.cantidadTotalDeContactos())
-               .append(")\n");
+                .append(agenda.cantidadTotalDeContactos())
+                .append(")\n");
     }
 
     /**

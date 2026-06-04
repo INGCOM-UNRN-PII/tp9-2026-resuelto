@@ -28,6 +28,7 @@ public class RepositorioAdapter<T> implements Repositorio<T> {
      * Crea un adaptador asumiendo que el motor implementa todos los contratos necesarios.
      *
      * @param motor el objeto que implementa las interfaces de secuencia.
+     *
      * @throws IllegalArgumentException si el motor no implementa alguna interfaz requerida.
      */
     @SuppressWarnings("unchecked")

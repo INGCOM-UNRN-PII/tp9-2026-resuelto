@@ -10,8 +10,8 @@ import ar.unrn.secuencias.base.ArregloDinamico;
 import ar.unrn.secuencias.base.decorator.FiltrableDecorador;
 import ar.unrn.secuencias.base.decorator.OrdenableDecorator;
 import ar.unrn.secuencias.comparators.ComparatorCompuesto;
-import ar.unrn.secuencias.interfaces.Filtrable;
 import ar.unrn.secuencias.interfaces.Filtrator;
+
 import java.util.Iterator;
 import java.util.Objects;
 
@@ -68,6 +68,7 @@ public class Agenda implements Iterable<Contacto> {
      * <p>Verifica que no exista otro contacto con el mismo email antes de agregar.</p>
      *
      * @param contacto el contacto a agregar (no null).
+     *
      * @throws ContactoDuplicadoException si un contacto con este email ya existe.
      * @contract.pre contacto != null && !verificarExistenciaDeContacto(contacto.obtenerEmail())
      * @contract.post verificarExistenciaDeContacto(contacto.obtenerEmail ())
@@ -118,7 +119,7 @@ public class Agenda implements Iterable<Contacto> {
     }
 
     /**
-     * Obtiene un contacto específico a partir de su email.
+     * Busca un contacto individual por su email.
      *
      * <p>Realiza una búsqueda lineal de contactos hasta encontrar uno
      * cuyo email coincida exactamente.</p>
@@ -126,24 +127,23 @@ public class Agenda implements Iterable<Contacto> {
      * @param email el email del contacto a buscar.
      *
      * @return el contacto con el email especificado, o null si no existe.
-     /**
-      * Busca un contacto individual por su email.
-      */
-     public Contacto buscarContactoPorEmail(String email) {
-         Objects.requireNonNull(email);
-         int posicion = contactos.indiceDe(Contacto.filtroPorEmail(email));
-         if (posicion != -1) {
-             return contactos.obtener(posicion);
-         }
-         return null;
-     }
+     */
+    public Contacto buscarContactoPorEmail(String email) {
+        Objects.requireNonNull(email);
+        int posicion = contactos.indiceDe(Contacto.filtroPorEmail(email));
+        if (posicion != -1) {
+            return contactos.obtener(posicion);
+        }
+        return null;
+    }
 
     /**
      * Realiza una búsqueda delegando en una estrategia específica.
      * Implementa el patrón Strategy.
      *
-     * @param termino término de búsqueda.
+     * @param termino    término de búsqueda.
      * @param estrategia la estrategia de búsqueda a aplicar.
+     *
      * @return los resultados de la búsqueda.
      */
     public Iterable<Contacto> buscar(String termino, BusquedaStrategy estrategia) {
@@ -155,6 +155,7 @@ public class Agenda implements Iterable<Contacto> {
      * Implementa el patrón Strategy.
      *
      * @param criterio término de búsqueda.
+     *
      * @return los resultados de la búsqueda.
      */
     public Iterable<Contacto> buscar(Filtrator<Contacto> criterio) {
