@@ -48,7 +48,10 @@ javadoc {
 }
 
 application {
-    mainClass = 'ar.unrn.LoaderApp'
+    mainClass = 'ar.unrn.AgendaApp'
+    applicationDefaultJvmArgs = [
+            "-XX:StartFlightRecording=duration=60s,settings=profile"
+    ]
 }
 
 run {
