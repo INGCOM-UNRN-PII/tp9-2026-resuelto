@@ -44,10 +44,13 @@ class ArregloPersistenteTest {
         arreglo1.agregar("uno");
         arreglo1.agregar("dos");
         arreglo1.guardarSnapshot("en-disco");
+        assertTrue(storage.existe("en-disco"));
 
         ArregloPersistente<String> arreglo2 = new ArregloPersistente<>(storage, CodecsBasicos.STRING);
         arreglo2.restaurarSnapshot("en-disco");
         assertEquals(List.of("uno", "dos"), arreglo2.comoLista());
+        storage.eliminar("en-disco");
+        assertFalse(storage.existe("en-disco"));
     }
 
     @Test
