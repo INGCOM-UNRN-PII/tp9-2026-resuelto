@@ -3,8 +3,8 @@ package ar.unrn.secuencias.excepciones;
 /**
  * Excepción base para todas las excepciones relacionadas con secuencias.
  * <p>
- * Para evitar esta excepción, asegúrese de cumplir con las precondiciones
- * de las operaciones de la secuencia.
+ * Para evitar esta excepción, asegúrese de cumplir con las precondiciones de las
+ * operaciones de la secuencia.
  * </p>
  */
 public class SecuenciaException extends RuntimeException {
@@ -30,7 +30,8 @@ public class SecuenciaException extends RuntimeException {
     }
 
     /**
-     * Construye una nueva SecuenciaException con el mensaje de detalle y la causa especificados.
+     * Construye una nueva SecuenciaException con el mensaje de detalle y la causa
+     * especificados.
      *
      * @param message el mensaje de detalle.
      * @param cause   la causa de la excepción.

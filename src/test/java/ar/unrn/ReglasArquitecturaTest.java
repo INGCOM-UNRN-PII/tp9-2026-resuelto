@@ -15,14 +15,11 @@ import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.fields;
 
 /**
- * Tests de reglas de arquitectura usando ArchUnit.
- * Automatiza reglas de diseño POO y arquitectura.
- * Reglas implementadas:
- * - 0x2001: Atributos deben ser private
- * - 0x2003: Paquetes deben comenzar con ar.unrn
- * - 0x2009: Atributos estáticos justificados
- * - 0x200D: Clases con única responsabilidad (SRP)
- * - 0x0006A: Nomenclatura de interfaces según su propósito
+ * Tests de reglas de arquitectura usando ArchUnit. Automatiza reglas de diseño POO y
+ * arquitectura. Reglas implementadas: - 0x2001: Atributos deben ser private - 0x2003:
+ * Paquetes deben comenzar con ar.unrn - 0x2009: Atributos estáticos justificados -
+ * 0x200D: Clases con única responsabilidad (SRP) - 0x0006A: Nomenclatura de interfaces
+ * según su propósito
  */
 public class ReglasArquitecturaTest {
 
@@ -52,7 +49,8 @@ public class ReglasArquitecturaTest {
 
                 // Usamos assert o simplemente agregamos el evento según la condición
                 // para evitar el uso explícito de 'if' que prohíbe el build.gradle
-                events.add(new SimpleConditionEvent(javaClass, totalMembers <= maxMembers, message));
+                events.add(new SimpleConditionEvent(javaClass,
+                        totalMembers <= maxMembers, message));
             }
         };
     }
@@ -82,8 +80,8 @@ public class ReglasArquitecturaTest {
     }
 
     /**
-     * Regla 0x2001: Los atributos de instancia deben ser private.
-     * Verifica que todos los campos no estáticos sean privados.
+     * Regla 0x2001: Los atributos de instancia deben ser private. Verifica que todos los
+     * campos no estáticos sean privados.
      */
     @Test
     public void regla0x2001AtributosDebenSerPrivados() {
@@ -100,8 +98,8 @@ public class ReglasArquitecturaTest {
     }
 
     /**
-     * Regla 0x2003: Los paquetes deben comenzar con ar.unrn.
-     * Verifica que todas las clases estén en el paquete correcto.
+     * Regla 0x2003: Los paquetes deben comenzar con ar.unrn. Verifica que todas las
+     * clases estén en el paquete correcto.
      */
     @Test
     public void regla0x2003PaquetesDebenEmpezarConArUnrn() {
@@ -114,8 +112,8 @@ public class ReglasArquitecturaTest {
     }
 
     /**
-     * Regla 0x2009: Atributos estáticos deben estar justificados.
-     * Solo se permiten atributos estáticos finales (constantes).
+     * Regla 0x2009: Atributos estáticos deben estar justificados. Solo se permiten
+     * atributos estáticos finales (constantes).
      */
     @Test
     public void regla0x2009AtributosEstaticosJustificados() {
@@ -132,9 +130,9 @@ public class ReglasArquitecturaTest {
     }
 
     /**
-     * Regla 0x200D: Clases deben tener única responsabilidad (SRP).
-     * Heurística: clases con más de 20 miembros probablemente
-     * violan el principio de responsabilidad única.
+     * Regla 0x200D: Clases deben tener única responsabilidad (SRP). Heurística: clases
+     * con más de 20 miembros probablemente violan el principio de responsabilidad
+     * única.
      */
     @Test
     public void regla0x200DUnaResponsabilidadPorClase() {
@@ -151,9 +149,9 @@ public class ReglasArquitecturaTest {
     }
 
     /**
-     * Regla 0x0006A: Interfaces deben seguir convención de nomenclatura.
-     * - Sufijo '-able' para comportamiento de instancia (depende de this)
-     * - Sufijo '-or' o '-er' para comportamiento funcional (sin estado)
+     * Regla 0x0006A: Interfaces deben seguir convención de nomenclatura. - Sufijo
+     * '-able' para comportamiento de instancia (depende de this) - Sufijo '-or' o '-er'
+     * para comportamiento funcional (sin estado)
      */
     @Test
     public void regla0x0006ANomenclaturaInterfaces() {

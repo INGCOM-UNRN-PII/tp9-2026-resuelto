@@ -17,9 +17,9 @@ import java.util.Objects;
  * Implementación base de secuencia dinámica para TP8.
  *
  * <p>Se usa como motor porque encapsula dos responsabilidades claves del trabajo:
- * acceso posicional seguro y mutación estructural atómica. Al centralizar estas
- * reglas se evita que cada patrón tenga que reimplementar validaciones de índice,
- * expansión y compactación.</p>
+ * acceso posicional seguro y mutación estructural atómica. Al centralizar estas reglas
+ * se evita que cada patrón tenga que reimplementar validaciones de índice, expansión y
+ * compactación.</p>
  *
  * @param <T> tipo de elemento almacenado.
  */
@@ -63,7 +63,8 @@ public class ArregloDinamico<T> implements
     @SuppressWarnings("unchecked")
     public ArregloDinamico(int capacidadInicial) {
         if (capacidadInicial < 1) {
-            throw new ConfiguracionInvalidaException("La capacidad inicial debe ser mayor a cero.");
+            throw new ConfiguracionInvalidaException("La capacidad inicial debe ser " +
+                    "mayor a cero.");
         }
         this.elementos = (T[]) new Object[capacidadInicial];
         this.largo = 0;
@@ -111,7 +112,8 @@ public class ArregloDinamico<T> implements
     @SuppressWarnings("unchecked")
     public ArregloDinamico(Indexable<T> origen) {
         if (origen == null) {
-            throw new ConfiguracionInvalidaException("La secuencia origen no puede ser null.");
+            throw new ConfiguracionInvalidaException("La secuencia origen no puede ser" +
+                    " null.");
         }
         this.elementos = (T[]) new Object[Math.max(CAPACIDAD_INICIAL, origen.largo())];
         this.largo = 0;
@@ -166,6 +168,7 @@ public class ArregloDinamico<T> implements
      * @param indice índice base cero.
      *
      * @return elemento almacenado.
+     *
      * @throws IndiceFueraDeRangoException si el índice es inválido.
      * @contract.pre indice >= 0 && indice < largo()
      */
@@ -198,6 +201,7 @@ public class ArregloDinamico<T> implements
      * @param indice índice del elemento a remover.
      *
      * @return elemento removido.
+     *
      * @throws IndiceFueraDeRangoException si el índice es inválido.
      * @contract.pre indice >= 0 && indice < largo()
      * @contract.post largo() == old.largo() - 1
@@ -207,7 +211,8 @@ public class ArregloDinamico<T> implements
         validarIndice(indice);
         T valor = obtener(indice);
         if (indice < largo - 1) {
-            System.arraycopy(elementos, indice + 1, elementos, indice, largo - indice - 1);
+            System.arraycopy(elementos, indice + 1, elementos, indice,
+                    largo - indice - 1);
         }
         largo--;
         elementos[largo] = null;
@@ -230,6 +235,7 @@ public class ArregloDinamico<T> implements
      * @param elemento valor a buscar.
      *
      * @return true si existe.
+     *
      * @throws ElementoNuloException si elemento es null.
      */
     @Override
@@ -244,6 +250,7 @@ public class ArregloDinamico<T> implements
      * @param criterio predicado de evaluación.
      *
      * @return true cuando hay al menos una coincidencia; false en caso contrario.
+     *
      * @throws NullPointerException si el criterio es null.
      */
     @Override
@@ -260,6 +267,7 @@ public class ArregloDinamico<T> implements
      * @param elemento valor a buscar.
      *
      * @return índice o -1 si no existe.
+     *
      * @throws ElementoNuloException si elemento es null.
      */
     @Override
@@ -279,6 +287,7 @@ public class ArregloDinamico<T> implements
      * @param criterio predicado de evaluación.
      *
      * @return primer índice que cumple el criterio o -1 si no existe.
+     *
      * @throws NullPointerException si el criterio es null.
      */
     @Override
@@ -297,6 +306,7 @@ public class ArregloDinamico<T> implements
      * @param elemento valor a buscar.
      *
      * @return índice o -1 si no existe.
+     *
      * @throws ElementoNuloException si elemento es null.
      */
     @Override
@@ -316,6 +326,7 @@ public class ArregloDinamico<T> implements
      * @param criterio predicado de evaluación.
      *
      * @return último índice que cumple el criterio o -1 si no existe.
+     *
      * @throws NullPointerException si el criterio es null.
      */
     @Override
@@ -337,6 +348,7 @@ public class ArregloDinamico<T> implements
      * @param criterio predicado de evaluación.
      *
      * @return iterable de coincidencias en orden de aparición.
+     *
      * @throws NullPointerException si el criterio es null.
      */
     @Override
@@ -350,6 +362,7 @@ public class ArregloDinamico<T> implements
      * @param criterio predicado de evaluación.
      *
      * @return cantidad de elementos coincidentes.
+     *
      * @throws NullPointerException si el criterio es null.
      */
     @Override
@@ -427,6 +440,7 @@ public class ArregloDinamico<T> implements
      * el último elemento (índice largo() - 1) en orden secuencial.</p>
      *
      * @return un iterador sobre los elementos de la secuencia.
+     *
      * @contract.post el iterador comienza en la primera posición lógica.
      */
     @Override

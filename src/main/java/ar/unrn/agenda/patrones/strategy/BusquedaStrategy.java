@@ -4,8 +4,8 @@ import ar.unrn.agenda.modelo.Contacto;
 import ar.unrn.secuencias.interfaces.Filtrator;
 
 /**
- * Define el contrato para las estrategias de búsqueda en la agenda.
- * Implementa el patrón Strategy para permitir diferentes criterios de búsqueda.
+ * Define el contrato para las estrategias de búsqueda en la agenda. Implementa el patrón
+ * Strategy para permitir diferentes criterios de búsqueda.
  */
 public interface BusquedaStrategy {
 

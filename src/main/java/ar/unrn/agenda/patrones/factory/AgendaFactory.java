@@ -8,8 +8,8 @@ import ar.unrn.secuencias.base.decorator.OrdenableDecorator;
 import ar.unrn.secuencias.base.decorator.SetDecorador;
 
 /**
- * Fábrica abstracta para la creación de instancias de Agenda configuradas.
- * Implementa el patrón Factory Method / Abstract Factory.
+ * Fábrica abstracta para la creación de instancias de Agenda configuradas. Implementa el
+ * patrón Factory Method / Abstract Factory.
  */
 public abstract class AgendaFactory {
 
@@ -43,7 +43,8 @@ public abstract class AgendaFactory {
     /**
      * Fábrica para agendas de solo lectura o rápidas (sin decoradores extras).
      *
-     * <p>Provee una agenda con configuración mínima para máxima velocidad de acceso.</p>
+     * <p>Provee una agenda con configuración mínima para máxima velocidad de
+     * acceso.</p>
      */
     public static class RapidaAgendaFactory extends AgendaFactory {
         /**

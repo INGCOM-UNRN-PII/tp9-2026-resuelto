@@ -3,10 +3,12 @@ package ar.unrn.secuencias.interfaces;
 import java.util.Comparator;
 
 /**
- * Define un contrato para secuencias que pueden ser iteradas en orden según un comparador.
+ * Define un contrato para secuencias que pueden ser iteradas en orden según un
+ * comparador.
  *
  * <p>Implementaciones de esta interfaz permiten obtener un iterador que retorna
- * los elementos ordenados según el criterio especificado sin modificar la secuencia original.</p>
+ * los elementos ordenados según el criterio especificado sin modificar la secuencia
+ * original.</p>
  *
  * @param <T> El tipo de elementos que esta secuencia ordena.
  */
@@ -21,6 +23,7 @@ public interface Ordenable<T> {
      * @param comparador el criterio de ordenamiento a aplicar.
      *
      * @return un iterador que retorna los elementos ordenados.
+     *
      * @contract.pre comparador != null
      * @contract.post el iterador comienza en el primer elemento del orden especificado.
      */

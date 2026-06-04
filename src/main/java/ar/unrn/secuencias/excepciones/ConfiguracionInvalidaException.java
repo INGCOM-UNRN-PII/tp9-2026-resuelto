@@ -1,8 +1,8 @@
 package ar.unrn.secuencias.excepciones;
 
 /**
- * Lanzada cuando se detectan inconsistencias o errores en la configuración
- * de una secuencia, típicamente durante el proceso de construcción (Builder).
+ * Lanzada cuando se detectan inconsistencias o errores en la configuración de una
+ * secuencia, típicamente durante el proceso de construcción (Builder).
  */
 public class ConfiguracionInvalidaException extends SecuenciaException {
 

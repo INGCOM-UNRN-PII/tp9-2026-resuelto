@@ -26,16 +26,22 @@ class CoberturaSecuenciasAdicionalTest {
 
         ArregloDinamico<String> copia1 = new ArregloDinamico<>(base);
         ArregloDinamico<String> copia2 = new ArregloDinamico<>((Indexable<String>) base);
-        ArregloDinamico<String> copia3 = new ArregloDinamico<>((ar.unrn.secuencias.interfaces.Expandable<String>) base);
+        ArregloDinamico<String> copia3 =
+                new ArregloDinamico<>((ar.unrn.secuencias.interfaces.Expandable<String>) base);
         assertEquals(3, copia1.largo());
         assertEquals(3, copia2.largo());
         assertEquals(3, copia3.largo());
 
-        assertThrows(ConfiguracionInvalidaException.class, () -> new ArregloDinamico<>((Indexable<String>) null));
-        assertThrows(NullPointerException.class, () -> copia1.contiene((ar.unrn.secuencias.interfaces.Filtrator<String>) null));
-        assertThrows(NullPointerException.class, () -> copia1.indiceDe((ar.unrn.secuencias.interfaces.Filtrator<String>) null));
-        assertThrows(NullPointerException.class, () -> copia1.ultimoIndiceDe((ar.unrn.secuencias.interfaces.Filtrator<String>) null));
-        assertThrows(NullPointerException.class, () -> copia1.coincidencias(null).iterator().hasNext());
+        assertThrows(ConfiguracionInvalidaException.class,
+                () -> new ArregloDinamico<>((Indexable<String>) null));
+        assertThrows(NullPointerException.class,
+                () -> copia1.contiene((ar.unrn.secuencias.interfaces.Filtrator<String>) null));
+        assertThrows(NullPointerException.class,
+                () -> copia1.indiceDe((ar.unrn.secuencias.interfaces.Filtrator<String>) null));
+        assertThrows(NullPointerException.class,
+                () -> copia1.ultimoIndiceDe((ar.unrn.secuencias.interfaces.Filtrator<String>) null));
+        assertThrows(NullPointerException.class,
+                () -> copia1.coincidencias(null).iterator().hasNext());
         assertThrows(NullPointerException.class, () -> copia1.cuantosCoinciden(null));
 
         Iterator<String> it = copia1.coincidencias(s -> s.equals("z")).iterator();
@@ -64,9 +70,11 @@ class CoberturaSecuenciasAdicionalTest {
         expandable.agregar(3);
         assertEquals(3, expandable.remover(expandable.largo() - 1));
 
-        OrdenableDecorator<Contacto> ordenable = new OrdenableDecorator<>(new SetDecorador<>(new ArregloDinamico<>()));
+        OrdenableDecorator<Contacto> ordenable =
+                new OrdenableDecorator<>(new SetDecorador<>(new ArregloDinamico<>()));
         RepositorioAdapter<Contacto> repo = new RepositorioAdapter<>(ordenable);
-        Contacto c = new Contacto("X", "Y", "x@y.com", LocalDate.of(1990, 1, 1), LocalDate.of(2024, 1, 1));
+        Contacto c = new Contacto("X", "Y", "x@y.com", LocalDate.of(1990, 1, 1),
+                LocalDate.of(2024, 1, 1));
         repo.agregar(c);
         assertTrue(repo.contiene(c));
         assertEquals(0, repo.indiceDe(c));

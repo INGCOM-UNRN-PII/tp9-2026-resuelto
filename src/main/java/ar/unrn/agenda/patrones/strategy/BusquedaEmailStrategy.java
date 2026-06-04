@@ -4,8 +4,8 @@ import ar.unrn.agenda.modelo.Contacto;
 import ar.unrn.secuencias.interfaces.Filtrator;
 
 /**
- * Estrategia de búsqueda que filtra contactos por su dirección de email.
- * La búsqueda requiere una coincidencia exacta del email.
+ * Estrategia de búsqueda que filtra contactos por su dirección de email. La búsqueda
+ * requiere una coincidencia exacta del email.
  */
 public class BusquedaEmailStrategy implements BusquedaStrategy {
 

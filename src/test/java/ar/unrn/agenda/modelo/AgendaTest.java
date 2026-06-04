@@ -21,8 +21,10 @@ public class AgendaTest {
     @BeforeEach
     void setUp() {
         agenda = new Agenda();
-        juan = new Contacto("Juan", "Perez", "juan@test.com", LocalDate.of(1990, 1, 1), LocalDate.now(ZoneId.systemDefault()));
-        ana = new Contacto("Ana", "Gomez", "ana@test.com", LocalDate.of(1992, 5, 5), LocalDate.now(ZoneId.systemDefault()));
+        juan = new Contacto("Juan", "Perez", "juan@test.com", LocalDate.of(1990, 1, 1)
+                , LocalDate.now(ZoneId.systemDefault()));
+        ana = new Contacto("Ana", "Gomez", "ana@test.com", LocalDate.of(1992, 5, 5),
+                LocalDate.now(ZoneId.systemDefault()));
     }
 
     @Test
@@ -37,8 +39,11 @@ public class AgendaTest {
     @DisplayName("No permitir contactos con el mismo email")
     void agregarDuplicado() {
         agenda.agregarContacto(juan);
-        Contacto juan2 = new Contacto("Otro", "Juan", "juan@test.com", LocalDate.now(ZoneId.systemDefault()), LocalDate.now(ZoneId.systemDefault()));
-        assertThrows(ContactoDuplicadoException.class, () -> agenda.agregarContacto(juan2));
+        Contacto juan2 = new Contacto("Otro", "Juan", "juan@test.com",
+                LocalDate.now(ZoneId.systemDefault()),
+                LocalDate.now(ZoneId.systemDefault()));
+        assertThrows(ContactoDuplicadoException.class,
+                () -> agenda.agregarContacto(juan2));
     }
 
     @Test
@@ -65,7 +70,8 @@ public class AgendaTest {
         agenda.agregarContacto(juan); // Juan Perez
         agenda.agregarContacto(ana);  // Ana Gomez
 
-        Iterator<Contacto> it = agenda.listarContactosOrdenadosPorNombreApellido().iterator();
+        Iterator<Contacto> it =
+                agenda.listarContactosOrdenadosPorNombreApellido().iterator();
         assertEquals(ana, it.next());
         assertEquals(juan, it.next());
     }
@@ -76,7 +82,8 @@ public class AgendaTest {
         agenda.agregarContacto(juan); // Perez Juan
         agenda.agregarContacto(ana);  // Gomez Ana
 
-        Iterator<Contacto> it = agenda.listarContactosOrdenadosPorApellidoNombre().iterator();
+        Iterator<Contacto> it =
+                agenda.listarContactosOrdenadosPorApellidoNombre().iterator();
         assertEquals(ana, it.next());
         assertEquals(juan, it.next());
     }
@@ -87,7 +94,8 @@ public class AgendaTest {
         agenda.agregarContacto(juan); // 1990
         agenda.agregarContacto(ana);  // 1992
 
-        Iterator<Contacto> it = agenda.listarContactosOrdenadosPorFechaDeNacimiento().iterator();
+        Iterator<Contacto> it =
+                agenda.listarContactosOrdenadosPorFechaDeNacimiento().iterator();
         assertEquals(juan, it.next());
         assertEquals(ana, it.next());
     }

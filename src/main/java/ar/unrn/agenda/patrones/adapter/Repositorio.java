@@ -6,8 +6,8 @@ import ar.unrn.secuencias.interfaces.Indexable;
 import ar.unrn.secuencias.interfaces.Ordenable;
 
 /**
- * Interfaz que define el contrato de almacenamiento para la agenda,
- * desacoplándola de implementaciones concretas del motor de secuencias.
+ * Interfaz que define el contrato de almacenamiento para la agenda, desacoplándola de
+ * implementaciones concretas del motor de secuencias.
  *
  * <p>Un Repositorio es responsable de la persistencia volátil de los contactos,
  * proporcionando capacidades de acceso por índice, búsqueda y ordenamiento.</p>

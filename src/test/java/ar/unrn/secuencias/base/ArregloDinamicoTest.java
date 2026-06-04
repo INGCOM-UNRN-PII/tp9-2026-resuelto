@@ -31,8 +31,10 @@ public class ArregloDinamicoTest {
     @Test
     @DisplayName("Lanzar excepción al crear con capacidad menor a 1")
     void crearConCapacidadInvalida() {
-        assertThrows(ConfiguracionInvalidaException.class, () -> new ArregloDinamico<>(0));
-        assertThrows(ConfiguracionInvalidaException.class, () -> new ArregloDinamico<>(-5));
+        assertThrows(ConfiguracionInvalidaException.class,
+                () -> new ArregloDinamico<>(0));
+        assertThrows(ConfiguracionInvalidaException.class,
+                () -> new ArregloDinamico<>(-5));
     }
 
     @Test
@@ -69,7 +71,8 @@ public class ArregloDinamicoTest {
     void modificarIndiceInvalido() {
         ArregloDinamico<String> arreglo = new ArregloDinamico<>();
         arreglo.agregar("A");
-        assertThrows(IndiceFueraDeRangoException.class, () -> arreglo.modificar(-1, "B"));
+        assertThrows(IndiceFueraDeRangoException.class, () -> arreglo.modificar(-1, "B"
+        ));
         assertThrows(IndiceFueraDeRangoException.class, () -> arreglo.modificar(1, "B"));
     }
 

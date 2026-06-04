@@ -27,6 +27,7 @@ public interface ElementoCodec<T> {
      * @param in entrada binaria.
      *
      * @return elemento leído.
+     *
      * @throws IOException si falla la lectura.
      */
     T leer(DataInput in) throws IOException;

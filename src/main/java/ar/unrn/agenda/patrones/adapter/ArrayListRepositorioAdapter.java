@@ -1,6 +1,7 @@
 package ar.unrn.agenda.patrones.adapter;
 
 import ar.unrn.secuencias.interfaces.Filtrator;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -8,9 +9,10 @@ import java.util.Iterator;
 import java.util.List;
 
 /**
- * Adaptador que permite utilizar un {@link java.util.ArrayList} como {@link Repositorio}.
- * Demuestra la flexibilidad de la arquitectura al permitir intercambiar
- * el motor de secuencias por implementaciones de la biblioteca estándar de Java.
+ * Adaptador que permite utilizar un {@link java.util.ArrayList} como
+ * {@link Repositorio}. Demuestra la flexibilidad de la arquitectura al permitir
+ * intercambiar el motor de secuencias por implementaciones de la biblioteca estándar de
+ * Java.
  *
  * @param <T> el tipo de elementos almacenados.
  */
@@ -147,7 +149,8 @@ public class ArrayListRepositorioAdapter<T> implements Repositorio<T> {
 
     @Override
     public Iterable<T> ordenadoPor(Comparator<T> comparador) {
-        // Creamos una copia para no alterar el orden de la lista original (según contrato)
+        // Creamos una copia para no alterar el orden de la lista original (según
+        // contrato)
         List<T> copia = new ArrayList<>(this.lista);
         Collections.sort(copia, comparador);
         return copia;

@@ -12,8 +12,8 @@ import java.util.Locale;
 import java.util.Objects;
 
 /**
- * Representa un contacto inmutable e individual en la agenda.
- * Tomando el email como campo principal para la identidad y ordenamiento.
+ * Representa un contacto inmutable e individual en la agenda. Tomando el email como
+ * campo principal para la identidad y ordenamiento.
  */
 public class Contacto implements ContactoComposite, Comparable<Contacto> {
 
@@ -34,7 +34,8 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
      *
      * @throws DatoInvalidoException si algún dato es inválido
      */
-    public Contacto(String nombre, String apellido, String email, LocalDate fechaNacimiento, LocalDate fechaUltimoContacto) {
+    public Contacto(String nombre, String apellido, String email,
+                    LocalDate fechaNacimiento, LocalDate fechaUltimoContacto) {
         if (nombre == null || nombre.isEmpty()) {
             throw new DatoInvalidoException("El nombre no puede estar vacío");
         }
@@ -48,7 +49,8 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
             throw new DatoInvalidoException("La fecha de nacimiento no puede ser nula");
         }
         if (fechaUltimoContacto == null) {
-            throw new DatoInvalidoException("La fecha de último contacto no puede ser nula");
+            throw new DatoInvalidoException("La fecha de último contacto no puede ser " +
+                    "nula");
         }
         this.nombre = nombre;
         this.apellido = apellido;
@@ -140,7 +142,8 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
              *
              * @param o1 primer contacto.
              * @param o2 segundo contacto.
-             * @return el resultado de comparar cronológicamente las fechas de nacimiento.
+             * @return el resultado de comparar cronológicamente las fechas de
+             * nacimiento.
              */
             @Override
             public int compare(Contacto o1, Contacto o2) {
@@ -163,7 +166,8 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
              *
              * @param o1 primer contacto.
              * @param o2 segundo contacto.
-             * @return el resultado de comparar cronológicamente las fechas de último contacto.
+             * @return el resultado de comparar cronológicamente las fechas de último
+             * contacto.
              */
             @Override
             public int compare(Contacto o1, Contacto o2) {
@@ -195,13 +199,15 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
     }
 
     /**
-     * Crea un filtrator que selecciona contactos cuyo nombre contiene la cadena indicada.
+     * Crea un filtrator que selecciona contactos cuyo nombre contiene la cadena
+     * indicada.
      *
      * <p>La búsqueda no distingue entre mayúsculas y minúsculas.</p>
      *
      * @param nombre la cadena a buscar dentro del nombre.
      *
-     * @return un Filtrator que retorna true para contactos cuyo nombre contiene la cadena.
+     * @return un Filtrator que retorna true para contactos cuyo nombre contiene la
+     * cadena.
      */
     public static Filtrator<Contacto> filtroPorNombre(String nombre) {
         return new Filtrator<Contacto>() {
@@ -209,7 +215,8 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
              * Verifica si el nombre del contacto contiene la cadena de búsqueda.
              *
              * @param elemento el contacto a evaluar.
-             * @return true si el nombre contiene la cadena (sin distinción de mayúsculas).
+             * @return true si el nombre contiene la cadena (sin distinción de
+             * mayúsculas).
              */
             @Override
             public boolean cumple(Contacto elemento) {
@@ -265,7 +272,8 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
         resultado = resultado.replace("{apellido}", this.apellido);
         resultado = resultado.replace("{email}", this.email);
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        resultado = resultado.replace("{nacimiento}", this.fechaNacimiento.format(formatter));
+        resultado = resultado.replace("{nacimiento}",
+                this.fechaNacimiento.format(formatter));
         return resultado;
     }
 
@@ -277,7 +285,8 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
      *
      * @param otro el contacto a comparar.
      *
-     * @return negativo si este email es menor, cero si son iguales, positivo si es mayor.
+     * @return negativo si este email es menor, cero si son iguales, positivo si es
+     * mayor.
      */
     @Override
     public int compareTo(Contacto otro) {
@@ -301,13 +310,15 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
     }
 
     /**
-     * Crea un filtrator que selecciona contactos cuyo apellido contiene la cadena indicada.
+     * Crea un filtrator que selecciona contactos cuyo apellido contiene la cadena
+     * indicada.
      *
      * <p>La búsqueda no distingue entre mayúsculas y minúsculas.</p>
      *
      * @param apellido la cadena a buscar dentro del apellido.
      *
-     * @return un Filtrator que retorna true para contactos cuyo apellido contiene la cadena.
+     * @return un Filtrator que retorna true para contactos cuyo apellido contiene la
+     * cadena.
      */
     public Filtrator<Contacto> filtroPorApellido(String apellido) {
         return new Filtrator<Contacto>() {
@@ -315,7 +326,8 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
              * Verifica si el apellido del contacto contiene la cadena de búsqueda.
              *
              * @param elemento el contacto a evaluar.
-             * @return true si el apellido contiene la cadena (sin distinción de mayúsculas).
+             * @return true si el apellido contiene la cadena (sin distinción de
+             * mayúsculas).
              */
             @Override
             public boolean cumple(Contacto elemento) {
@@ -347,7 +359,8 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
     }
 
     /**
-     * Crea un filtrator que selecciona contactos con la fecha de último contacto especificada.
+     * Crea un filtrator que selecciona contactos con la fecha de último contacto
+     * especificada.
      *
      * @param fecha la fecha de último contacto a buscar.
      *
@@ -359,7 +372,8 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
              * Verifica si el contacto tiene la fecha de último contacto especificada.
              *
              * @param elemento el contacto a evaluar.
-             * @return true si la fecha de último contacto del contacto coincide exactamente.
+             * @return true si la fecha de último contacto del contacto coincide
+             * exactamente.
              */
             @Override
             public boolean cumple(Contacto elemento) {
@@ -374,8 +388,8 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
     }
 
     /**
-     * Acepta la visita de un objeto para realizar operaciones externas.
-     * Implementa el patrón Visitor.
+     * Acepta la visita de un objeto para realizar operaciones externas. Implementa el
+     * patrón Visitor.
      *
      * @param visitor el objeto que visita este contacto.
      */

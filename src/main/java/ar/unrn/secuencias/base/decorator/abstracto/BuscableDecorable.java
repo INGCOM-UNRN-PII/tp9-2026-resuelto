@@ -7,9 +7,9 @@ import ar.unrn.secuencias.interfaces.Filtrator;
  * Clase base para decoradores de objetos {@link Buscable}.
  *
  * <p>Esta clase implementa el patrón Decorator, delegando todas las operaciones
- * de la interfaz {@code Buscable} al objeto decorado. Sirve como punto de extensión
- * para añadir comportamiento adicional a secuencias buscables sin modificar
- * su implementación original.</p>
+ * de la interfaz {@code Buscable} al objeto decorado. Sirve como punto de extensión para
+ * añadir comportamiento adicional a secuencias buscables sin modificar su implementación
+ * original.</p>
  *
  * @param <T> El tipo de elementos en la secuencia decorada.
  */

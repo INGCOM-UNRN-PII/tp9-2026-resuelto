@@ -7,9 +7,9 @@ import ar.unrn.secuencias.interfaces.Filtrator;
 import ar.unrn.secuencias.interfaces.Indexable;
 
 /**
- * Decorador base que consolida las capacidades de búsqueda y expansión.
- * Delega todas las operaciones al motor decorado, asegurando que se mantengan
- * todos los contratos de la secuencia.
+ * Decorador base que consolida las capacidades de búsqueda y expansión. Delega todas las
+ * operaciones al motor decorado, asegurando que se mantengan todos los contratos de la
+ * secuencia.
  *
  * @param <T> el tipo de elementos.
  */
@@ -26,7 +26,8 @@ public abstract class SecuenciaDecorator<T> extends IndexableDecorable<T> implem
     protected Expandable<T> expandable;
 
     /**
-     * Crea un decorador para una secuencia indexable con soporte de busqueda y expansion.
+     * Crea un decorador para una secuencia indexable con soporte de busqueda y
+     * expansion.
      *
      * @param decorado secuencia base a decorar.
      *
@@ -37,7 +38,8 @@ public abstract class SecuenciaDecorator<T> extends IndexableDecorable<T> implem
     public SecuenciaDecorator(Indexable<T> decorado) {
         super(decorado);
         if (!(decorado instanceof Buscable) || !(decorado instanceof Expandable)) {
-            throw new IllegalArgumentException("El motor decorado debe implementar Buscable y Expandable");
+            throw new IllegalArgumentException("El motor decorado debe implementar " +
+                    "Buscable y Expandable");
         }
         this.buscable = (Buscable<T>) decorado;
         this.expandable = (Expandable<T>) decorado;

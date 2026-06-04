@@ -47,8 +47,10 @@ public class FiltratorsTest {
     @Test
     @DisplayName("Lanzar excepción con filtros nulos")
     void filtrosNulos() {
-        assertThrows(NullPointerException.class, () -> new AndFiltrator<>(null, n -> true));
-        assertThrows(NullPointerException.class, () -> new OrFiltrator<>(n -> true, null));
+        assertThrows(NullPointerException.class, () -> new AndFiltrator<>(null,
+                n -> true));
+        assertThrows(NullPointerException.class, () -> new OrFiltrator<>(n -> true,
+                null));
         assertThrows(NullPointerException.class, () -> new NotFiltrator<>(null));
     }
 }

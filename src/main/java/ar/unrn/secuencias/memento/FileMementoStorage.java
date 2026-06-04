@@ -20,7 +20,8 @@ public class FileMementoStorage implements MementoStorage {
      * @param directorioBase directorio raíz donde se guardan snapshots.
      */
     public FileMementoStorage(Path directorioBase) {
-        this.directorioBase = Objects.requireNonNull(directorioBase, "El directorio base no puede ser null.");
+        this.directorioBase = Objects.requireNonNull(directorioBase, "El directorio " +
+                "base no puede ser null.");
     }
 
     @Override
@@ -41,7 +42,8 @@ public class FileMementoStorage implements MementoStorage {
         validarClave(clave);
         Path archivo = ruta(clave);
         if (!Files.exists(archivo)) {
-            throw new MementoPersistenciaException("No existe snapshot para la clave: " + clave);
+            throw new MementoPersistenciaException("No existe snapshot para la clave: "
+                    + clave);
         }
         try {
             return new BloqueSerializado(Files.readAllBytes(archivo));

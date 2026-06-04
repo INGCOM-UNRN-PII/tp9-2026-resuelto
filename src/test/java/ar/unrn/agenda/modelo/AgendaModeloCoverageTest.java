@@ -14,12 +14,15 @@ class AgendaModeloCoverageTest {
         Agenda agenda = new Agenda();
         agenda.agregarObservador(null);
 
-        Contacto c1 = new Contacto("Ana", "Perez", "ana@x.com", LocalDate.of(1990, 1, 1), LocalDate.of(2024, 1, 1));
-        Contacto c2 = new Contacto("Beto", "Lopez", "beto@x.com", LocalDate.of(1991, 2, 2), LocalDate.of(2024, 2, 2));
+        Contacto c1 = new Contacto("Ana", "Perez", "ana@x.com", LocalDate.of(1990, 1,
+                1), LocalDate.of(2024, 1, 1));
+        Contacto c2 = new Contacto("Beto", "Lopez", "beto@x.com", LocalDate.of(1991, 2
+                , 2), LocalDate.of(2024, 2, 2));
         agenda.agregarContacto(c1);
 
         assertNull(agenda.buscarContactoPorEmail("no@existe.com"));
-        assertThrows(NullPointerException.class, () -> agenda.buscarContactoPorEmail(null));
+        assertThrows(NullPointerException.class,
+                () -> agenda.buscarContactoPorEmail(null));
         assertFalse(agenda.eliminarContacto("no@existe.com"));
 
         final boolean[] eliminado = {false};

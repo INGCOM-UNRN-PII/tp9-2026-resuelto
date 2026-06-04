@@ -23,7 +23,8 @@ public class InMemoryMementoStorage implements MementoStorage {
         validarClave(clave);
         BloqueSerializado datos = snapshots.get(clave);
         if (datos == null) {
-            throw new MementoPersistenciaException("No existe snapshot para la clave: " + clave);
+            throw new MementoPersistenciaException("No existe snapshot para la clave: "
+                    + clave);
         }
         return new BloqueSerializado(datos.contenido());
     }

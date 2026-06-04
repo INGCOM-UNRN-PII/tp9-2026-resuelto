@@ -38,7 +38,8 @@ public class SnapshotSerializer<T> implements StateSerializer<ArregloPersistente
             out.flush();
             return new BloqueSerializado(baos.toByteArray());
         } catch (IOException e) {
-            throw new MementoPersistenciaException("No se pudo serializar el snapshot.", e);
+            throw new MementoPersistenciaException("No se pudo serializar el snapshot" +
+                    ".", e);
         }
     }
 
@@ -46,18 +47,22 @@ public class SnapshotSerializer<T> implements StateSerializer<ArregloPersistente
     public ArregloPersistente.Snapshot<T> deserializar(BloqueSerializado datos) {
         Objects.requireNonNull(datos, "Los datos no pueden ser null.");
         try {
-            DataInputStream in = new DataInputStream(new ByteArrayInputStream(datos.contenido()));
+            DataInputStream in =
+                    new DataInputStream(new ByteArrayInputStream(datos.contenido()));
             int largo = in.readInt();
             if (largo < 0) {
-                throw new MementoPersistenciaException("El bloque serializado contiene largo inválido.");
+                throw new MementoPersistenciaException("El bloque serializado contiene" +
+                        " largo inválido.");
             }
-            ArregloPersistente.Snapshot<T> snapshot = new ArregloPersistente.Snapshot<>();
+            ArregloPersistente.Snapshot<T> snapshot =
+                    new ArregloPersistente.Snapshot<>();
             for (int i = 0; i < largo; i++) {
                 snapshot.agregar(codec.leer(in));
             }
             return snapshot;
         } catch (IOException e) {
-            throw new MementoPersistenciaException("No se pudo deserializar el snapshot.", e);
+            throw new MementoPersistenciaException("No se pudo deserializar el " +
+                    "snapshot.", e);
         }
     }
 }

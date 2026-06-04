@@ -2,7 +2,11 @@ package ar.unrn.excepciones;
 
 import ar.unrn.LoaderApp;
 import ar.unrn.agenda.excepciones.ContactoNoEncontradoException;
-import ar.unrn.secuencias.excepciones.*;
+import ar.unrn.secuencias.excepciones.CapacidadExcedidaException;
+import ar.unrn.secuencias.excepciones.ElementoInvalidoException;
+import ar.unrn.secuencias.excepciones.ElementoNuloException;
+import ar.unrn.secuencias.excepciones.IndiceFueraDeRangoException;
+import ar.unrn.secuencias.excepciones.SecuenciaException;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -47,7 +51,8 @@ class ExcepcionesCoverageTest {
         assertSame(cause, new CapacidadExcedidaException(cause).getCause());
         assertSame(cause, new CapacidadExcedidaException("cap2", cause).getCause());
 
-        LoaderApp.InternalLoaderException ex = new LoaderApp.InternalLoaderException("loader", cause);
+        LoaderApp.InternalLoaderException ex = new LoaderApp.InternalLoaderException(
+                "loader", cause);
         assertEquals("loader", ex.getMessage());
         assertSame(cause, ex.getCause());
     }

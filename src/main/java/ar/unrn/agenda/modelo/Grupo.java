@@ -3,11 +3,12 @@ package ar.unrn.agenda.modelo;
 import ar.unrn.secuencias.base.ArregloDinamico;
 
 /**
- * Representa una colección nombrada de contactos o subgrupos, implementando el patrón Composite.
+ * Representa una colección nombrada de contactos o subgrupos, implementando el patrón
+ * Composite.
  *
  * <p>Un Grupo actúa como un contenedor de {@link ContactoComposite}, permitiendo
- * organizar la agenda en estructuras jerárquicas. Las operaciones de consulta se
- * delegan recursivamente a sus miembros.</p>
+ * organizar la agenda en estructuras jerárquicas. Las operaciones de consulta se delegan
+ * recursivamente a sus miembros.</p>
  */
 public class Grupo implements ContactoComposite {
 
@@ -30,7 +31,8 @@ public class Grupo implements ContactoComposite {
      */
     public Grupo(String nombre) {
         if (nombre == null || nombre.isEmpty()) {
-            throw new IllegalArgumentException("El nombre del grupo no puede estar vacío.");
+            throw new IllegalArgumentException("El nombre del grupo no puede estar " +
+                    "vacío.");
         }
         this.nombre = nombre;
         this.miembros = new ArregloDinamico<>();
@@ -42,11 +44,13 @@ public class Grupo implements ContactoComposite {
      * @param componente el componente a integrar al grupo.
      *
      * @contract.pre {@code componente != null}
-     * @contract.post {@code cantidadTotal()} se incrementa según el tamaño del componente agregado.
+     * @contract.post {@code cantidadTotal()} se incrementa según el tamaño del
+     * componente agregado.
      */
     public void agregarMiembro(ContactoComposite componente) {
         if (componente == null) {
-            throw new IllegalArgumentException("El componente a agregar no puede ser nulo.");
+            throw new IllegalArgumentException("El componente a agregar no puede ser " +
+                    "nulo.");
         }
         this.miembros.agregar(componente);
     }
@@ -78,7 +82,8 @@ public class Grupo implements ContactoComposite {
     }
 
     /**
-     * Retorna la suma total de contactos individuales contenidos en este grupo y sus subgrupos.
+     * Retorna la suma total de contactos individuales contenidos en este grupo y sus
+     * subgrupos.
      *
      * @return el número total de contactos hojas en la jerarquía de este grupo.
      */
@@ -117,6 +122,7 @@ public class Grupo implements ContactoComposite {
      */
     @Override
     public String toString() {
-        return "Grupo: " + this.nombre + " con " + this.miembros.largo() + " miembros directos";
+        return "Grupo: " + this.nombre + " con " + this.miembros.largo() + " miembros " +
+                "directos";
     }
 }

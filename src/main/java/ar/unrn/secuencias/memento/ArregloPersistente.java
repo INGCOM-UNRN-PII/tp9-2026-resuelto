@@ -49,9 +49,11 @@ public class ArregloPersistente<T> implements
      * @param storage    almacenamiento de snapshots.
      * @param serializer serializador del estado.
      */
-    public ArregloPersistente(MementoStorage storage, StateSerializer<Snapshot<T>> serializer) {
+    public ArregloPersistente(MementoStorage storage,
+                              StateSerializer<Snapshot<T>> serializer) {
         this.storage = Objects.requireNonNull(storage, "El storage no puede ser null.");
-        this.serializer = Objects.requireNonNull(serializer, "El serializer no puede ser null.");
+        this.serializer = Objects.requireNonNull(serializer, "El serializer no puede " +
+                "ser null.");
         this.motor = new ArregloDinamico<>();
     }
 
@@ -243,7 +245,8 @@ public class ArregloPersistente<T> implements
          * @param elementos elementos del snapshot.
          */
         public Snapshot(List<T> elementos) {
-            this((Iterable<T>) Objects.requireNonNull(elementos, "Los elementos del snapshot no pueden ser null."));
+            this((Iterable<T>) Objects.requireNonNull(elementos, "Los elementos del " +
+                    "snapshot no pueden ser null."));
         }
 
         /**
@@ -253,7 +256,8 @@ public class ArregloPersistente<T> implements
          */
         public Snapshot(Iterable<T> elementos) {
             this();
-            Objects.requireNonNull(elementos, "Los elementos del snapshot no pueden ser null.");
+            Objects.requireNonNull(elementos, "Los elementos del snapshot no pueden " +
+                    "ser null.");
             for (T elemento : elementos) {
                 this.elementos.agregar(elemento);
             }

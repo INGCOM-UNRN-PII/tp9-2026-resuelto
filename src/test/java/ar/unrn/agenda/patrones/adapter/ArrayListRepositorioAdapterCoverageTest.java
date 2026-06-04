@@ -12,7 +12,8 @@ class ArrayListRepositorioAdapterCoverageTest {
 
     @Test
     void cubrirOperacionesDelAdapter() {
-        ArrayListRepositorioAdapter<Integer> adapter = new ArrayListRepositorioAdapter<>();
+        ArrayListRepositorioAdapter<Integer> adapter =
+                new ArrayListRepositorioAdapter<>();
         adapter.agregar(3);
         adapter.agregar(1);
         adapter.agregar(2);
@@ -43,12 +44,14 @@ class ArrayListRepositorioAdapterCoverageTest {
 
     @Test
     void cubrirCoincidenciasYOrdenado() {
-        ArrayListRepositorioAdapter<Integer> adapter = new ArrayListRepositorioAdapter<>();
+        ArrayListRepositorioAdapter<Integer> adapter =
+                new ArrayListRepositorioAdapter<>();
         adapter.agregar(4);
         adapter.agregar(2);
         adapter.agregar(3);
 
-        Iterator<Integer> coincidencias = adapter.coincidencias(n -> n % 2 == 0).iterator();
+        Iterator<Integer> coincidencias =
+                adapter.coincidencias(n -> n % 2 == 0).iterator();
         assertTrue(coincidencias.hasNext());
         assertEquals(4, coincidencias.next());
         assertTrue(coincidencias.hasNext());
@@ -56,7 +59,8 @@ class ArrayListRepositorioAdapterCoverageTest {
         assertFalse(coincidencias.hasNext());
         assertThrows(NoSuchElementException.class, coincidencias::next);
 
-        Iterator<Integer> ordenado = adapter.ordenadoPor(Comparator.naturalOrder()).iterator();
+        Iterator<Integer> ordenado =
+                adapter.ordenadoPor(Comparator.naturalOrder()).iterator();
         assertEquals(2, ordenado.next());
         assertEquals(3, ordenado.next());
         assertEquals(4, ordenado.next());

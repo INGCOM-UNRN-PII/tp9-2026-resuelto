@@ -13,10 +13,13 @@ class RepositorioAdapterCoverageTest {
 
     @Test
     void cubrirDelegacionesYConstructorInvalido() {
-        IndexableDecorable<Integer> soloIndexable = new IndexableDecorable<>(new ArregloDinamico<>());
-        assertThrows(IllegalArgumentException.class, () -> new RepositorioAdapter<>(soloIndexable));
+        IndexableDecorable<Integer> soloIndexable =
+                new IndexableDecorable<>(new ArregloDinamico<>());
+        assertThrows(IllegalArgumentException.class,
+                () -> new RepositorioAdapter<>(soloIndexable));
 
-        RepositorioAdapter<Integer> repo = new RepositorioAdapter<>(new OrdenableDecorator<>(new ArregloDinamico<>()));
+        RepositorioAdapter<Integer> repo =
+                new RepositorioAdapter<>(new OrdenableDecorator<>(new ArregloDinamico<>()));
         repo.agregar(3);
         repo.agregar(1);
         repo.agregar(2);

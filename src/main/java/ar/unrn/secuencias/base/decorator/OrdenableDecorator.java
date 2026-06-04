@@ -7,11 +7,13 @@ import java.util.Comparator;
 import java.util.Iterator;
 
 /**
- * Decorador que añade capacidades de iteración ordenada a una secuencia {@link Indexable}.
+ * Decorador que añade capacidades de iteración ordenada a una secuencia
+ * {@link Indexable}.
  *
  * <p>Esta clase implementa el patrón Decorator, permitiendo obtener un iterador
- * que retorna los elementos ordenados según un comparador sin modificar la secuencia original.
- * Utiliza búsqueda perezosa (lazy search) para minimizar el uso de memoria adicional.</p>
+ * que retorna los elementos ordenados según un comparador sin modificar la secuencia
+ * original. Utiliza búsqueda perezosa (lazy search) para minimizar el uso de memoria
+ * adicional.</p>
  *
  * @param <T> tipo de elemento almacenado.
  */
@@ -29,8 +31,8 @@ public class OrdenableDecorator<T> extends SecuenciaDecorator<T> implements Orde
     }
 
     /**
-     * Provee una vista iterable cuyos elementos se recorren en orden ascendente
-     * segun el comparador indicado, sin modificar la secuencia original.
+     * Provee una vista iterable cuyos elementos se recorren en orden ascendente segun el
+     * comparador indicado, sin modificar la secuencia original.
      *
      * @param comparador criterio de orden relativo entre elementos.
      *
@@ -50,7 +52,8 @@ public class OrdenableDecorator<T> extends SecuenciaDecorator<T> implements Orde
                     /**
                      * Marca que indices de la secuencia ya fueron emitidos.
                      */
-                    private final boolean[] visitados = new boolean[OrdenableDecorator.this.largo()];
+                    private final boolean[] visitados =
+                            new boolean[OrdenableDecorator.this.largo()];
 
                     /**
                      * Cantidad de elementos ya retornados por el iterador.
@@ -68,15 +71,18 @@ public class OrdenableDecorator<T> extends SecuenciaDecorator<T> implements Orde
                     }
 
                     /**
-                     * Retorna el proximo elemento en orden y marca su indice como visitado.
+                     * Retorna el proximo elemento en orden y marca su indice como
+                     * visitado.
                      *
-                     * @return siguiente elemento segun el orden definido por el comparador.
+                     * @return siguiente elemento segun el orden definido por el
+                     * comparador.
                      * @throws java.util.NoSuchElementException si no quedan elementos.
                      */
                     @Override
                     public T next() {
                         if (!hasNext()) {
-                            throw new java.util.NoSuchElementException("No hay más elementos");
+                            throw new java.util.NoSuchElementException("No hay más " +
+                                    "elementos");
                         }
 
                         int indiceMenor = obtenerIndiceElementoMenor(comparador);

@@ -1,9 +1,11 @@
 package ar.unrn.secuencias.excepciones;
 
 /**
- * Excepción lanzada cuando se intenta acceder a un índice que está fuera de los límites permitidos de la secuencia.
+ * Excepción lanzada cuando se intenta acceder a un índice que está fuera de los límites
+ * permitidos de la secuencia.
  * <p>
- * Para evitar esta excepción, asegúrese de que el índice se encuentre entre 0 y el tamaño de la secuencia menos uno.
+ * Para evitar esta excepción, asegúrese de que el índice se encuentre entre 0 y el
+ * tamaño de la secuencia menos uno.
  * </p>
  */
 public class IndiceFueraDeRangoException extends SecuenciaException {
@@ -11,7 +13,8 @@ public class IndiceFueraDeRangoException extends SecuenciaException {
     private static final long serialVersionUID = 1L;
 
     /**
-     * Construye una nueva IndiceFueraDeRangoException con el mensaje de detalle especificado.
+     * Construye una nueva IndiceFueraDeRangoException con el mensaje de detalle
+     * especificado.
      *
      * @param mensaje el mensaje de detalle.
      */
@@ -20,7 +23,8 @@ public class IndiceFueraDeRangoException extends SecuenciaException {
     }
 
     /**
-     * Construye una nueva IndiceFueraDeRangoException detallando el índice erróneo y el largo total.
+     * Construye una nueva IndiceFueraDeRangoException detallando el índice erróneo y el
+     * largo total.
      *
      * @param indice el índice que causó la excepción.
      * @param largo  el largo actual de la secuencia.
@@ -39,7 +43,8 @@ public class IndiceFueraDeRangoException extends SecuenciaException {
     }
 
     /**
-     * Construye una nueva IndiceFueraDeRangoException con el mensaje de detalle y la causa especificados.
+     * Construye una nueva IndiceFueraDeRangoException con el mensaje de detalle y la
+     * causa especificados.
      *
      * @param mensaje el mensaje de detalle.
      * @param cause   la causa de la excepción.

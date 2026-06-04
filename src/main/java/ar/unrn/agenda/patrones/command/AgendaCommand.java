@@ -1,8 +1,8 @@
 package ar.unrn.agenda.patrones.command;
 
 /**
- * Interfaz base para el patrón Command (Nivel B).
- * Encapsula una acción sobre la agenda, permitiendo su ejecución diferida y reversión.
+ * Interfaz base para el patrón Command (Nivel B). Encapsula una acción sobre la agenda,
+ * permitiendo su ejecución diferida y reversión.
  */
 public interface AgendaCommand {
 
@@ -16,7 +16,8 @@ public interface AgendaCommand {
     /**
      * Revierte los efectos de la última ejecución de este comando.
      *
-     * @contract.post La agenda debe retornar al estado exacto previo a la última llamada a {@code ejecutar()}.
+     * @contract.post La agenda debe retornar al estado exacto previo a la última llamada
+     * a {@code ejecutar()}.
      */
     void deshacer();
 }

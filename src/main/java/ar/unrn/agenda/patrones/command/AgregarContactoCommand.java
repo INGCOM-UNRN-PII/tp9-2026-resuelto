@@ -4,8 +4,8 @@ import ar.unrn.agenda.modelo.Agenda;
 import ar.unrn.agenda.modelo.Contacto;
 
 /**
- * Comando para agregar un contacto a la agenda.
- * Implementa el patrón Command soportando la operación de deshacer.
+ * Comando para agregar un contacto a la agenda. Implementa el patrón Command soportando
+ * la operación de deshacer.
  */
 public class AgregarContactoCommand implements AgendaCommand {
 

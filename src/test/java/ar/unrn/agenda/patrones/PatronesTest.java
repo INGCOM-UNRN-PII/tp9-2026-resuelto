@@ -25,7 +25,8 @@ public class PatronesTest {
     @Test
     @DisplayName("Adapter: Repositorio desacopla el motor")
     void testAdapter() {
-        OrdenableDecorator<Contacto> motor = new OrdenableDecorator<>(new ArregloDinamico<>());
+        OrdenableDecorator<Contacto> motor =
+                new OrdenableDecorator<>(new ArregloDinamico<>());
         RepositorioAdapter<Contacto> adapter = new RepositorioAdapter<>(motor);
         Agenda agenda = new Agenda(adapter);
 
@@ -38,7 +39,8 @@ public class PatronesTest {
     @Test
     @DisplayName("Adapter: Repositorio con ArrayList (Java Collections)")
     void testArrayListAdapter() {
-        ArrayListRepositorioAdapter<Contacto> adapter = new ArrayListRepositorioAdapter<>();
+        ArrayListRepositorioAdapter<Contacto> adapter =
+                new ArrayListRepositorioAdapter<>();
         Agenda agenda = new Agenda(adapter);
 
         Contacto c = Contacto.crearAleatorio();
@@ -81,16 +83,20 @@ public class PatronesTest {
     @DisplayName("Strategy: Intercambio de algoritmos de búsqueda")
     void testStrategy() {
         Agenda agenda = new Agenda();
-        Contacto c = new Contacto("Test", "User", "test@strategy.com", LocalDate.now(ZoneId.systemDefault()), LocalDate.now(ZoneId.systemDefault()));
+        Contacto c = new Contacto("Test", "User", "test@strategy.com",
+                LocalDate.now(ZoneId.systemDefault()),
+                LocalDate.now(ZoneId.systemDefault()));
         agenda.agregarContacto(c);
 
-        Iterable<Contacto> r1 = agenda.buscar("test@strategy.com", new BusquedaEmailStrategy());
+        Iterable<Contacto> r1 = agenda.buscar("test@strategy.com",
+                new BusquedaEmailStrategy());
         java.util.Iterator<Contacto> it1 = r1.iterator();
         assertTrue(it1.hasNext());
         assertEquals(c, it1.next());
         assertFalse(it1.hasNext());
 
-        Iterable<Contacto> r2 = agenda.buscar("inexistente", new BusquedaEmailStrategy());
+        Iterable<Contacto> r2 = agenda.buscar("inexistente",
+                new BusquedaEmailStrategy());
         assertFalse(r2.iterator().hasNext());
     }
 

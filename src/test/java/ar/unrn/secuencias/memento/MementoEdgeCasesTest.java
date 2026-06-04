@@ -30,10 +30,13 @@ class MementoEdgeCasesTest {
                 return "x";
             }
         };
-        SnapshotSerializer<String> serializerEscritura = new SnapshotSerializer<>(fallaAlEscribir);
-        ArregloPersistente.Snapshot<String> snapshot = new ArregloPersistente.Snapshot<>();
+        SnapshotSerializer<String> serializerEscritura =
+                new SnapshotSerializer<>(fallaAlEscribir);
+        ArregloPersistente.Snapshot<String> snapshot =
+                new ArregloPersistente.Snapshot<>();
         snapshot.agregar("a");
-        assertThrows(MementoPersistenciaException.class, () -> serializerEscritura.serializar(snapshot));
+        assertThrows(MementoPersistenciaException.class,
+                () -> serializerEscritura.serializar(snapshot));
 
         ElementoCodec<String> fallaAlLeer = new ElementoCodec<>() {
             @Override
@@ -45,12 +48,16 @@ class MementoEdgeCasesTest {
                 throw new IOException("fallo lectura");
             }
         };
-        SnapshotSerializer<String> serializerLectura = new SnapshotSerializer<>(fallaAlLeer);
+        SnapshotSerializer<String> serializerLectura =
+                new SnapshotSerializer<>(fallaAlLeer);
         BloqueSerializado largoUno = new BloqueSerializado(new byte[]{0, 0, 0, 1});
-        assertThrows(MementoPersistenciaException.class, () -> serializerLectura.deserializar(largoUno));
+        assertThrows(MementoPersistenciaException.class,
+                () -> serializerLectura.deserializar(largoUno));
 
-        BloqueSerializado largoNegativo = new BloqueSerializado(new byte[]{-1, -1, -1, -1});
-        assertThrows(MementoPersistenciaException.class, () -> serializerLectura.deserializar(largoNegativo));
+        BloqueSerializado largoNegativo = new BloqueSerializado(new byte[]{-1, -1, -1,
+                -1});
+        assertThrows(MementoPersistenciaException.class,
+                () -> serializerLectura.deserializar(largoNegativo));
     }
 
     @Test
@@ -58,7 +65,8 @@ class MementoEdgeCasesTest {
         Path archivoComoBase = Files.createTempFile(tempDir, "base", ".tmp");
         FileMementoStorage storageInvalido = new FileMementoStorage(archivoComoBase);
         assertThrows(MementoPersistenciaException.class, () ->
-                storageInvalido.guardar("clave", new BloqueSerializado(new byte[]{1, 2, 3})));
+                storageInvalido.guardar("clave", new BloqueSerializado(new byte[]{1, 2
+                        , 3})));
 
         FileMementoStorage storage = new FileMementoStorage(tempDir);
         String clave = "clave-dir";
@@ -71,9 +79,14 @@ class MementoEdgeCasesTest {
 
     @Test
     void arregloPersistenteValidaDependencias() {
-        assertThrows(NullPointerException.class, () -> new ArregloPersistente<String>(null, CodecsBasicos.STRING));
-        assertThrows(NullPointerException.class, () -> new ArregloPersistente<>(new InMemoryMementoStorage(), (ElementoCodec<String>) null));
-        assertThrows(NullPointerException.class, () -> new ArregloPersistente<String>(new InMemoryMementoStorage(), (StateSerializer<ArregloPersistente.Snapshot<String>>) null));
+        assertThrows(NullPointerException.class,
+                () -> new ArregloPersistente<String>(null, CodecsBasicos.STRING));
+        assertThrows(NullPointerException.class,
+                () -> new ArregloPersistente<>(new InMemoryMementoStorage(),
+                        (ElementoCodec<String>) null));
+        assertThrows(NullPointerException.class,
+                () -> new ArregloPersistente<String>(new InMemoryMementoStorage(),
+                        (StateSerializer<ArregloPersistente.Snapshot<String>>) null));
     }
 
     @Test

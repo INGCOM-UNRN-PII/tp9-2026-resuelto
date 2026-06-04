@@ -6,8 +6,8 @@ import ar.unrn.secuencias.interfaces.Expandable;
  * Clase base para decoradores de objetos {@link Expandable}.
  *
  * <p>Esta clase implementa el patrón Decorator, delegando las operaciones
- * de la interfaz {@code Expandable} al objeto decorado. Permite que otros
- * decoradores mantengan la capacidad de modificar el tamaño de la secuencia.</p>
+ * de la interfaz {@code Expandable} al objeto decorado. Permite que otros decoradores
+ * mantengan la capacidad de modificar el tamaño de la secuencia.</p>
  *
  * @param <T> El tipo de elementos en la secuencia.
  */

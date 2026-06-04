@@ -3,8 +3,8 @@ package ar.unrn.agenda.patrones.observer;
 import ar.unrn.agenda.modelo.Contacto;
 
 /**
- * Interfaz para los observadores de cambios en la Agenda.
- * Implementa el patrón Observer (Nivel B).
+ * Interfaz para los observadores de cambios en la Agenda. Implementa el patrón Observer
+ * (Nivel B).
  *
  * <p>Define el contrato para objetos que desean ser notificados ante mutaciones
  * en el estado de la agenda raíz.</p>

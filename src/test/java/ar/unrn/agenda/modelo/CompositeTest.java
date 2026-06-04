@@ -14,9 +14,15 @@ public class CompositeTest {
     @Test
     @DisplayName("Cálculo recursivo de cantidad total")
     void cantidadTotalRecursiva() {
-        Contacto c1 = new Contacto("C1", "A", "c1@test.com", LocalDate.now(ZoneId.systemDefault()), LocalDate.now(ZoneId.systemDefault()));
-        Contacto c2 = new Contacto("C2", "B", "c2@test.com", LocalDate.now(ZoneId.systemDefault()), LocalDate.now(ZoneId.systemDefault()));
-        Contacto c3 = new Contacto("C3", "C", "c3@test.com", LocalDate.now(ZoneId.systemDefault()), LocalDate.now(ZoneId.systemDefault()));
+        Contacto c1 = new Contacto("C1", "A", "c1@test.com",
+                LocalDate.now(ZoneId.systemDefault()),
+                LocalDate.now(ZoneId.systemDefault()));
+        Contacto c2 = new Contacto("C2", "B", "c2@test.com",
+                LocalDate.now(ZoneId.systemDefault()),
+                LocalDate.now(ZoneId.systemDefault()));
+        Contacto c3 = new Contacto("C3", "C", "c3@test.com",
+                LocalDate.now(ZoneId.systemDefault()),
+                LocalDate.now(ZoneId.systemDefault()));
 
         Grupo g1 = new Grupo("G1");
         g1.agregarMiembro(c1);
@@ -34,8 +40,12 @@ public class CompositeTest {
     @Test
     @DisplayName("Búsqueda recursiva de contactos")
     void contieneRecursivo() {
-        Contacto c1 = new Contacto("C1", "A", "c1@test.com", LocalDate.now(ZoneId.systemDefault()), LocalDate.now(ZoneId.systemDefault()));
-        Contacto c2 = new Contacto("C2", "B", "c2@test.com", LocalDate.now(ZoneId.systemDefault()), LocalDate.now(ZoneId.systemDefault()));
+        Contacto c1 = new Contacto("C1", "A", "c1@test.com",
+                LocalDate.now(ZoneId.systemDefault()),
+                LocalDate.now(ZoneId.systemDefault()));
+        Contacto c2 = new Contacto("C2", "B", "c2@test.com",
+                LocalDate.now(ZoneId.systemDefault()),
+                LocalDate.now(ZoneId.systemDefault()));
 
         Grupo g1 = new Grupo("G1");
         g1.agregarMiembro(c1);
@@ -53,7 +63,9 @@ public class CompositeTest {
     @DisplayName("Gestión de miembros en Grupo")
     void gestionMiembros() {
         Grupo g = new Grupo("Test");
-        Contacto c = new Contacto("C", "A", "c@test.com", LocalDate.now(ZoneId.systemDefault()), LocalDate.now(ZoneId.systemDefault()));
+        Contacto c = new Contacto("C", "A", "c@test.com",
+                LocalDate.now(ZoneId.systemDefault()),
+                LocalDate.now(ZoneId.systemDefault()));
 
         g.agregarMiembro(c);
         assertEquals(1, g.cantidadTotal());
@@ -66,7 +78,9 @@ public class CompositeTest {
     @Test
     @DisplayName("Obtención de nombres")
     void obtenerNombres() {
-        Contacto c = new Contacto("Juan", "Perez", "j@p.com", LocalDate.now(ZoneId.systemDefault()), LocalDate.now(ZoneId.systemDefault()));
+        Contacto c = new Contacto("Juan", "Perez", "j@p.com",
+                LocalDate.now(ZoneId.systemDefault()),
+                LocalDate.now(ZoneId.systemDefault()));
         Grupo g = new Grupo("Amigos");
 
         assertEquals("Juan Perez", c.obtenerNombre());

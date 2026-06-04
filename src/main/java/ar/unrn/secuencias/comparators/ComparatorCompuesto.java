@@ -25,7 +25,8 @@ public class ComparatorCompuesto<T> implements Comparator<T> {
     /**
      * Crea un comparador compuesto a partir de una lista variable de comparadores.
      *
-     * <p>El orden de los argumentos define la prioridad de los criterios de comparación.</p>
+     * <p>El orden de los argumentos define la prioridad de los criterios de
+     * comparación.</p>
      *
      * @param comparators los comparadores a encadenar, en orden de importancia.
      */
@@ -40,7 +41,8 @@ public class ComparatorCompuesto<T> implements Comparator<T> {
      * @param o1 el primer objeto a comparar.
      * @param o2 el segundo objeto a comparar.
      *
-     * @return el resultado del primer comparador que encuentre una diferencia, o cero si son iguales para todos.
+     * @return el resultado del primer comparador que encuentre una diferencia, o cero si
+     * son iguales para todos.
      */
     @Override
     public int compare(T o1, T o2) {

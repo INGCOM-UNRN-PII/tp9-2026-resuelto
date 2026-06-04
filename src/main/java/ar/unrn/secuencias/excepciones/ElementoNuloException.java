@@ -1,9 +1,11 @@
 package ar.unrn.secuencias.excepciones;
 
 /**
- * Excepción lanzada cuando se intenta utilizar un elemento nulo en una secuencia que no los permite.
+ * Excepción lanzada cuando se intenta utilizar un elemento nulo en una secuencia que no
+ * los permite.
  * <p>
- * Para evitar esta excepción, verifique que el elemento no sea {@code null} antes de operarlo.
+ * Para evitar esta excepción, verifique que el elemento no sea {@code null} antes de
+ * operarlo.
  * </p>
  */
 public class ElementoNuloException extends ElementoInvalidoException {
@@ -36,7 +38,8 @@ public class ElementoNuloException extends ElementoInvalidoException {
     }
 
     /**
-     * Construye una nueva ElementoNuloException con el mensaje de detalle y la causa especificados.
+     * Construye una nueva ElementoNuloException con el mensaje de detalle y la causa
+     * especificados.
      *
      * @param mensaje el mensaje de detalle.
      * @param cause   la causa de la excepción.

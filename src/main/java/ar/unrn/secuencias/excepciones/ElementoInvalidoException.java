@@ -1,10 +1,11 @@
 package ar.unrn.secuencias.excepciones;
 
 /**
- * Excepción lanzada cuando un elemento no cumple con las reglas de negocio o precondiciones de la secuencia.
+ * Excepción lanzada cuando un elemento no cumple con las reglas de negocio o
+ * precondiciones de la secuencia.
  * <p>
- * Para evitar esta excepción, valide que el elemento cumpla con los requisitos de la secuencia
- * antes de intentar realizar la operación.
+ * Para evitar esta excepción, valide que el elemento cumpla con los requisitos de la
+ * secuencia antes de intentar realizar la operación.
  * </p>
  */
 public class ElementoInvalidoException extends SecuenciaException {
@@ -12,7 +13,8 @@ public class ElementoInvalidoException extends SecuenciaException {
     private static final long serialVersionUID = 1L;
 
     /**
-     * Construye una nueva ElementoInvalidoException con el mensaje de detalle especificado.
+     * Construye una nueva ElementoInvalidoException con el mensaje de detalle
+     * especificado.
      *
      * @param mensaje el mensaje de detalle.
      */
@@ -30,7 +32,8 @@ public class ElementoInvalidoException extends SecuenciaException {
     }
 
     /**
-     * Construye una nueva ElementoInvalidoException con el mensaje de detalle y la causa especificados.
+     * Construye una nueva ElementoInvalidoException con el mensaje de detalle y la causa
+     * especificados.
      *
      * @param mensaje el mensaje de detalle.
      * @param cause   la causa de la excepción.

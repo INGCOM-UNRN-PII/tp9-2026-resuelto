@@ -11,26 +11,24 @@ import java.util.Enumeration;
 import java.util.List;
 
 /**
- * Esta clase se encarga de ejecutar todos los main en esta ubicación.
- * No es necesaria (o recomendada) su modificación.
+ * Esta clase se encarga de ejecutar todos los main en esta ubicación. No es necesaria (o
+ * recomendada) su modificación.
  */
 
 @SuppressWarnings({"unchecked", "rawtypes"})
 public class LoaderApp {
 
     /**
-     * Esta configuración no debiera de ser necesario cambiar.
-     * La organización de los proyectos debe ser la misma para todo.
-     * _you've got a package to run_
+     * Esta configuración no debiera de ser necesario cambiar. La organización de los
+     * proyectos debe ser la misma para todo. _you've got a package to run_
      */
     private static final String PACKAGE_TO_RUN = "ar.unrn";
 
     /**
-     * Punto de entrada del trabajo práctico, este método se encarga de ejecutar
-     * todos los contenidos en esta ubicación.
+     * Punto de entrada del trabajo práctico, este método se encarga de ejecutar todos
+     * los contenidos en esta ubicación.
      *
-     * @param args son los argumentos de invocación que serán pasados a los
-     *             otros main.
+     * @param args son los argumentos de invocación que serán pasados a los otros main.
      */
     public static void main(String[] args) {
         Class[] clases;
@@ -67,12 +65,13 @@ public class LoaderApp {
     // http://snippets.dzone.com/posts/show/4831
 
     /**
-     * Scans all classes accessible from the context class loader which belong
-     * to the given package and subpackages.
+     * Scans all classes accessible from the context class loader which belong to the
+     * given package and subpackages.
      *
      * @param packageName The base package to fetch
      *
      * @return The classes in packageName
+     *
      * @throws ClassNotFoundException when a file looks like a class but isn't
      * @throws IOException            when a file has access problems
      */
@@ -95,14 +94,14 @@ public class LoaderApp {
     }
 
     /**
-     * Recursive method used to find all classes in a given directory
-     * and subdirectories.
+     * Recursive method used to find all classes in a given directory and
+     * subdirectories.
      *
      * @param directory   The base directory
-     * @param packageName The package name for classes found inside the base
-     *                    directory
+     * @param packageName The package name for classes found inside the base directory
      *
      * @return The classes in the specified directory
+     *
      * @throws ClassNotFoundException when a file looks like a class but isn't
      */
     private static List<Class> findClasses(File directory, String packageName)
@@ -132,15 +131,14 @@ public class LoaderApp {
      */
     public static class InternalLoaderException extends RuntimeException {
         /**
-         * Forma parte de lo necesario para crear Excepciones y viene por
-         * Serializable.
+         * Forma parte de lo necesario para crear Excepciones y viene por Serializable.
          */
         @Serial
         private static final long serialVersionUID = 42L;
 
         /**
-         * Los fallos internos provienen exclusivamente de otros por lo
-         * que se encadenan. Es obligatorio agregar también contexto textual.
+         * Los fallos internos provienen exclusivamente de otros por lo que se encadenan.
+         * Es obligatorio agregar también contexto textual.
          *
          * @param message la descripción de la situación que provoco el problema.
          * @param reason  la excepción especifica que fue recibida.

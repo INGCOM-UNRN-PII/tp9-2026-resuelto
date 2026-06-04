@@ -29,11 +29,16 @@ public class ContactoTest {
     @DisplayName("Lanzar excepción con datos inválidos")
     void crearContactoInvalido() {
         LocalDate hoy = LocalDate.now(ZoneId.systemDefault());
-        assertThrows(DatoInvalidoException.class, () -> new Contacto("", "Perez", "j@t.com", hoy, hoy));
-        assertThrows(DatoInvalidoException.class, () -> new Contacto("Juan", null, "j@t.com", hoy, hoy));
-        assertThrows(DatoInvalidoException.class, () -> new Contacto("Juan", "Perez", "email_sin_arroba", hoy, hoy));
-        assertThrows(DatoInvalidoException.class, () -> new Contacto("Juan", "Perez", "j@t.com", null, hoy));
-        assertThrows(DatoInvalidoException.class, () -> new Contacto("Juan", "Perez", "j@t.com", hoy, null));
+        assertThrows(DatoInvalidoException.class, () -> new Contacto("", "Perez", "j@t" +
+                ".com", hoy, hoy));
+        assertThrows(DatoInvalidoException.class, () -> new Contacto("Juan", null, "j" +
+                "@t.com", hoy, hoy));
+        assertThrows(DatoInvalidoException.class, () -> new Contacto("Juan", "Perez",
+                "email_sin_arroba", hoy, hoy));
+        assertThrows(DatoInvalidoException.class, () -> new Contacto("Juan", "Perez",
+                "j@t.com", null, hoy));
+        assertThrows(DatoInvalidoException.class, () -> new Contacto("Juan", "Perez",
+                "j@t.com", hoy, null));
     }
 
     @Test
@@ -69,8 +74,10 @@ public class ContactoTest {
     @Test
     @DisplayName("Comparadores de contacto")
     void comparadoresContacto() {
-        Contacto c1 = new Contacto("A", "Z", "a@t.com", LocalDate.of(1990, 1, 1), LocalDate.of(2023, 1, 1));
-        Contacto c2 = new Contacto("B", "Y", "b@t.com", LocalDate.of(1991, 1, 1), LocalDate.of(2022, 1, 1));
+        Contacto c1 = new Contacto("A", "Z", "a@t.com", LocalDate.of(1990, 1, 1),
+                LocalDate.of(2023, 1, 1));
+        Contacto c2 = new Contacto("B", "Y", "b@t.com", LocalDate.of(1991, 1, 1),
+                LocalDate.of(2022, 1, 1));
 
         assertTrue(Contacto.ordenPorEmail().compare(c1, c2) < 0);
         assertTrue(Contacto.ordenPorNombre().compare(c1, c2) < 0);

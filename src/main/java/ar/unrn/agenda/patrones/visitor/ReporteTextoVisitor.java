@@ -4,8 +4,8 @@ import ar.unrn.agenda.modelo.Agenda;
 import ar.unrn.agenda.modelo.Contacto;
 
 /**
- * Genera un reporte textual estructurado de la agenda y sus contactos.
- * Implementa el patrón Visitor para extraer información de la estructura del modelo.
+ * Genera un reporte textual estructurado de la agenda y sus contactos. Implementa el
+ * patrón Visitor para extraer información de la estructura del modelo.
  */
 public class ReporteTextoVisitor implements AgendaVisitor {
 

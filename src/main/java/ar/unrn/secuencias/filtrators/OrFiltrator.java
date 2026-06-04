@@ -34,7 +34,8 @@ public class OrFiltrator<T> implements Filtrator<T> {
      *
      * @param elemento El elemento a evaluar.
      *
-     * @return true si el elemento cumple alguna de las condiciones, false en caso contrario.
+     * @return true si el elemento cumple alguna de las condiciones, false en caso
+     * contrario.
      */
     @Override
     public boolean cumple(T elemento) {

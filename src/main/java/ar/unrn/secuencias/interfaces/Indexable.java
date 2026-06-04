@@ -11,7 +11,8 @@ import ar.unrn.secuencias.excepciones.IndiceFueraDeRangoException;
  * <h3>Contratos y Garantías</h3>
  * <ul>
  *   <li><b>Índice Base Cero:</b> El primer elemento reside en el índice 0 y el último
- *       en {@code largo() - 1}. Cualquier desviación de esta convención es inválida.</li>
+ *       en {@code largo() - 1}. Cualquier desviación de esta convención es inválida
+ *       .</li>
  *   <li><b>Invariante de Largo:</b> El valor retornado por {@link #largo()} debe ser
  *       siempre no negativo y debe representar la cantidad exacta de elementos
  *       consultables.</li>
@@ -20,7 +21,8 @@ import ar.unrn.secuencias.excepciones.IndiceFueraDeRangoException;
  *       durante la ejecución de estos métodos.</li>
  * </ul>
  *
- * @param <T> El tipo de los elementos contenidos. Debe ser consistente en toda la secuencia.
+ * @param <T> El tipo de los elementos contenidos. Debe ser consistente en toda la
+ *            secuencia.
  */
 public interface Indexable<T> extends Iterable<T> {
 
@@ -30,14 +32,14 @@ public interface Indexable<T> extends Iterable<T> {
      * @param indice Ubicación base cero a modificar.
      * @param valor  Nuevo elemento a almacenar.
      *
-     * @throws IndiceFueraDeRangoException si
-     *                                     {@code indice < 0 || indice >= largo()}.
-     * @throws ElementoInvalidoException   si
-     *                                     el valor viola las reglas de integridad (ej. tipos incompatibles).
-     * @throws ElementoNuloException       si la
-     *                                     implementación prohíbe explícitamente valores {@code null}.
+     * @throws IndiceFueraDeRangoException si {@code indice < 0 || indice >= largo()}.
+     * @throws ElementoInvalidoException   si el valor viola las reglas de integridad
+     *                                     (ej. tipos incompatibles).
+     * @throws ElementoNuloException       si la implementación prohíbe explícitamente
+     *                                     valores {@code null}.
      * @contract.pre {@code indice >= 0 && indice < largo()}
-     * @contract.post {@code obtener(indice) == valor} y el {@code largo()} permanece inalterado.
+     * @contract.post {@code obtener(indice) == valor} y el {@code largo()} permanece
+     * inalterado.
      */
     void modificar(int indice, T valor);
 
@@ -46,10 +48,10 @@ public interface Indexable<T> extends Iterable<T> {
      *
      * @param indice Ubicación base cero del elemento.
      *
-     * @return El elemento en la posición {@code indice}. Puede ser {@code null}
-     * solo si la implementación lo permite y fue almacenado previamente.
-     * @throws IndiceFueraDeRangoException si
-     *                                     {@code indice < 0 || indice >= largo()}.
+     * @return El elemento en la posición {@code indice}. Puede ser {@code null} solo si
+     * la implementación lo permite y fue almacenado previamente.
+     *
+     * @throws IndiceFueraDeRangoException si {@code indice < 0 || indice >= largo()}.
      * @contract.pre {@code indice >= 0 && indice < largo()}
      * @contract.post El estado de la secuencia no se modifica.
      */
@@ -59,8 +61,9 @@ public interface Indexable<T> extends Iterable<T> {
      * Retorna el tamaño lógico actual de la secuencia.
      *
      * @return Cantidad de elementos (>= 0).
-     * @contract.post El valor retornado define el límite superior exclusivo
-     * para las operaciones de acceso.
+     *
+     * @contract.post El valor retornado define el límite superior exclusivo para las
+     * operaciones de acceso.
      */
     int largo();
 }

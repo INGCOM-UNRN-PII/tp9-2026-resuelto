@@ -12,8 +12,8 @@ import java.util.Iterator;
  * Decorador que añade capacidades de filtrado a una secuencia {@link Indexable}.
  *
  * <p>Esta clase implementa el patrón Decorator, permitiendo obtener vistas
- * filtradas de los elementos de cualquier estructura indexable sin modificarla.
- * El filtrado se realiza de manera perezosa a través de un iterador personalizado.</p>
+ * filtradas de los elementos de cualquier estructura indexable sin modificarla. El
+ * filtrado se realiza de manera perezosa a través de un iterador personalizado.</p>
  *
  * @param <T> El tipo de elementos contenidos.
  */
@@ -31,7 +31,8 @@ public class FiltrableDecorador<T> extends IndexableDecorable<T> implements Filt
     }
 
     /**
-     * Retorna un iterador que itera únicamente sobre los elementos que cumplen el criterio.
+     * Retorna un iterador que itera únicamente sobre los elementos que cumplen el
+     * criterio.
      *
      * <p>El iterador evaluará cada elemento contra el filtrator proporcionado
      * y solo retornará aquellos para los cuales el método {@code cumple()} retorna true.
@@ -40,6 +41,7 @@ public class FiltrableDecorador<T> extends IndexableDecorable<T> implements Filt
      * @param criterio el predicado que define qué elementos incluir.
      *
      * @return un iterador que retorna solo los elementos que cumplen el criterio.
+     *
      * @contract.pre criterio != null
      * @contract.post el iterador comienza en el primer elemento que cumple el criterio,
      * o hasNext() retorna false si ninguno cumple.
@@ -64,7 +66,8 @@ public class FiltrableDecorador<T> extends IndexableDecorable<T> implements Filt
                      * Proximo indice que cumple el criterio o null si no existe.
                      */
                     @Nullable
-                    private Integer proximoIndiceValido = obtenerProximoIndiceValido(indice);
+                    private Integer proximoIndiceValido =
+                            obtenerProximoIndiceValido(indice);
 
                     /**
                      * Indica si queda alguna coincidencia por iterar.
@@ -80,12 +83,14 @@ public class FiltrableDecorador<T> extends IndexableDecorable<T> implements Filt
                      * Retorna la siguiente coincidencia y avanza el cursor interno.
                      *
                      * @return siguiente elemento que cumple el criterio.
-                     * @throws java.util.NoSuchElementException si no quedan coincidencias.
+                     * @throws java.util.NoSuchElementException si no quedan
+                     * coincidencias.
                      */
                     @Override
                     public T next() {
                         if (proximoIndiceValido == null) {
-                            throw new java.util.NoSuchElementException("No hay más elementos que coincidan");
+                            throw new java.util.NoSuchElementException("No hay más " +
+                                    "elementos que coincidan");
                         }
                         T elemento = obtener(proximoIndiceValido);
                         indice = proximoIndiceValido + 1;
@@ -94,7 +99,8 @@ public class FiltrableDecorador<T> extends IndexableDecorable<T> implements Filt
                     }
 
                     /**
-                     * Busca el siguiente indice que satisfaga el criterio desde una posicion dada.
+                     * Busca el siguiente indice que satisfaga el criterio desde una
+                     * posicion dada.
                      *
                      * @param desde posicion inicial de busqueda.
                      *

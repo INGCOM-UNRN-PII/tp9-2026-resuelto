@@ -25,7 +25,9 @@ public interface Buscable<T> extends Indexable<T> {
      *
      * @param elemento Objeto a buscar (puede ser {@code null}).
      *
-     * @return {@code true} si existe al menos una coincidencia según {@link Object#equals(Object)}.
+     * @return {@code true} si existe al menos una coincidencia según
+     * {@link Object#equals(Object)}.
+     *
      * @throws ElementoNuloException si la implementación no permite buscar nulos.
      */
     boolean contiene(T elemento);
@@ -36,6 +38,7 @@ public interface Buscable<T> extends Indexable<T> {
      * @param criterio El predicado a evaluar.
      *
      * @return {@code true} si al menos un elemento satisface {@code criterio.cumple(e)}.
+     *
      * @contract.pre {@code criterio != null}
      */
     boolean contiene(Filtrator<T> criterio);
@@ -46,6 +49,7 @@ public interface Buscable<T> extends Indexable<T> {
      * @param elemento Objeto a buscar.
      *
      * @return Índice base cero o -1 si no se encuentra.
+     *
      * @contract.post {@code result == -1 || obtener(result).equals(elemento)}
      */
     int indiceDe(T elemento);
@@ -56,6 +60,7 @@ public interface Buscable<T> extends Indexable<T> {
      * @param criterio El predicado a evaluar.
      *
      * @return Índice base cero de la primera coincidencia o -1 si no se encuentra.
+     *
      * @contract.pre {@code criterio != null}
      * @contract.post {@code result == -1 || criterio.cumple(obtener(result))}
      */
@@ -67,6 +72,7 @@ public interface Buscable<T> extends Indexable<T> {
      * @param elemento Objeto a buscar.
      *
      * @return Índice base cero o -1 si no se encuentra.
+     *
      * @contract.post {@code result == -1 || obtener(result).equals(elemento)}
      */
     int ultimoIndiceDe(T elemento);
@@ -77,6 +83,7 @@ public interface Buscable<T> extends Indexable<T> {
      * @param criterio El predicado a evaluar.
      *
      * @return Índice base cero de la última coincidencia o -1 si no se encuentra.
+     *
      * @contract.pre {@code criterio != null}
      * @contract.post {@code result == -1 || criterio.cumple(obtener(result))}
      */
@@ -88,6 +95,7 @@ public interface Buscable<T> extends Indexable<T> {
      * @param criterio El predicado a evaluar.
      *
      * @return Cantidad de elementos que satisfacen la condición (>= 0).
+     *
      * @contract.pre {@code criterio != null}
      * @contract.post {@code result >= 0 && result <= largo()}
      */

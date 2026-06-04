@@ -38,12 +38,14 @@ public class SetDecorador<T> extends SecuenciaDecorator<T> {
     }
 
     /**
-     * Reemplaza un elemento, verificando primero que el nuevo valor no exista ya en la secuencia.
+     * Reemplaza un elemento, verificando primero que el nuevo valor no exista ya en la
+     * secuencia.
      *
      * @param indice índice a modificar.
      * @param valor  nuevo valor a insertar.
      *
-     * @throws IllegalArgumentException si el valor ya existe en cualquier posición de la secuencia.
+     * @throws IllegalArgumentException si el valor ya existe en cualquier posición de la
+     *                                  secuencia.
      */
     @Override
     public void modificar(int indice, T valor) {

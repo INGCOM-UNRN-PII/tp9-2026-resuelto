@@ -16,8 +16,8 @@ import java.util.Iterator;
 import java.util.Objects;
 
 /**
- * Gestiona la colección de contactos aplicando los patrones especificados.
- * Implementa el patrón Observer (Sujeto) y permite visitas (Visitor).
+ * Gestiona la colección de contactos aplicando los patrones especificados. Implementa el
+ * patrón Observer (Sujeto) y permite visitas (Visitor).
  */
 public class Agenda implements Iterable<Contacto> {
 
@@ -43,7 +43,8 @@ public class Agenda implements Iterable<Contacto> {
     /**
      * Construye una agenda inyectando un repositorio específico (Adapter).
      *
-     * @param contactos el motor de almacenamiento {@link OrdenableDecorator} a utilizar.
+     * @param contactos el motor de almacenamiento {@link OrdenableDecorator} a
+     *                  utilizar.
      *
      * @contract.pre {@code contactos != null}
      * @contract.post {@code cantidadTotalDeContactos() == contactos.largo()}
@@ -70,9 +71,10 @@ public class Agenda implements Iterable<Contacto> {
      * @param contacto el contacto a agregar (no null).
      *
      * @throws ContactoDuplicadoException si un contacto con este email ya existe.
-     * @contract.pre contacto != null && !verificarExistenciaDeContacto(contacto.obtenerEmail())
-     * @contract.post verificarExistenciaDeContacto(contacto.obtenerEmail ())
-     * && cantidadTotalDeContactos() == old.cantidadTotalDeContactos() + 1
+     * @contract.pre contacto != null &&
+     * !verificarExistenciaDeContacto(contacto.obtenerEmail())
+     * @contract.post verificarExistenciaDeContacto(contacto.obtenerEmail ()) &&
+     * cantidadTotalDeContactos() == old.cantidadTotalDeContactos() + 1
      */
     public void agregarContacto(Contacto contacto) {
         if (this.contactos.contiene(contacto)) {
@@ -97,8 +99,9 @@ public class Agenda implements Iterable<Contacto> {
      * @param email el email del contacto a eliminar.
      *
      * @return true si el contacto fue encontrado y eliminado; false en caso contrario.
-     * @contract.post si retorna true: !verificarExistenciaDeContacto(email)
-     * && cantidadTotalDeContactos() == old.cantidadTotalDeContactos() - 1
+     *
+     * @contract.post si retorna true: !verificarExistenciaDeContacto(email) &&
+     * cantidadTotalDeContactos() == old.cantidadTotalDeContactos() - 1
      */
     public boolean eliminarContacto(String email) {
         Filtrator<Contacto> criterio = Contacto.filtroPorEmail(email);
@@ -138,8 +141,8 @@ public class Agenda implements Iterable<Contacto> {
     }
 
     /**
-     * Realiza una búsqueda delegando en una estrategia específica.
-     * Implementa el patrón Strategy.
+     * Realiza una búsqueda delegando en una estrategia específica. Implementa el patrón
+     * Strategy.
      *
      * @param termino    término de búsqueda.
      * @param estrategia la estrategia de búsqueda a aplicar.
@@ -151,8 +154,8 @@ public class Agenda implements Iterable<Contacto> {
     }
 
     /**
-     * Realiza una búsqueda delegando en una estrategia específica.
-     * Implementa el patrón Strategy.
+     * Realiza una búsqueda delegando en una estrategia específica. Implementa el patrón
+     * Strategy.
      *
      * @param criterio término de búsqueda.
      *
@@ -164,8 +167,8 @@ public class Agenda implements Iterable<Contacto> {
 
 
     /**
-     * Acepta la visita de un objeto para realizar operaciones externas.
-     * Implementa el patrón Visitor.
+     * Acepta la visita de un objeto para realizar operaciones externas. Implementa el
+     * patrón Visitor.
      */
     public void aceptar(AgendaVisitor visitor) {
         visitor.visitarAgenda(this);
@@ -186,11 +189,14 @@ public class Agenda implements Iterable<Contacto> {
     /**
      * Verifica si el contacto especificado ya existe en la agenda.
      *
-     * <p>La comprobación se basa en la identidad del contacto (normalmente el email).</p>
+     * <p>La comprobación se basa en la identidad del contacto (normalmente el
+     * email).</p>
      *
      * @param contacto el contacto cuya existencia se desea verificar.
      *
-     * @return {@code true} si el contacto ya está registrado en la agenda; {@code false} en caso contrario.
+     * @return {@code true} si el contacto ya está registrado en la agenda; {@code false}
+     * en caso contrario.
+     *
      * @contract.pre {@code contacto != null}
      */
     public boolean verificarExistenciaDeContacto(Contacto contacto) {

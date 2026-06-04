@@ -21,8 +21,8 @@ import java.time.ZoneId;
  * Aplicación de demostración para el sistema de Agenda.
  *
  * <p>Esta clase sirve como punto de entrada (main) para ejemplificar el uso
- * de los patrones de diseño aplicados (Composite, Iterator, Decorator, Strategy) y
- * las funcionalidades de ordenamiento y filtrado de la agenda.</p>
+ * de los patrones de diseño aplicados (Composite, Iterator, Decorator, Strategy) y las
+ * funcionalidades de ordenamiento y filtrado de la agenda.</p>
  */
 public class AgendaApp {
 
@@ -30,8 +30,8 @@ public class AgendaApp {
      * Punto de entrada principal de la aplicación.
      *
      * <p>Crea una agenda, agrega contactos individuales, organiza contactos
-     * en grupos jerárquicos (Composite) y muestra listas ordenadas por
-     * diferentes criterios.</p>
+     * en grupos jerárquicos (Composite) y muestra listas ordenadas por diferentes
+     * criterios.</p>
      *
      * @param args argumentos de la línea de comandos (no utilizados).
      */
@@ -44,16 +44,21 @@ public class AgendaApp {
         // Configuramos el motor de la agenda con un decorador de conjunto
         ArregloDinamico<Contacto> motorBase = new ArregloDinamico<>();
         SetDecorador<Contacto> decoradorSet = new SetDecorador<>(motorBase);
-        OrdenableDecorator<Contacto> motorOrdenable = new OrdenableDecorator<>(decoradorSet);
+        OrdenableDecorator<Contacto> motorOrdenable =
+                new OrdenableDecorator<>(decoradorSet);
 
         // Inyectamos el motor desacoplado mediante un Adapter
         Agenda agenda = new Agenda(new RepositorioAdapter<>(motorOrdenable));
 
         System.out.println("--- 1. Carga de Contactos ---");
-        Contacto juan = new Contacto("Juan", "Perez", "juan@test.com", LocalDate.of(1990, 1, 1), LocalDate.now(ZoneId.systemDefault()));
-        Contacto ana = new Contacto("Ana", "Gomez", "ana@test.com", LocalDate.of(1992, 5, 5), LocalDate.now(ZoneId.systemDefault()));
-        Contacto carlos = new Contacto("Carlos", "Alvarez", "carlos@test.com", LocalDate.of(1985, 3, 10), LocalDate.now(ZoneId.systemDefault()));
-        Contacto beatriz = new Contacto("Beatriz", "Perez", "beatriz@test.com", LocalDate.of(1988, 8, 20), LocalDate.now(ZoneId.systemDefault()));
+        Contacto juan = new Contacto("Juan", "Perez", "juan@test.com",
+                LocalDate.of(1990, 1, 1), LocalDate.now(ZoneId.systemDefault()));
+        Contacto ana = new Contacto("Ana", "Gomez", "ana@test.com", LocalDate.of(1992,
+                5, 5), LocalDate.now(ZoneId.systemDefault()));
+        Contacto carlos = new Contacto("Carlos", "Alvarez", "carlos@test.com",
+                LocalDate.of(1985, 3, 10), LocalDate.now(ZoneId.systemDefault()));
+        Contacto beatriz = new Contacto("Beatriz", "Perez", "beatriz@test.com",
+                LocalDate.of(1988, 8, 20), LocalDate.now(ZoneId.systemDefault()));
 
         agenda.agregarContacto(juan);
         agenda.agregarContacto(ana);
@@ -62,7 +67,9 @@ public class AgendaApp {
 
         try {
             System.out.println("Intentando agregar un duplicado (juan@test.com)...");
-            agenda.agregarContacto(new Contacto("Juan", "Perez", "juan@test.com", LocalDate.now(ZoneId.systemDefault()), LocalDate.now(ZoneId.systemDefault())));
+            agenda.agregarContacto(new Contacto("Juan", "Perez", "juan@test.com",
+                    LocalDate.now(ZoneId.systemDefault()),
+                    LocalDate.now(ZoneId.systemDefault())));
         } catch (Exception e) {
             System.out.println("Bloqueado por validación de Agenda: " + e.getMessage());
         }
@@ -76,7 +83,8 @@ public class AgendaApp {
         // 3. Filtrado Avanzado con Composición de Filtrators
         System.out.println("\n--- 3. Filtrado con Lógica Combinada ---");
 
-        // Aplicamos el decorador de filtrado sobre el motor de la agenda (que ya es indexable)
+        // Aplicamos el decorador de filtrado sobre el motor de la agenda (que ya es
+        // indexable)
         FiltrableDecorador<Contacto> filtrable = new FiltrableDecorador<>(motorBase);
 
         Filtrator<Contacto> apellidoPerez = new Filtrator<Contacto>() {
@@ -89,14 +97,17 @@ public class AgendaApp {
         Filtrator<Contacto> nacidoAntesDe1990 = new Filtrator<Contacto>() {
             @Override
             public boolean cumple(Contacto c) {
-                return c.formatear("{nacimiento}").endsWith("1985") || c.formatear("{nacimiento}").endsWith("1988");
+                return c.formatear("{nacimiento}").endsWith("1985") || c.formatear(
+                        "{nacimiento}").endsWith("1988");
             }
         };
 
         // Composición: (Apellido Perez) AND (Nacido en 1985 o 1988)
-        Filtrator<Contacto> criterioCombinado = new AndFiltrator<>(apellidoPerez, nacidoAntesDe1990);
+        Filtrator<Contacto> criterioCombinado = new AndFiltrator<>(apellidoPerez,
+                nacidoAntesDe1990);
 
-        System.out.println("Buscando contactos con Apellido 'Perez' AND (Nacidos en 1985 o 1988):");
+        System.out.println("Buscando contactos con Apellido 'Perez' AND (Nacidos en " +
+                "1985 o 1988):");
         for (Contacto c : filtrable.filtrar(criterioCombinado)) {
             System.out.println(" [F] " + c.toString());
         }
