@@ -13,7 +13,7 @@ import ar.unrn.secuencias.interfaces.Filtrator;
  *
  * @param <T> El tipo de elementos en la secuencia decorada.
  */
-public abstract class BuscableDecorable<T> extends IndexableDecorable<T> implements Buscable<T> {
+public class BuscableDecorable<T> extends IndexableDecorable<T> implements Buscable<T> {
 
     /**
      * El objeto buscable que está siendo decorado.

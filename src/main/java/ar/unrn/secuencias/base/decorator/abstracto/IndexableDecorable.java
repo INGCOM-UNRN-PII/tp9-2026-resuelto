@@ -13,7 +13,7 @@ import java.util.Objects;
  *
  * @param <T> tipo de elemento almacenado.
  */
-public abstract class IndexableDecorable<T> implements Indexable<T> {
+public class IndexableDecorable<T> implements Indexable<T> {
 
     /**
      * Secuencia subyacente sobre la cual se delegan las operaciones.

@@ -15,7 +15,7 @@ import java.util.Iterator;
  *
  * @param <T> tipo de elemento almacenado.
  */
-public class OrdenableDecorator<T> extends FiltrableDecorador<T> implements Ordenable<T>{
+public class OrdenableDecorator<T> extends SecuenciaDecorator<T> implements Ordenable<T>{
 
     /**
      * Crea un nuevo decorador de ordenamiento para la secuencia especificada.

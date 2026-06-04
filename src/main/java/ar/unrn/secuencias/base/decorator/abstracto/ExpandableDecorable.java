@@ -11,7 +11,7 @@ import ar.unrn.secuencias.interfaces.Expandable;
  *
  * @param <T> El tipo de elementos en la secuencia.
  */
-public abstract class ExpandableDecorable<T> extends IndexableDecorable<T> implements Expandable<T> {
+public class ExpandableDecorable<T> extends IndexableDecorable<T> implements Expandable<T> {
 
     /**
      * El objeto expandable que está siendo decorado.
