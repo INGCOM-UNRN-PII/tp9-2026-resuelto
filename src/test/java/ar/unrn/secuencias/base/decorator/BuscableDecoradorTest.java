@@ -1,7 +1,6 @@
 package ar.unrn.secuencias.base.decorator;
 
 import ar.unrn.secuencias.base.ArregloDinamico;
-import ar.unrn.secuencias.base.decorator.abstracto.BuscableDecorable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -11,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @DisplayName("Tests para BuscableDecorable")
-public class BuscableDecorableTest {
+public class BuscableDecoradorTest {
 
     @Test
     @DisplayName("Delegación total al objeto decorado")
@@ -19,7 +18,7 @@ public class BuscableDecorableTest {
         ArregloDinamico<String> motor = new ArregloDinamico<>();
         motor.agregar("Elemento");
 
-        BuscableDecorable<String> decorador = new BuscableDecorable<>(motor);
+        BuscableDecorador<String> decorador = new BuscableDecorador<>(motor);
 
         assertEquals(1, decorador.largo());
         assertEquals("Elemento", decorador.obtener(0));
