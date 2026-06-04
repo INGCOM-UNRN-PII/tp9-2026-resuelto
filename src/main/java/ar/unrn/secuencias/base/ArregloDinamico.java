@@ -134,8 +134,8 @@ public class ArregloDinamico<T> implements
     }
 
     /**
-     *
-     * @param origen
+     * Constructor de copia por consumo de un Iterable
+     * @param origen a consumir
      */
     public ArregloDinamico(Iterable<T> origen) {
         this();

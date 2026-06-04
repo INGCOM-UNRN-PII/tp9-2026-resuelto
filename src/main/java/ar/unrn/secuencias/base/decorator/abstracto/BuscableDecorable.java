@@ -17,8 +17,9 @@ public class BuscableDecorable<T> extends IndexableDecorable<T> implements Busca
 
     /**
      * El objeto buscable que está siendo decorado.
+     * Guardamos una referencia con el tipo especializado para evitar los casts.
      */
-    private Buscable<T> decorado;
+    private Buscable<T> decoradoBuscable;
 
     /**
      * Crea un nuevo decorador para la secuencia buscable especificada.
@@ -29,7 +30,7 @@ public class BuscableDecorable<T> extends IndexableDecorable<T> implements Busca
      */
     public BuscableDecorable(Buscable<T> aDecorar) {
         super(aDecorar);
-        decorado = aDecorar;
+        decoradoBuscable = aDecorar;
     }
 
     /**
@@ -41,7 +42,7 @@ public class BuscableDecorable<T> extends IndexableDecorable<T> implements Busca
      */
     @Override
     public boolean contiene(T elemento) {
-        return this.decorado.contiene(elemento);
+        return this.decoradoBuscable.contiene(elemento);
     }
 
     /**
@@ -53,7 +54,7 @@ public class BuscableDecorable<T> extends IndexableDecorable<T> implements Busca
      */
     @Override
     public boolean contiene(Filtrator<T> criterio) {
-        return this.decorado.contiene(criterio);
+        return this.decoradoBuscable.contiene(criterio);
     }
 
     /**
@@ -65,7 +66,7 @@ public class BuscableDecorable<T> extends IndexableDecorable<T> implements Busca
      */
     @Override
     public int indiceDe(T elemento) {
-        return this.decorado.indiceDe(elemento);
+        return this.decoradoBuscable.indiceDe(elemento);
     }
 
     /**
@@ -77,7 +78,7 @@ public class BuscableDecorable<T> extends IndexableDecorable<T> implements Busca
      */
     @Override
     public int indiceDe(Filtrator<T> criterio) {
-        return this.decorado.indiceDe(criterio);
+        return this.decoradoBuscable.indiceDe(criterio);
     }
 
     /**
@@ -89,7 +90,7 @@ public class BuscableDecorable<T> extends IndexableDecorable<T> implements Busca
      */
     @Override
     public int ultimoIndiceDe(T elemento) {
-        return this.decorado.ultimoIndiceDe(elemento);
+        return this.decoradoBuscable.ultimoIndiceDe(elemento);
     }
 
     /**
@@ -101,7 +102,7 @@ public class BuscableDecorable<T> extends IndexableDecorable<T> implements Busca
      */
     @Override
     public int ultimoIndiceDe(Filtrator<T> criterio) {
-        return this.decorado.ultimoIndiceDe(criterio);
+        return this.decoradoBuscable.ultimoIndiceDe(criterio);
     }
 
     /**
@@ -113,7 +114,7 @@ public class BuscableDecorable<T> extends IndexableDecorable<T> implements Busca
      */
     @Override
     public Iterable<T> coincidencias(Filtrator<T> criterio) {
-        return this.decorado.coincidencias(criterio);
+        return this.decoradoBuscable.coincidencias(criterio);
     }
 
     /**
@@ -125,6 +126,6 @@ public class BuscableDecorable<T> extends IndexableDecorable<T> implements Busca
      */
     @Override
     public int cuantosCoinciden(Filtrator<T> criterio) {
-        return this.decorado.cuantosCoinciden(criterio);
+        return this.decoradoBuscable.cuantosCoinciden(criterio);
     }
 }

@@ -11,7 +11,7 @@ import ar.unrn.secuencias.interfaces.Ordenable;
 
 import java.util.Comparator;
 import java.util.Iterator;
-import java.util.LinkedList;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -162,7 +162,7 @@ public class ArregloPersistente<T> implements
      * @return lista con elementos actuales.
      */
     public List<T> comoLista() {
-        List<T> copia = new LinkedList<>();
+        List<T> copia = new ArrayList<>();
         for (T elemento : motor) {
             copia.add(elemento);
         }
