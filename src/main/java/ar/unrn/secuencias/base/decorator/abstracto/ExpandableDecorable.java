@@ -1,7 +1,6 @@
-package ar.unrn.secuencias.base.decorator;
+package ar.unrn.secuencias.base.decorator.abstracto;
 
 import ar.unrn.secuencias.interfaces.Expandable;
-import ar.unrn.secuencias.interfaces.Indexable;
 
 /**
  * Clase base para decoradores de objetos {@link Expandable}.
@@ -12,7 +11,7 @@ import ar.unrn.secuencias.interfaces.Indexable;
  *
  * @param <T> El tipo de elementos en la secuencia.
  */
-public class ExpandableDecorable<T> extends IndexableDecorable<T> implements Expandable<T> {
+public abstract class ExpandableDecorable<T> extends IndexableDecorable<T> implements Expandable<T> {
 
     /**
      * El objeto expandable que está siendo decorado.
@@ -23,7 +22,7 @@ public class ExpandableDecorable<T> extends IndexableDecorable<T> implements Exp
      * Crea un nuevo decorador para la secuencia expandable especificada.
      *
      * @param aDecorar la secuencia expandable a decorar.
-     * @throws IllegalArgumentException si aDecorar no implementa Expandable.
+     * @throws NullPointerException si aDecorar es null.
      */
     @SuppressWarnings("unchecked")
     public ExpandableDecorable(Expandable<T> aDecorar) {
@@ -31,11 +30,23 @@ public class ExpandableDecorable<T> extends IndexableDecorable<T> implements Exp
         this.decoradoExpandable = (Expandable<T>) aDecorar;
     }
 
+    /**
+     * Agrega un elemento al final de la secuencia decorada.
+     *
+     * @param valor elemento a agregar.
+     */
     @Override
     public void agregar(T valor) {
         this.decoradoExpandable.agregar(valor);
     }
 
+    /**
+     * Remueve el elemento ubicado en la posicion indicada.
+     *
+     * @param indice indice a remover.
+     *
+     * @return elemento removido.
+     */
     @Override
     public T remover(int indice) {
         return this.decoradoExpandable.remover(indice);

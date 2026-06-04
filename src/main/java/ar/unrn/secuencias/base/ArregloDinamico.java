@@ -88,10 +88,11 @@ public class ArregloDinamico<T> implements
      * la integridad de la secuencia frente a cambios externos en el arreglo.</p>
      *
      * @param elementos arreglo de elementos iniciales.
+     *
      * @throws NullPointerException si elementos es null.
      * @contract.post largo() == elementos.length
      */
-    public ArregloDinamico(T[] elementos){
+    public ArregloDinamico(T[] elementos) {
         Objects.requireNonNull(elementos, "El elementos no puede ser nulo.");
         this.elementos = Arrays.copyOf(elementos, elementos.length);
         this.largo = elementos.length;
@@ -225,6 +226,14 @@ public class ArregloDinamico<T> implements
         return indiceDe(elemento) >= 0;
     }
 
+    /**
+     * Indica si existe al menos un elemento que cumpla el criterio.
+     *
+     * @param criterio predicado de evaluación.
+     *
+     * @return true cuando hay al menos una coincidencia; false en caso contrario.
+     * @throws NullPointerException si el criterio es null.
+     */
     @Override
     public boolean contiene(Filtrator<T> criterio) {
         if (indiceDe(criterio) == -1) {
@@ -252,6 +261,14 @@ public class ArregloDinamico<T> implements
         return -1;
     }
 
+    /**
+     * Devuelve el primer índice cuyo elemento cumple el criterio recibido.
+     *
+     * @param criterio predicado de evaluación.
+     *
+     * @return primer índice que cumple el criterio o -1 si no existe.
+     * @throws NullPointerException si el criterio es null.
+     */
     @Override
     public int indiceDe(Filtrator<T> criterio) {
         for (int indice = 0; indice < largo; indice++) {
@@ -281,6 +298,14 @@ public class ArregloDinamico<T> implements
         return -1;
     }
 
+    /**
+     * Devuelve el último índice cuyo elemento cumple el criterio recibido.
+     *
+     * @param criterio predicado de evaluación.
+     *
+     * @return último índice que cumple el criterio o -1 si no existe.
+     * @throws NullPointerException si el criterio es null.
+     */
     @Override
     public int ultimoIndiceDe(Filtrator<T> criterio) {
         for (int indice = largo - 1; indice >= 0; indice--) {
@@ -291,15 +316,45 @@ public class ArregloDinamico<T> implements
         return -1;
     }
 
+    /**
+     * Devuelve una vista iterable con los elementos que cumplen el criterio.
+     *
+     * <p>El iterable evalúa de forma perezosa, calculando la próxima coincidencia
+     * en cada llamada a {@code next()}.</p>
+     *
+     * @param criterio predicado de evaluación.
+     *
+     * @return iterable de coincidencias en orden de aparición.
+     * @throws NullPointerException si el criterio es null.
+     */
     @Override
     public Iterable<T> coincidencias(Filtrator<T> criterio) {
         return new Iterable<T>() {
+            /**
+             * Crea un iterador sobre las coincidencias del criterio.
+             *
+             * @return iterador de elementos coincidentes.
+             */
             @Override
             public Iterator<T> iterator() {
                 return new Iterator<T>() {
+                    /**
+                     * Próxima posición de búsqueda para el recorrido perezoso.
+                     */
                     private int indice = 0;
+
+                    /**
+                     * Índice actual listo para devolver o null si no quedan coincidencias.
+                     */
                     private Integer proximoIndiceValido = buscarProximo(0);
 
+                    /**
+                     * Busca el próximo índice válido desde una posición dada.
+                     *
+                     * @param desde posición inicial de búsqueda.
+                     *
+                     * @return índice válido o null cuando no hay más coincidencias.
+                     */
                     @javax.annotation.Nullable
                     private Integer buscarProximo(int desde) {
                         Integer resultado = null;
@@ -312,11 +367,22 @@ public class ArregloDinamico<T> implements
                         return resultado;
                     }
 
+                    /**
+                     * Informa si existe una coincidencia pendiente de devolver.
+                     *
+                     * @return true si existe un próximo elemento; false en caso contrario.
+                     */
                     @Override
                     public boolean hasNext() {
                         return proximoIndiceValido != null;
                     }
 
+                    /**
+                     * Retorna la próxima coincidencia y avanza el cursor interno.
+                     *
+                     * @return siguiente elemento que cumple el criterio.
+                     * @throws java.util.NoSuchElementException cuando no hay más coincidencias.
+                     */
                     @Override
                     public T next() {
                         if (!hasNext()) {
@@ -332,6 +398,14 @@ public class ArregloDinamico<T> implements
         };
     }
 
+    /**
+     * Cuenta cuántos elementos cumplen el criterio dado.
+     *
+     * @param criterio predicado de evaluación.
+     *
+     * @return cantidad de elementos coincidentes.
+     * @throws NullPointerException si el criterio es null.
+     */
     @Override
     public int cuantosCoinciden(Filtrator<T> criterio) {
         int veces = 0;
@@ -410,8 +484,11 @@ public class ArregloDinamico<T> implements
      * @contract.post el iterador comienza en la primera posición lógica.
      */
     @Override
-    public Iterator<T> iterator(){
+    public Iterator<T> iterator() {
         return new Iterator<T>() {
+            /**
+             * Posición lógica actual del recorrido secuencial.
+             */
             private int indice = 0;
 
             /**

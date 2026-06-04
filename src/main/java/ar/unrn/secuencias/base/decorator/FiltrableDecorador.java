@@ -1,5 +1,6 @@
 package ar.unrn.secuencias.base.decorator;
 
+import ar.unrn.secuencias.base.decorator.abstracto.IndexableDecorable;
 import ar.unrn.secuencias.interfaces.Filtrable;
 import ar.unrn.secuencias.interfaces.Filtrator;
 import ar.unrn.secuencias.interfaces.Indexable;
@@ -45,18 +46,41 @@ public class FiltrableDecorador<T> extends IndexableDecorable<T> implements Filt
     @Override
     public Iterable<T> filtrar(Filtrator<T> criterio) {
         return new Iterable<T>() {
+            /**
+             * Crea un iterador que expone solo elementos que cumplen el criterio.
+             *
+             * @return iterador de coincidencias.
+             */
             @Override
             public Iterator<T> iterator() {
                 return new Iterator<T>() {
+                    /**
+                     * Posicion de exploracion actual sobre la secuencia base.
+                     */
                     private int indice = 0;
+
+                    /**
+                     * Proximo indice que cumple el criterio o null si no existe.
+                     */
                     @Nullable
                     private Integer proximoIndiceValido = obtenerProximoIndiceValido(indice);
 
+                    /**
+                     * Indica si queda alguna coincidencia por iterar.
+                     *
+                     * @return true cuando existe un siguiente elemento filtrado.
+                     */
                     @Override
                     public boolean hasNext() {
                         return proximoIndiceValido != null;
                     }
 
+                    /**
+                     * Retorna la siguiente coincidencia y avanza el cursor interno.
+                     *
+                     * @return siguiente elemento que cumple el criterio.
+                     * @throws java.util.NoSuchElementException si no quedan coincidencias.
+                     */
                     @Override
                     public T next() {
                         if (proximoIndiceValido == null) {
@@ -68,6 +92,13 @@ public class FiltrableDecorador<T> extends IndexableDecorable<T> implements Filt
                         return elemento;
                     }
 
+                    /**
+                     * Busca el siguiente indice que satisfaga el criterio desde una posicion dada.
+                     *
+                     * @param desde posicion inicial de busqueda.
+                     *
+                     * @return indice valido o null si no hay mas coincidencias.
+                     */
                     @Nullable
                     private Integer obtenerProximoIndiceValido(int desde) {
                         for (int i = desde; i < largo(); i++) {

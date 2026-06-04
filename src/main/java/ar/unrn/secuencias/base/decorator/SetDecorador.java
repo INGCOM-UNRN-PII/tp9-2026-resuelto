@@ -5,7 +5,7 @@ import ar.unrn.secuencias.interfaces.Indexable;
 /**
  * Decorador que garantiza la unicidad de elementos en una secuencia buscable.
  *
- * <p>Esta clase extiende {@link BuscableDecorable} para interceptar operaciones
+ * <p>Esta clase extiende {@link SecuenciaDecorator} para interceptar operaciones
  * de modificación y asegurar que no se inserten duplicados en la secuencia,
  * comportándose efectivamente como un conjunto (Set).</p>
  *

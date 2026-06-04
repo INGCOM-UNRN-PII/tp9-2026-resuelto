@@ -6,8 +6,6 @@ import ar.unrn.secuencias.interfaces.Ordenable;
 import java.util.Comparator;
 import java.util.Iterator;
 
-import java.util.Objects;
-
 /**
  * Decorador que añade capacidades de iteración ordenada a una secuencia {@link Indexable}.
  *
@@ -29,20 +27,51 @@ public class OrdenableDecorator<T> extends FiltrableDecorador<T> implements Orde
         super(decorado);
     }
 
+    /**
+     * Provee una vista iterable cuyos elementos se recorren en orden ascendente
+     * segun el comparador indicado, sin modificar la secuencia original.
+     *
+     * @param comparador criterio de orden relativo entre elementos.
+     *
+     * @return iterable ordenado por el comparador.
+     */
     @Override
     public Iterable<T> ordenadoPor(Comparator<T> comparador) {
         return new Iterable<T>() {
+            /**
+             * Crea un iterador ordenado con seleccion incremental de minimos.
+             *
+             * @return iterador que recorre elementos en orden.
+             */
             @Override
             public Iterator<T> iterator() {
                 return new Iterator<T>() {
+                    /**
+                     * Marca que indices de la secuencia ya fueron emitidos.
+                     */
                     private final boolean[] visitados = new boolean[OrdenableDecorator.this.largo()];
+
+                    /**
+                     * Cantidad de elementos ya retornados por el iterador.
+                     */
                     private int elementosVisitados = 0;
 
+                    /**
+                     * Informa si quedan elementos por devolver.
+                     *
+                     * @return true si hay elementos pendientes.
+                     */
                     @Override
                     public boolean hasNext() {
                         return elementosVisitados < OrdenableDecorator.this.largo();
                     }
 
+                    /**
+                     * Retorna el proximo elemento en orden y marca su indice como visitado.
+                     *
+                     * @return siguiente elemento segun el orden definido por el comparador.
+                     * @throws java.util.NoSuchElementException si no quedan elementos.
+                     */
                     @Override
                     public T next() {
                         if (!hasNext()) {
@@ -56,6 +85,13 @@ public class OrdenableDecorator<T> extends FiltrableDecorador<T> implements Orde
                         return OrdenableDecorator.this.obtener(indiceMenor);
                     }
 
+                    /**
+                     * Busca entre los no visitados el indice cuyo elemento es menor.
+                     *
+                     * @param comparador comparador para determinar el menor.
+                     *
+                     * @return indice del elemento menor aun no visitado.
+                     */
                     private int obtenerIndiceElementoMenor(Comparator<T> comparador) {
                         int indiceMenor = -1;
 

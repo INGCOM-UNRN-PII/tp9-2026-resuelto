@@ -1,7 +1,7 @@
 package ar.unrn.secuencias.base.decorator;
 
 import ar.unrn.secuencias.base.ArregloDinamico;
-import ar.unrn.secuencias.interfaces.Buscable;
+import ar.unrn.secuencias.base.decorator.abstracto.BuscableDecorable;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
