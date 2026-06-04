@@ -132,6 +132,17 @@ public class ArregloDinamico<T> implements
     }
 
     /**
+     *
+     * @param origen
+     */
+    public ArregloDinamico(Iterable<T> origen) {
+        this();
+        for (T elemento : origen) {
+            this.agregar(elemento);
+        }
+    }
+
+    /**
      * Reemplaza el valor en una posición válida.
      *
      * @param indice índice a modificar.

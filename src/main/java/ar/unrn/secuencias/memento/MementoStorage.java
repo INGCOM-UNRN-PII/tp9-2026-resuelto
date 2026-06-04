@@ -14,7 +14,7 @@ public interface MementoStorage {
      * @param clave identificador del snapshot.
      * @param datos estado serializado.
      */
-    void guardar(String clave, byte[] datos);
+    void guardar(String clave, BloqueSerializado datos);
 
     /**
      * Recupera un snapshot serializado por clave.
@@ -23,7 +23,7 @@ public interface MementoStorage {
      *
      * @return estado serializado.
      */
-    byte[] recuperar(String clave);
+    BloqueSerializado recuperar(String clave);
 
     /**
      * Indica si existe un snapshot para la clave indicada.

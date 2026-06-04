@@ -9,10 +9,9 @@ import ar.unrn.secuencias.interfaces.Filtrable;
 import ar.unrn.secuencias.interfaces.Filtrator;
 import ar.unrn.secuencias.interfaces.Ordenable;
 
-import java.io.Serializable;
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Iterator;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Objects;
 
@@ -22,9 +21,9 @@ import java.util.Objects;
  * <p>La persistencia depende del {@link MementoStorage} inyectado, por lo que puede
  * usarse en memoria, disco o cualquier otro medio implementando el contrato.</p>
  *
- * @param <T> tipo de elemento serializable.
+ * @param <T> tipo de elemento almacenado.
  */
-public class ArregloPersistente<T extends Serializable> implements
+public class ArregloPersistente<T> implements
         Expandable<T>,
         Buscable<T>,
         Filtrable<T>,
@@ -116,7 +115,7 @@ public class ArregloPersistente<T extends Serializable> implements
      * @param clave identificador del snapshot.
      */
     public void guardarSnapshot(String clave) {
-        storage.guardar(clave, serializer.serializar(new Snapshot<>(comoLista())));
+        storage.guardar(clave, serializer.serializar(new Snapshot<>(motor)));
     }
 
     /**
@@ -160,7 +159,7 @@ public class ArregloPersistente<T extends Serializable> implements
      * @return lista con elementos actuales.
      */
     public List<T> comoLista() {
-        ArrayList<T> copia = new ArrayList<>();
+        List<T> copia = new LinkedList<>();
         for (T elemento : motor) {
             copia.add(elemento);
         }
@@ -227,8 +226,9 @@ public class ArregloPersistente<T extends Serializable> implements
      *
      * @param <T> tipo de elemento.
      */
-    public record Snapshot<T extends Serializable>(ArrayList<T> elementos) implements Serializable {
+    public static final class Snapshot<T> implements EstadoMemento {
         private static final long serialVersionUID = 1L;
+        private final ArregloDinamico<T> elementos;
 
         /**
          * Construye el snapshot copiando defensivamente los elementos.
@@ -236,7 +236,27 @@ public class ArregloPersistente<T extends Serializable> implements
          * @param elementos elementos del snapshot.
          */
         public Snapshot(List<T> elementos) {
-            this(new ArrayList<>(Objects.requireNonNull(elementos, "Los elementos del snapshot no pueden ser null.")));
+            this((Iterable<T>) Objects.requireNonNull(elementos, "Los elementos del snapshot no pueden ser null."));
+        }
+
+        /**
+         * Construye snapshot copiando desde un origen iterable.
+         *
+         * @param elementos origen de elementos.
+         */
+        public Snapshot(Iterable<T> elementos) {
+            this.elementos = new ArregloDinamico<>(
+                    Objects.requireNonNull(elementos, "Los elementos del snapshot no pueden ser null.")
+            );
+        }
+
+        /**
+         * Devuelve una copia de los elementos contenidos en el snapshot.
+         *
+         * @return elementos persistidos en el estado.
+         */
+        public ArregloDinamico<T> elementos() {
+            return new ArregloDinamico<>(elementos);
         }
     }
 }

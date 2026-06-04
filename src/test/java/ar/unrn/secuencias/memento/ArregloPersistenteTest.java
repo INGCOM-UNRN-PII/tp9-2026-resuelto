@@ -53,7 +53,7 @@ class ArregloPersistenteTest {
     @Test
     void validarClavesYNulos(@TempDir Path tempDir) {
         InMemoryMementoStorage memoria = new InMemoryMementoStorage();
-        assertThrows(IllegalArgumentException.class, () -> memoria.guardar("", new byte[]{1}));
+        assertThrows(IllegalArgumentException.class, () -> memoria.guardar("", new BloqueSerializado(new byte[]{1})));
         assertThrows(IllegalArgumentException.class, () -> memoria.recuperar(" "));
         assertThrows(NullPointerException.class, () -> memoria.guardar("k", null));
 
@@ -64,13 +64,13 @@ class ArregloPersistenteTest {
 
     @Test
     void serializadorJavaCubreErroresYExito() {
-        JavaStateSerializer<ListaNoSerializable> serializer = new JavaStateSerializer<>();
+        JavaStateSerializer<EstadoPrueba> serializer = new JavaStateSerializer<>();
         assertThrows(NullPointerException.class, () -> serializer.serializar(null));
         assertThrows(NullPointerException.class, () -> serializer.deserializar(null));
 
-        JavaStateSerializer<String> okSerializer = new JavaStateSerializer<>();
-        byte[] datos = okSerializer.serializar("valor");
-        assertEquals("valor", okSerializer.deserializar(datos));
+        JavaStateSerializer<EstadoPrueba> okSerializer = new JavaStateSerializer<>();
+        BloqueSerializado datos = okSerializer.serializar(new EstadoPrueba("valor"));
+        assertEquals("valor", okSerializer.deserializar(datos).valor());
     }
 
     @Test
@@ -99,7 +99,16 @@ class ArregloPersistenteTest {
         assertEquals("d", ordenados.next());
     }
 
-    private static final class ListaNoSerializable implements java.io.Serializable {
+    private static final class EstadoPrueba implements EstadoMemento {
         private static final long serialVersionUID = 1L;
+        private final String valor;
+
+        private EstadoPrueba(String valor) {
+            this.valor = valor;
+        }
+
+        private String valor() {
+            return valor;
+        }
     }
 }

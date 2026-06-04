@@ -24,27 +24,27 @@ public class FileMementoStorage implements MementoStorage {
     }
 
     @Override
-    public void guardar(String clave, byte[] datos) {
+    public void guardar(String clave, BloqueSerializado datos) {
         validarClave(clave);
         Objects.requireNonNull(datos, "Los datos no pueden ser null.");
         Path archivo = ruta(clave);
         try {
             Files.createDirectories(directorioBase);
-            Files.write(archivo, datos);
+            Files.write(archivo, datos.contenido());
         } catch (IOException e) {
             throw new MementoPersistenciaException("No se pudo guardar el snapshot: " + clave, e);
         }
     }
 
     @Override
-    public byte[] recuperar(String clave) {
+    public BloqueSerializado recuperar(String clave) {
         validarClave(clave);
         Path archivo = ruta(clave);
         if (!Files.exists(archivo)) {
             throw new MementoPersistenciaException("No existe snapshot para la clave: " + clave);
         }
         try {
-            return Files.readAllBytes(archivo);
+            return new BloqueSerializado(Files.readAllBytes(archivo));
         } catch (IOException e) {
             throw new MementoPersistenciaException("No se pudo leer el snapshot: " + clave, e);
         }

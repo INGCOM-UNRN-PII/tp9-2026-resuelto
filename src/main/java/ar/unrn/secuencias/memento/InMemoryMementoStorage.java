@@ -1,6 +1,5 @@
 package ar.unrn.secuencias.memento;
 
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -10,23 +9,23 @@ import java.util.Objects;
  */
 public class InMemoryMementoStorage implements MementoStorage {
 
-    private final Map<String, byte[]> snapshots = new HashMap<>();
+    private final Map<String, BloqueSerializado> snapshots = new HashMap<>();
 
     @Override
-    public void guardar(String clave, byte[] datos) {
+    public void guardar(String clave, BloqueSerializado datos) {
         validarClave(clave);
         Objects.requireNonNull(datos, "Los datos no pueden ser null.");
-        snapshots.put(clave, Arrays.copyOf(datos, datos.length));
+        snapshots.put(clave, new BloqueSerializado(datos.contenido()));
     }
 
     @Override
-    public byte[] recuperar(String clave) {
+    public BloqueSerializado recuperar(String clave) {
         validarClave(clave);
-        byte[] datos = snapshots.get(clave);
+        BloqueSerializado datos = snapshots.get(clave);
         if (datos == null) {
             throw new MementoPersistenciaException("No existe snapshot para la clave: " + clave);
         }
-        return Arrays.copyOf(datos, datos.length);
+        return new BloqueSerializado(datos.contenido());
     }
 
     @Override

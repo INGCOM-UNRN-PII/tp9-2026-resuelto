@@ -5,23 +5,23 @@ package ar.unrn.secuencias.memento;
  *
  * @param <T> tipo de estado a persistir.
  */
-public interface StateSerializer<T> {
+public interface StateSerializer<T extends EstadoMemento> {
 
     /**
      * Convierte el estado a bytes.
      *
      * @param estado estado a serializar.
      *
-     * @return arreglo de bytes serializado.
+     * @return bloque serializado.
      */
-    byte[] serializar(T estado);
+    BloqueSerializado serializar(T estado);
 
     /**
      * Reconstruye el estado desde bytes.
      *
-     * @param datos bytes serializados.
+     * @param datos bloque serializado.
      *
      * @return estado reconstruido.
      */
-    T deserializar(byte[] datos);
+    T deserializar(BloqueSerializado datos);
 }
