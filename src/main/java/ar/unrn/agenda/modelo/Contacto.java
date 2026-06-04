@@ -17,46 +17,57 @@ import java.util.Objects;
  */
 public class Contacto implements ContactoComposite, Comparable<Contacto> {
 
+    /// El nombre como está en el DNI.
     private final String nombre;
+    /// El apellido como está en el DNI.
     private final String apellido;
+    /// El email que es utilizado como 'clave primaria'
     private final String email;
+    // Cuando nació
     private final LocalDate fechaNacimiento;
+    // Cuando fue el último contacto
     private final LocalDate fechaUltimoContacto;
 
     /**
      * Construye un nuevo contacto validando los datos.
      *
-     * @param nombre              nombre del contacto
-     * @param apellido            apellido del contacto
-     * @param email               correo electrónico único
-     * @param fechaNacimiento     fecha de nacimiento
-     * @param fechaUltimoContacto fecha del último contacto
+     * @param elNombre       nombre del contacto
+     * @param elApellido     apellido del contacto
+     * @param suEmail        correo electrónico único
+     * @param cuandoNacio    fecha de nacimiento
+     * @param ultimoContacto fecha del último contacto
      *
      * @throws DatoInvalidoException si algún dato es inválido
      */
-    public Contacto(String nombre, String apellido, String email,
-                    LocalDate fechaNacimiento, LocalDate fechaUltimoContacto) {
-        if (nombre == null || nombre.isEmpty()) {
+    public Contacto(String elNombre, String elApellido, String suEmail,
+                    LocalDate cuandoNacio, LocalDate ultimoContacto) {
+        if (elNombre == null || elNombre.isEmpty()) {
             throw new DatoInvalidoException("El nombre no puede estar vacío");
         }
-        if (apellido == null || apellido.isEmpty()) {
+        if (elApellido == null || elApellido.isEmpty()) {
             throw new DatoInvalidoException("El apellido no puede estar vacío");
         }
-        if (email == null || !email.contains("@")) {
+        if (suEmail == null || !suEmail.contains("@")) {
             throw new DatoInvalidoException("El email es inválido");
         }
-        if (fechaNacimiento == null) {
+        if (cuandoNacio == null) {
             throw new DatoInvalidoException("La fecha de nacimiento no puede ser nula");
         }
-        if (fechaUltimoContacto == null) {
+        if (ultimoContacto == null) {
             throw new DatoInvalidoException("La fecha de último contacto no puede ser " +
                     "nula");
         }
-        this.nombre = nombre;
-        this.apellido = apellido;
-        this.email = email;
-        this.fechaNacimiento = fechaNacimiento;
-        this.fechaUltimoContacto = fechaUltimoContacto;
+        this.nombre = elNombre;
+        this.apellido = elApellido;
+        this.email = suEmail;
+        this.fechaNacimiento = cuandoNacio;
+        this.fechaUltimoContacto = ultimoContacto;
+    }
+
+    public Contacto(String elNombre, String elApellido, String suEmail,
+                    LocalDate cuandoNacio) {
+        this(elNombre, elApellido, suEmail, cuandoNacio,
+                LocalDate.now(ZoneId.systemDefault()));
     }
 
     /**
@@ -220,7 +231,8 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
              */
             @Override
             public boolean cumple(Contacto elemento) {
-                return elemento.nombre.toLowerCase(Locale.ROOT).contains(nombre.toLowerCase(Locale.ROOT));
+                return elemento.nombre.toLowerCase(Locale.ROOT).
+                        contains(nombre.toLowerCase(Locale.ROOT));
             }
         };
     }
@@ -315,12 +327,12 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
      *
      * <p>La búsqueda no distingue entre mayúsculas y minúsculas.</p>
      *
-     * @param apellido la cadena a buscar dentro del apellido.
+     * @param unApellido a hacer coincidir.
      *
      * @return un Filtrator que retorna true para contactos cuyo apellido contiene la
      * cadena.
      */
-    public Filtrator<Contacto> filtroPorApellido(String apellido) {
+    public Filtrator<Contacto> filtroPorApellido(String unApellido) {
         return new Filtrator<Contacto>() {
             /**
              * Verifica si el apellido del contacto contiene la cadena de búsqueda.
@@ -331,7 +343,8 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
              */
             @Override
             public boolean cumple(Contacto elemento) {
-                return elemento.apellido.toLowerCase(Locale.ROOT).contains(apellido.toLowerCase(Locale.ROOT));
+                return elemento.apellido.toLowerCase(Locale.ROOT).
+                        contains(unApellido.toLowerCase(Locale.ROOT));
             }
         };
     }
