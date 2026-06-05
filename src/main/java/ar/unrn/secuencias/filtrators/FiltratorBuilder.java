@@ -2,74 +2,88 @@ package ar.unrn.secuencias.filtrators;
 
 import ar.unrn.secuencias.interfaces.Filtrator;
 import javax.annotation.Nullable;
-import java.util.function.Consumer;
-import java.util.function.Function;
 
 /**
- * Builder para construir criterios de filtrado de forma fluida.
- * Permite combinar comparaciones simples con operaciones lógicas.
+ * Provee una infraestructura base para la construcción fluida de criterios de filtrado.
  *
- * @param <T> El tipo de objeto a filtrar.
+ * <p>Esta clase implementa la lógica común de composición lógica (AND, OR, NOT)
+ * y el patrón de diseño Builder. Está diseñada para ser extendida por builders
+ * específicos de dominio, actuando como la base de un <b>Template Method</b> para
+ * la creación de predicados complejos.</p>
+ *
+ * @param <T> El tipo de objeto sobre el cual se aplicarán los filtros.
  */
 public class FiltratorBuilder<T> {
 
+    /** 
+     * El filtro acumulado hasta el momento en el proceso de construcción.
+     * Es {@code protected} para permitir que las subclases manipulen el estado
+     * del builder directamente.
+     */
     @Nullable
-    private Filtrator<T> current;
+    protected Filtrator<T> current;
 
-    private FiltratorBuilder() {
+    /**
+     * Constructor protegido para fomentar el uso de métodos de fábrica o herencia.
+     */
+    protected FiltratorBuilder() {
     }
 
     /**
-     * Crea una nueva instancia de FiltratorBuilder.
+     * Crea una nueva instancia de un builder genérico para el tipo especificado.
      *
      * @param <T> El tipo de objeto a filtrar.
-     * @return Una nueva instancia de FiltratorBuilder.
+     * @return Una nueva instancia vacía de {@code FiltratorBuilder}.
      */
     public static <T> FiltratorBuilder<T> create() {
         return new FiltratorBuilder<>();
     }
 
     /**
-     * Agrega un criterio de igualdad al filtro actual (usando AND por defecto si ya existe uno).
+     * Agrega un criterio de igualdad al filtro acumulado mediante una operación AND.
      *
-     * @param extractor Función para extraer el valor del elemento.
-     * @param valor     Valor con el que comparar.
+     * @param extractor El objeto encargado de obtener el valor del elemento.
+     * @param valor     El valor de referencia para la comparación.
      * @param <V>       El tipo del valor a comparar.
-     * @return El builder para seguir encadenando.
+     * @return Esta instancia del builder para permitir el encadenamiento.
+     * @throws NullPointerException si el extractor es nulo.
      */
-    public <V> FiltratorBuilder<T> igual(Function<T, V> extractor, V valor) {
+    public <V> FiltratorBuilder<T> igual(Extractor<T, V> extractor, V valor) {
         return and(new EqualFiltrator<>(extractor, valor));
     }
 
     /**
-     * Agrega un criterio de 'mayor que' al filtro actual (usando AND por defecto if ya existe uno).
+     * Agrega un criterio de "mayor que" al filtro acumulado mediante una operación AND.
      *
-     * @param extractor Función para extraer el valor del elemento.
-     * @param valor     Valor con el que comparar.
-     * @param <V>       El tipo del valor comparable.
-     * @return El builder para seguir encadenando.
+     * @param extractor El objeto encargado de obtener el valor del elemento.
+     * @param valor     El valor de referencia (límite inferior exclusivo).
+     * @param <V>       El tipo del valor, que debe implementar {@link Comparable}.
+     * @return Esta instancia del builder para permitir el encadenamiento.
+     * @throws NullPointerException si el extractor o el valor son nulos.
      */
-    public <V extends Comparable<V>> FiltratorBuilder<T> mayor(Function<T, V> extractor, V valor) {
+    public <V extends Comparable<V>> FiltratorBuilder<T> mayor(Extractor<T, V> extractor, V valor) {
         return and(new GreaterFiltrator<>(extractor, valor));
     }
 
     /**
-     * Agrega un criterio de 'menor que' al filtro actual (usando AND por defecto if ya existe uno).
+     * Agrega un criterio de "menor que" al filtro acumulado mediante una operación AND.
      *
-     * @param extractor Función para extraer el valor del elemento.
-     * @param valor     Valor con el que comparar.
-     * @param <V>       El tipo del valor comparable.
-     * @return El builder para seguir encadenando.
+     * @param extractor El objeto encargado de obtener el valor del elemento.
+     * @param valor     El valor de referencia (límite superior exclusivo).
+     * @param <V>       El tipo del valor, que debe implementar {@link Comparable}.
+     * @return Esta instancia del builder para permitir el encadenamiento.
+     * @throws NullPointerException si el extractor o el valor son nulos.
      */
-    public <V extends Comparable<V>> FiltratorBuilder<T> menor(Function<T, V> extractor, V valor) {
+    public <V extends Comparable<V>> FiltratorBuilder<T> menor(Extractor<T, V> extractor, V valor) {
         return and(new LessFiltrator<>(extractor, valor));
     }
 
     /**
-     * Combina el filtro actual con otro Filtrator usando una operación AND.
+     * Combina el filtro acumulado con uno nuevo utilizando una operación lógica AND.
      *
-     * @param otro El otro filtrator a combinar.
-     * @return El builder para seguir encadenando.
+     * @param otro El nuevo filtro a incorporar.
+     * @return Esta instancia del builder.
+     * @throws NullPointerException si el filtro proporcionado es nulo.
      */
     public FiltratorBuilder<T> and(Filtrator<T> otro) {
         if (current == null) {
@@ -81,10 +95,11 @@ public class FiltratorBuilder<T> {
     }
 
     /**
-     * Combina el filtro actual con otro Filtrator usando una operación OR.
+     * Combina el filtro acumulado con uno nuevo utilizando una operación lógica OR.
      *
-     * @param otro El otro filtrator a combinar.
-     * @return El builder para seguir encadenando.
+     * @param otro El nuevo filtro a incorporar.
+     * @return Esta instancia del builder.
+     * @throws NullPointerException si el filtro proporcionado es nulo.
      */
     public FiltratorBuilder<T> or(Filtrator<T> otro) {
         if (current == null) {
@@ -96,9 +111,9 @@ public class FiltratorBuilder<T> {
     }
 
     /**
-     * Niega el filtro construido hasta el momento.
+     * Aplica una negación lógica (NOT) sobre el filtro acumulado hasta el momento.
      *
-     * @return El builder para seguir encadenando.
+     * @return Esta instancia del builder.
      */
     public FiltratorBuilder<T> not() {
         if (current != null) {
@@ -108,39 +123,21 @@ public class FiltratorBuilder<T> {
     }
 
     /**
-     * Combina el filtro actual con un grupo de criterios (configurados vía un sub-builder)
-     * usando una operación AND.
+     * Finaliza la construcción y retorna el objeto {@link Filtrator} resultante.
      *
-     * @param configurador El consumidor que configura el sub-builder.
-     * @return El builder para seguir encadenando.
-     */
-    public FiltratorBuilder<T> andGroup(Consumer<FiltratorBuilder<T>> configurador) {
-        FiltratorBuilder<T> subBuilder = FiltratorBuilder.create();
-        configurador.accept(subBuilder);
-        return and(subBuilder.build());
-    }
-
-    /**
-     * Combina el filtro actual con un grupo de criterios (configurados vía un sub-builder)
-     * usando una operación OR.
+     * <p>Si no se han agregado criterios al builder, este método retorna
+     * un filtro neutro que siempre evalúa como {@code true}.</p>
      *
-     * @param configurador El consumidor que configura el sub-builder.
-     * @return El builder para seguir encadenando.
-     */
-    public FiltratorBuilder<T> orGroup(Consumer<FiltratorBuilder<T>> configurador) {
-        FiltratorBuilder<T> subBuilder = FiltratorBuilder.create();
-        configurador.accept(subBuilder);
-        return or(subBuilder.build());
-    }
-
-    /**
-     * Construye y retorna el Filtrator resultante.
-     *
-     * @return El Filtrator construido. Si no se agregaron criterios, retorna uno que siempre es true.
+     * @return El filtro complejo construido.
      */
     public Filtrator<T> build() {
         if (current == null) {
-            return elemento -> true;
+            return new Filtrator<T>() {
+                @Override
+                public boolean cumple(T elemento) {
+                    return true;
+                }
+            };
         }
         return current;
     }

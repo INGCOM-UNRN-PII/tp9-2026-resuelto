@@ -60,15 +60,15 @@ public class ContactoTest {
         LocalDate ult = LocalDate.now(ZoneId.systemDefault());
         Contacto c = new Contacto("Juan", "Perez", "juan@test.com", nac, ult);
 
-        assertTrue(c.filtroPorApellido("Per").cumple(c));
-        assertFalse(c.filtroPorApellido("ZZZ").cumple(c));
-        assertTrue(Contacto.filtroPorNombre("ju").cumple(c));
-        assertFalse(Contacto.filtroPorNombre("zzz").cumple(c));
-        assertTrue(c.filtroPorFechaNacimiento(nac).cumple(c));
-        assertFalse(c.filtroPorFechaNacimiento(nac.plusDays(1)).cumple(c));
-        assertTrue(c.filtroPorFechaUltimoContacto(ult).cumple(c));
-        assertFalse(c.filtroPorFechaUltimoContacto(ult.minusDays(1)).cumple(c));
-        assertFalse(Contacto.filtroPorEmail("otro@test.com").cumple(c));
+        assertTrue(Contacto.nuevoFiltro().apellidoContiene("Per").build().cumple(c));
+        assertFalse(Contacto.nuevoFiltro().apellidoContiene("ZZZ").build().cumple(c));
+        assertTrue(Contacto.nuevoFiltro().nombreContiene("ju").build().cumple(c));
+        assertFalse(Contacto.nuevoFiltro().nombreContiene("zzz").build().cumple(c));
+        assertTrue(Contacto.nuevoFiltro().nacidoEn(nac).build().cumple(c));
+        assertFalse(Contacto.nuevoFiltro().nacidoEn(nac.plusDays(1)).build().cumple(c));
+        assertTrue(Contacto.nuevoFiltro().ultimoContactoEn(ult).build().cumple(c));
+        assertFalse(Contacto.nuevoFiltro().ultimoContactoEn(ult.minusDays(1)).build().cumple(c));
+        assertFalse(Contacto.nuevoFiltro().emailIgual("otro@test.com").build().cumple(c));
     }
 
     @Test

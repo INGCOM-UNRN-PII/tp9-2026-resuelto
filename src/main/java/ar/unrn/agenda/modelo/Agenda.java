@@ -104,7 +104,7 @@ public class Agenda implements Iterable<Contacto> {
      * cantidadTotalDeContactos() == old.cantidadTotalDeContactos() - 1
      */
     public boolean eliminarContacto(String email) {
-        Filtrator<Contacto> criterio = Contacto.filtroPorEmail(email);
+        Filtrator<Contacto> criterio = Contacto.nuevoFiltro().emailIgual(email).build();
         int posicion = contactos.indiceDe(criterio);
         if (posicion != -1) {
             Contacto removido = contactos.obtener(posicion);
@@ -133,7 +133,7 @@ public class Agenda implements Iterable<Contacto> {
      */
     public Contacto buscarContactoPorEmail(String email) {
         Objects.requireNonNull(email);
-        int posicion = contactos.indiceDe(Contacto.filtroPorEmail(email));
+        int posicion = contactos.indiceDe(Contacto.nuevoFiltro().emailIgual(email).build());
         if (posicion != -1) {
             return contactos.obtener(posicion);
         }

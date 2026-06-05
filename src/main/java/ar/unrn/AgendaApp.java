@@ -136,12 +136,7 @@ public class AgendaApp {
         // indexable)
         FiltrableDecorador<Contacto> filtrable = new FiltrableDecorador<>(motorBase);
 
-        Filtrator<Contacto> apellidoPerez = new Filtrator<Contacto>() {
-            @Override
-            public boolean cumple(Contacto c) {
-                return c.formatear("{apellido}").equals("Perez");
-            }
-        };
+        Filtrator<Contacto> apellidoPerez = Contacto.nuevoFiltro().apellidoIgual("Perez").build();
 
         Filtrator<Contacto> nacidoAntesDe1990 = new Filtrator<Contacto>() {
             @Override
@@ -152,7 +147,7 @@ public class AgendaApp {
         };
 
         // Composición: (Apellido Perez) AND (Nacido en 1985 o 1988)
-        Filtrator<Contacto> criterioCombinado = new AndFiltrator<>(apellidoPerez,
+        Filtrator<Contacto> criterioCombinado = new ar.unrn.secuencias.filtrators.AndFiltrator<>(apellidoPerez,
                 nacidoAntesDe1990);
 
         System.out.println("Buscando contactos con Apellido 'Perez' " +
@@ -169,7 +164,7 @@ public class AgendaApp {
         // Ejemplo de NOT
         System.out.println("\nContactos que NO se apellidan Perez:");
         int impresosNoPerez = 0;
-        for (Contacto c : filtrable.filtrar(new NotFiltrator<>(apellidoPerez))) {
+        for (Contacto c : filtrable.filtrar(Contacto.nuevoFiltro().apellidoIgual("Perez").not().build())) {
             if (impresosNoPerez >= 8) {
                 break;
             }

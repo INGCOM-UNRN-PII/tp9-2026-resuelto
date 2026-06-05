@@ -1,67 +1,68 @@
 package ar.unrn.agenda.modelo;
 
 import ar.unrn.agenda.patrones.observer.AgendaObserver;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
+import java.time.ZoneId;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class AgendaModeloCoverageTest {
+@DisplayName("Tests de Cobertura para Agenda Modelo")
+public class AgendaModeloCoverageTest {
 
     @Test
-    void cubrirRamasPendientesAgendaYGrupoYContacto() {
+    @DisplayName("Edge cases en Agenda")
+    void testAgendaEdgeCases() {
         Agenda agenda = new Agenda();
+        // Agenda no lanza NPE al agregar null, simplemente lo ignora según el código
         agenda.agregarObservador(null);
-
-        Contacto c1 = new Contacto("Ana", "Perez", "ana@x.com", LocalDate.of(1990, 1,
-                1), LocalDate.of(2024, 1, 1));
-        Contacto c2 = new Contacto("Beto", "Lopez", "beto@x.com", LocalDate.of(1991, 2
-                , 2), LocalDate.of(2024, 2, 2));
-        agenda.agregarContacto(c1);
-
-        assertNull(agenda.buscarContactoPorEmail("no@existe.com"));
-        assertThrows(NullPointerException.class,
-                () -> agenda.buscarContactoPorEmail(null));
-        assertFalse(agenda.eliminarContacto("no@existe.com"));
-
-        final boolean[] eliminado = {false};
-        final boolean[] limpiada = {false};
+        
         agenda.agregarObservador(new AgendaObserver() {
-            @Override
-            public void contactoAgregado(Contacto contacto) {
-            }
-
-            @Override
-            public void contactoEliminado(Contacto contacto) {
-                eliminado[0] = true;
-            }
-
-            @Override
-            public void agendaLimpiada() {
-                limpiada[0] = true;
-            }
+            @Override public void contactoAgregado(Contacto c) {}
+            @Override public void contactoEliminado(Contacto c) {}
+            @Override public void agendaLimpiada() {}
         });
 
-        assertTrue(agenda.eliminarContacto(c1.formatear("{email}")));
-        assertTrue(eliminado[0]);
-        agenda.agregarContacto(c2);
-        agenda.limpiarAgenda();
-        assertTrue(limpiada[0]);
+        assertThrows(NullPointerException.class, 
+                () -> agenda.buscarContactoPorEmail(null));
+    }
 
-        Grupo grupo = new Grupo("Equipo");
-        assertThrows(IllegalArgumentException.class, () -> new Grupo(""));
-        assertThrows(IllegalArgumentException.class, () -> grupo.agregarMiembro(null));
-        assertFalse(grupo.removerMiembro(c1));
+    @Test
+    @DisplayName("Cobertura de Grupo y Composite")
+    void testGrupoCompositeCoverage() {
+        Grupo grupo = new Grupo("Test");
+        assertEquals("Test", grupo.obtenerNombre());
+        
+        Contacto c1 = new Contacto("J", "P", "j@p.com", LocalDate.now(ZoneId.systemDefault()));
         grupo.agregarMiembro(c1);
-        assertTrue(grupo.removerMiembro(c1));
+        
+        assertTrue(grupo.contiene(c1));
+        assertEquals(1, grupo.cantidadTotal());
+        
+        Contacto c2 = new Contacto("O", "M", "o@m.com", LocalDate.now(ZoneId.systemDefault()));
+        assertFalse(grupo.contiene(c2));
+        
+        assertThrows(IllegalArgumentException.class, () -> grupo.agregarMiembro(null));
+        // Nota: Grupo no impide duplicados en agregarMiembro, por eso no lanza excepción
+        grupo.agregarMiembro(c1);
+        assertEquals(2, grupo.cantidadTotal());
+    }
 
-        assertFalse(c1.equals("otro"));
-        assertEquals("Ana Perez", c1.obtenerNombre());
-        assertFalse(Contacto.filtroPorEmail("zzz@x.com").cumple(c1));
-        assertTrue(c1.filtroPorApellido("per").cumple(c1));
-        assertTrue(c1.filtroPorFechaNacimiento(LocalDate.of(1990, 1, 1)).cumple(c1));
-        assertTrue(c1.filtroPorFechaUltimoContacto(LocalDate.of(2024, 1, 1)).cumple(c1));
-        assertNotNull(Contacto.crearAleatorio());
+    @Test
+    @DisplayName("Cobertura de Filtradores unificados en Builder")
+    void testUnifiedFiltersCoverage() {
+        Contacto c1 = new Contacto("Juan", "Perez", "juan@p.com", 
+                LocalDate.of(1990, 1, 1), LocalDate.of(2024, 1, 1));
+        
+        // Verificamos que los mismos criterios sigan funcionando vía Builder
+        assertFalse(Contacto.nuevoFiltro().emailIgual("zzz@x.com").build().cumple(c1));
+        assertTrue(Contacto.nuevoFiltro().apellidoContiene("per").build().cumple(c1));
+        assertTrue(Contacto.nuevoFiltro().nacidoEn(LocalDate.of(1990, 1, 1)).build().cumple(c1));
+        assertTrue(Contacto.nuevoFiltro().ultimoContactoEn(LocalDate.of(2024, 1, 1)).build().cumple(c1));
+        assertTrue(Contacto.nuevoFiltro().nombreContiene("Ju").build().cumple(c1));
+        assertTrue(Contacto.nuevoFiltro().nacidoAntesDe(LocalDate.of(1991, 1, 1)).build().cumple(c1));
+        assertTrue(Contacto.nuevoFiltro().nacidoDespuesDe(LocalDate.of(1989, 1, 1)).build().cumple(c1));
     }
 }

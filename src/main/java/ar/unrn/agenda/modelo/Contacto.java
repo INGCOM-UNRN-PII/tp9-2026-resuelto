@@ -3,6 +3,7 @@ package ar.unrn.agenda.modelo;
 import ar.unrn.agenda.excepciones.DatoInvalidoException;
 import ar.unrn.agenda.patrones.visitor.AgendaVisitor;
 import ar.unrn.secuencias.filtrators.FiltratorBuilder;
+import ar.unrn.secuencias.filtrators.Extractor;
 import ar.unrn.secuencias.interfaces.Filtrator;
 
 import java.time.LocalDate;
@@ -65,6 +66,14 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
         this.fechaUltimoContacto = ultimoContacto;
     }
 
+    /**
+     * Constructor simplificado que utiliza la fecha actual como último contacto.
+     *
+     * @param elNombre    nombre del contacto
+     * @param elApellido  apellido del contacto
+     * @param suEmail     correo electrónico único
+     * @param cuandoNacio fecha de nacimiento
+     */
     public Contacto(String elNombre, String elApellido, String suEmail,
                     LocalDate cuandoNacio) {
         this(elNombre, elApellido, suEmail, cuandoNacio,
@@ -72,66 +81,221 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
     }
 
     /**
-     * Builder especializado para construir criterios de filtrado sobre Contactos
-     * accediendo directamente a sus campos privados.
+     * Builder especializado para construir criterios de filtrado sobre Contactos.
+     *
+     * <p>Esta clase extiende {@link FiltratorBuilder} para reutilizar la lógica
+     * de composición lógica. Al ser una clase interna, tiene acceso directo a los
+     * campos {@code private} de {@code Contacto}, lo que permite definir filtros
+     * sin necesidad de exponer la estructura interna mediante getters públicos.</p>
      */
-    public static class FiltroBuilder {
-        private Filtrator<Contacto> actual;
+    public static class FiltroBuilder extends FiltratorBuilder<Contacto> {
+        
+        /**
+         * Crea una nueva instancia de FiltroBuilder.
+         */
+        private FiltroBuilder() {
+            super();
+        }
 
-        private FiltroBuilder and(Filtrator<Contacto> nuevo) {
-            if (actual == null) {
-                actual = nuevo;
-            } else {
-                actual = new ar.unrn.secuencias.filtrators.AndFiltrator<>(actual, nuevo);
-            }
+        /**
+         * Filtra contactos cuyo nombre coincide exactamente.
+         *
+         * @param nombre El nombre a buscar.
+         * @return Esta instancia del builder.
+         */
+        public FiltroBuilder nombreIgual(final String nombre) {
+            this.igual(new Extractor<Contacto, String>() {
+                @Override
+                public String extraer(Contacto c) {
+                    return c.nombre;
+                }
+            }, nombre);
             return this;
         }
 
-        public FiltroBuilder nombreIgual(String nombre) {
-            return and(c -> c.nombre.equals(nombre));
-        }
-
-        public FiltroBuilder apellidoIgual(String apellido) {
-            return and(c -> c.apellido.equals(apellido));
-        }
-
-        public FiltroBuilder emailIgual(String email) {
-            return and(c -> c.email.equals(email));
-        }
-
-        public FiltroBuilder nacidoAntesDe(LocalDate fecha) {
-            return and(c -> c.fechaNacimiento.isBefore(fecha));
-        }
-
-        public FiltroBuilder nacidoDespuesDe(LocalDate fecha) {
-            return and(c -> c.fechaNacimiento.isAfter(fecha));
-        }
-
-        public FiltroBuilder o(Filtrator<Contacto> otro) {
-            if (actual != null) {
-                actual = new ar.unrn.secuencias.filtrators.OrFiltrator<>(actual, otro);
-            }
+        /**
+         * Filtra contactos cuyo nombre contiene la cadena especificada.
+         *
+         * @param cadena La cadena a buscar (case-insensitive).
+         * @return Esta instancia del builder.
+         */
+        public FiltroBuilder nombreContiene(final String cadena) {
+            this.and(new Filtrator<Contacto>() {
+                @Override
+                public boolean cumple(Contacto c) {
+                    return c.nombre.toLowerCase(Locale.ROOT).
+                            contains(cadena.toLowerCase(Locale.ROOT));
+                }
+            });
             return this;
         }
 
-        public Filtrator<Contacto> build() {
-            return actual != null ? actual : c -> true;
+        /**
+         * Filtra contactos cuyo apellido coincide exactamente.
+         *
+         * @param apellido El apellido a buscar.
+         * @return Esta instancia del builder.
+         */
+        public FiltroBuilder apellidoIgual(final String apellido) {
+            this.igual(new Extractor<Contacto, String>() {
+                @Override
+                public String extraer(Contacto c) {
+                    return c.apellido;
+                }
+            }, apellido);
+            return this;
+        }
+
+        /**
+         * Filtra contactos cuyo apellido contiene la cadena especificada.
+         *
+         * @param cadena La cadena a buscar (case-insensitive).
+         * @return Esta instancia del builder.
+         */
+        public FiltroBuilder apellidoContiene(final String cadena) {
+            this.and(new Filtrator<Contacto>() {
+                @Override
+                public boolean cumple(Contacto c) {
+                    return c.apellido.toLowerCase(Locale.ROOT).
+                            contains(cadena.toLowerCase(Locale.ROOT));
+                }
+            });
+            return this;
+        }
+
+        /**
+         * Filtra contactos cuyo email coincide exactamente.
+         *
+         * @param email El email a buscar.
+         * @return Esta instancia del builder.
+         */
+        public FiltroBuilder emailIgual(final String email) {
+            this.igual(new Extractor<Contacto, String>() {
+                @Override
+                public String extraer(Contacto c) {
+                    return c.email;
+                }
+            }, email);
+            return this;
+        }
+
+        /**
+         * Filtra contactos nacidos en la fecha especificada.
+         *
+         * @param fecha La fecha de nacimiento exacta.
+         * @return Esta instancia del builder.
+         */
+        public FiltroBuilder nacidoEn(final LocalDate fecha) {
+            this.igual(new Extractor<Contacto, LocalDate>() {
+                @Override
+                public LocalDate extraer(Contacto c) {
+                    return c.fechaNacimiento;
+                }
+            }, fecha);
+            return this;
+        }
+
+        /**
+         * Filtra contactos nacidos antes de la fecha especificada.
+         *
+         * @param fecha El límite superior exclusivo.
+         * @return Esta instancia del builder.
+         */
+        public FiltroBuilder nacidoAntesDe(final LocalDate fecha) {
+            this.and(new Filtrator<Contacto>() {
+                @Override
+                public boolean cumple(Contacto c) {
+                    return c.fechaNacimiento.isBefore(fecha);
+                }
+            });
+            return this;
+        }
+
+        /**
+         * Filtra contactos nacidos después de la fecha especificada.
+         *
+         * @param fecha El límite inferior exclusivo.
+         * @return Esta instancia del builder.
+         */
+        public FiltroBuilder nacidoDespuesDe(final LocalDate fecha) {
+            this.and(new Filtrator<Contacto>() {
+                @Override
+                public boolean cumple(Contacto c) {
+                    return c.fechaNacimiento.isAfter(fecha);
+                }
+            });
+            return this;
+        }
+
+        /**
+         * Filtra contactos cuya fecha de último contacto coincide exactamente.
+         *
+         * @param fecha La fecha de último contacto exacta.
+         * @return Esta instancia del builder.
+         */
+        public FiltroBuilder ultimoContactoEn(final LocalDate fecha) {
+            this.igual(new Extractor<Contacto, LocalDate>() {
+                @Override
+                public LocalDate extraer(Contacto c) {
+                    return c.fechaUltimoContacto;
+                }
+            }, fecha);
+            return this;
+        }
+
+        /**
+         * Combina el criterio actual con otro mediante un AND lógico.
+         * Sobrescribe el método base para mantener el retorno de tipo específico.
+         *
+         * @param otro El filtro a combinar.
+         * @return Esta instancia del builder.
+         */
+        @Override
+        public FiltroBuilder and(Filtrator<Contacto> otro) {
+            super.and(otro);
+            return this;
+        }
+
+        /**
+         * Combina el criterio actual con otro mediante un OR lógico.
+         * Sobrescribe el método base para mantener el retorno de tipo específico.
+         *
+         * @param otro El filtro a combinar.
+         * @return Esta instancia del builder.
+         */
+        @Override
+        public FiltroBuilder or(Filtrator<Contacto> otro) {
+            super.or(otro);
+            return this;
+        }
+
+        /**
+         * Niega el criterio acumulado hasta el momento.
+         * Sobrescribe el método base para mantener el retorno de tipo específico.
+         *
+         * @return Esta instancia del builder.
+         */
+        @Override
+        public FiltroBuilder not() {
+            super.not();
+            return this;
         }
     }
 
     /**
-     * Retorna un nuevo builder específico para Contacto.
+     * Crea un nuevo {@link FiltroBuilder} para realizar búsquedas avanzadas
+     * sobre contactos de forma fluida.
      *
-     * @return Una instancia de FiltroBuilder.
+     * @return Una nueva instancia de FiltroBuilder.
      */
     public static FiltroBuilder nuevoFiltro() {
         return new FiltroBuilder();
     }
 
     /**
-     * Retorna un builder para construir criterios de filtrado sobre Contactos.
+     * Crea un {@link FiltratorBuilder} genérico para tipos {@code Contacto}.
      *
-     * @return Un FiltratorBuilder para Contacto.
+     * @return Una instancia de FiltratorBuilder.
      */
     public static FiltratorBuilder<Contacto> filtrar() {
         return FiltratorBuilder.create();
@@ -140,19 +304,10 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
     /**
      * Crea un comparador que ordena contactos por email en orden natural.
      *
-     * <p>Utiliza comparación lexicográfica de las direcciones de email.</p>
-     *
      * @return un Comparator que ordena por email ascendentemente.
      */
     public static Comparator<Contacto> ordenPorEmail() {
         return new Comparator<Contacto>() {
-            /**
-             * Compara dos contactos por email.
-             *
-             * @param o1 primer contacto.
-             * @param o2 segundo contacto.
-             * @return el resultado de comparar lexicográficamente los emails.
-             */
             @Override
             public int compare(Contacto o1, Contacto o2) {
                 return o1.email.compareTo(o2.email);
@@ -163,19 +318,10 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
     /**
      * Crea un comparador que ordena contactos por nombre.
      *
-     * <p>Utiliza comparación lexicográfica del nombre de pila.</p>
-     *
      * @return un Comparator que ordena por nombre ascendentemente.
      */
     public static Comparator<Contacto> ordenPorNombre() {
         return new Comparator<Contacto>() {
-            /**
-             * Compara dos contactos por nombre.
-             *
-             * @param o1 primer contacto.
-             * @param o2 segundo contacto.
-             * @return el resultado de comparar lexicográficamente los nombres.
-             */
             @Override
             public int compare(Contacto o1, Contacto o2) {
                 return o1.nombre.compareTo(o2.nombre);
@@ -186,19 +332,10 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
     /**
      * Crea un comparador que ordena contactos por apellido.
      *
-     * <p>Utiliza comparación lexicográfica del apellido.</p>
-     *
      * @return un Comparator que ordena por apellido ascendentemente.
      */
     public static Comparator<Contacto> ordenPorApellido() {
         return new Comparator<Contacto>() {
-            /**
-             * Compara dos contactos por apellido.
-             *
-             * @param o1 primer contacto.
-             * @param o2 segundo contacto.
-             * @return el resultado de comparar lexicográficamente los apellidos.
-             */
             @Override
             public int compare(Contacto o1, Contacto o2) {
                 return o1.apellido.compareTo(o2.apellido);
@@ -209,20 +346,10 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
     /**
      * Crea un comparador que ordena contactos por fecha de nacimiento.
      *
-     * <p>Utiliza comparación cronológica de fechas, de más antigua a más reciente.</p>
-     *
      * @return un Comparator que ordena por fecha de nacimiento ascendentemente.
      */
     public static Comparator<Contacto> ordenPorFechaNacimiento() {
         return new Comparator<Contacto>() {
-            /**
-             * Compara dos contactos por fecha de nacimiento.
-             *
-             * @param o1 primer contacto.
-             * @param o2 segundo contacto.
-             * @return el resultado de comparar cronológicamente las fechas de
-             * nacimiento.
-             */
             @Override
             public int compare(Contacto o1, Contacto o2) {
                 return o1.fechaNacimiento.compareTo(o2.fechaNacimiento);
@@ -233,20 +360,10 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
     /**
      * Crea un comparador que ordena contactos por fecha de último contacto.
      *
-     * <p>Utiliza comparación cronológica de fechas, de más antigua a más reciente.</p>
-     *
      * @return un Comparator que ordena por fecha de último contacto ascendentemente.
      */
     public static Comparator<Contacto> ordenPorFechaUltimoContacto() {
         return new Comparator<Contacto>() {
-            /**
-             * Compara dos contactos por fecha de último contacto.
-             *
-             * @param o1 primer contacto.
-             * @param o2 segundo contacto.
-             * @return el resultado de comparar cronológicamente las fechas de último
-             * contacto.
-             */
             @Override
             public int compare(Contacto o1, Contacto o2) {
                 return o1.fechaUltimoContacto.compareTo(o2.fechaUltimoContacto);
@@ -255,48 +372,9 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
     }
 
     /**
-     * Crea un filtrator que selecciona contactos cuyo email coincide exactamente.
-     *
-     * @param email el email a buscar.
-     *
-     * @return un Filtrator que retorna true para contactos con este email exacto.
-     */
-    public static Filtrator<Contacto> filtroPorEmail(String email) {
-        return filtrar().igual(c -> c.email, email).build();
-    }
-
-    /**
-     * Crea un filtrator que selecciona contactos cuyo nombre contiene la cadena
-     * indicada.
-     *
-     * <p>La búsqueda no distingue entre mayúsculas y minúsculas.</p>
-     *
-     * @param nombre la cadena a buscar dentro del nombre.
-     *
-     * @return un Filtrator que retorna true para contactos cuyo nombre contiene la
-     * cadena.
-     */
-    public static Filtrator<Contacto> filtroPorNombre(String nombre) {
-        return new Filtrator<Contacto>() {
-            /**
-             * Verifica si el nombre del contacto contiene la cadena de búsqueda.
-             *
-             * @param elemento el contacto a evaluar.
-             * @return true si el nombre contiene la cadena (sin distinción de
-             * mayúsculas).
-             */
-            @Override
-            public boolean cumple(Contacto elemento) {
-                return elemento.nombre.toLowerCase(Locale.ROOT).
-                        contains(nombre.toLowerCase(Locale.ROOT));
-            }
-        };
-    }
-
-    /**
      * Fábrica para propósitos de pruebas.
      *
-     * @return un contacto con datos aleatorios
+     * @return un contacto con datos aleatorios.
      */
     public static Contacto crearAleatorio() {
         return new Contacto(
@@ -328,11 +406,10 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
     }
 
     /**
-     * Formatea los datos del contacto según una plantilla.
+     * Formatea los datos del contacto según una plantilla especificada.
      *
-     * @param formato plantilla con placeholders
-     *
-     * @return la cadena formateada
+     * @param formato La plantilla con placeholders (ej: "{nombre}").
+     * @return La cadena formateada.
      */
     public String formatear(String formato) {
         String resultado = formato;
@@ -348,13 +425,8 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
     /**
      * Compara este contacto con otro utilizando el email como clave natural.
      *
-     * <p>La comparación se realiza lexicográficamente sobre los valores de email.
-     * Esta es la comparación natural de Contacto.</p>
-     *
-     * @param otro el contacto a comparar.
-     *
-     * @return negativo si este email es menor, cero si son iguales, positivo si es
-     * mayor.
+     * @param otro El contacto a comparar.
+     * @return Un entero negativo, cero o positivo según el orden lexicográfico.
      */
     @Override
     public int compareTo(Contacto otro) {
@@ -362,7 +434,7 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
     }
 
     /**
-     * Caso trivial del composite de Contacto/Grupo.
+     * {@inheritDoc}
      */
     @Override
     public int cantidadTotal() {
@@ -370,7 +442,7 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
     }
 
     /**
-     * Caso trivial del composite de Contacto/Grupo.
+     * {@inheritDoc}
      */
     @Override
     public boolean contiene(Contacto contacto) {
@@ -378,64 +450,15 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
     }
 
     /**
-     * Crea un filtrator que selecciona contactos cuyo apellido contiene la cadena
-     * indicada.
-     *
-     * <p>La búsqueda no distingue entre mayúsculas y minúsculas.</p>
-     *
-     * @param unApellido a hacer coincidir.
-     *
-     * @return un Filtrator que retorna true para contactos cuyo apellido contiene la
-     * cadena.
+     * {@inheritDoc}
      */
-    public Filtrator<Contacto> filtroPorApellido(String unApellido) {
-        return new Filtrator<Contacto>() {
-            /**
-             * Verifica si el apellido del contacto contiene la cadena de búsqueda.
-             *
-             * @param elemento el contacto a evaluar.
-             * @return true si el apellido contiene la cadena (sin distinción de
-             * mayúsculas).
-             */
-            @Override
-            public boolean cumple(Contacto elemento) {
-                return elemento.apellido.toLowerCase(Locale.ROOT).
-                        contains(unApellido.toLowerCase(Locale.ROOT));
-            }
-        };
-    }
-
-    /**
-     * Crea un filtrator que selecciona contactos nacidos en la fecha especificada.
-     *
-     * @param fecha la fecha de nacimiento a buscar.
-     *
-     * @return un Filtrator que retorna true para contactos nacidos en esta fecha.
-     */
-    public Filtrator<Contacto> filtroPorFechaNacimiento(LocalDate fecha) {
-        return filtrar().igual(c -> c.fechaNacimiento, fecha).build();
-    }
-
-    /**
-     * Crea un filtrator que selecciona contactos con la fecha de último contacto
-     * especificada.
-     *
-     * @param fecha la fecha de último contacto a buscar.
-     *
-     * @return un Filtrator que retorna true para contactos con este último contacto.
-     */
-    public Filtrator<Contacto> filtroPorFechaUltimoContacto(LocalDate fecha) {
-        return filtrar().igual(c -> c.fechaUltimoContacto, fecha).build();
-    }
-
     @Override
     public String obtenerNombre() {
         return this.nombre + " " + this.apellido;
     }
 
     /**
-     * Acepta la visita de un objeto para realizar operaciones externas. Implementa el
-     * patrón Visitor.
+     * Acepta la visita de un objeto para realizar operaciones externas.
      *
      * @param visitor el objeto que visita este contacto.
      */
