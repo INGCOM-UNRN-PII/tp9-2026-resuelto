@@ -25,9 +25,7 @@ import java.time.format.DateTimeFormatter;
  */
 public class AgendaApp {
 
-    private static final int CONTACTOS_MASIVOS = 20000;
-    private static final DateTimeFormatter FORMATO_FECHA =
-            DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private static final int CONTACTOS_MASIVOS = 5000;
 
     /**
      * Punto de entrada principal de la aplicación.
