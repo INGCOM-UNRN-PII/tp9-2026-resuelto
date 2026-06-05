@@ -5,7 +5,10 @@ import org.junit.jupiter.api.Test;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class AgendaAppCoverageTest {
@@ -25,5 +28,11 @@ class AgendaAppCoverageTest {
         assertTrue(texto.contains("DEMOSTRACIÓN AVANZADA: AGENDA UNRN"));
         assertTrue(texto.contains("FIN DE LA DEMOSTRACIÓN"));
         assertTrue(texto.contains("Búsqueda por Estrategia"));
+        assertTrue(texto.contains("Memento sobre carga grande"));
+
+        Matcher matcher = Pattern.compile("Contactos cargados: (\\d+)").matcher(texto);
+        assertTrue(matcher.find());
+        assertNotNull(matcher.group(1));
+        assertTrue(Integer.parseInt(matcher.group(1)) > 2000);
     }
 }

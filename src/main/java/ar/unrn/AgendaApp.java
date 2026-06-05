@@ -33,7 +33,7 @@ import java.time.format.DateTimeParseException;
  */
 public class AgendaApp {
 
-    private static final int CONTACTOS_MASIVOS = 2400;
+    private static final int CONTACTOS_MASIVOS = 20000;
     private static final DateTimeFormatter FORMATO_FECHA =
             DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private static final String SEPARADOR_CODEC = "\u001F";
@@ -119,7 +119,7 @@ public class AgendaApp {
                 agenda.cantidadTotalDeContactos());
 
         // 3. Ordenamiento Compuesto
-        System.out.println("\n--- 2. Listado Ordenado (Apellido asc, Nombre asc) ---");
+        System.out.println("\n--- 3. Listado Ordenado (Apellido asc, Nombre asc) ---");
         int impresosOrden = 0;
         for (Contacto c : agenda.listarContactosOrdenadosPorApellidoNombre()) {
             if (impresosOrden >= 8) {
@@ -130,7 +130,7 @@ public class AgendaApp {
         }
 
         // 4. Filtrado Avanzado con Composición de Filtrators
-        System.out.println("\n--- 3. Filtrado con Lógica Combinada ---");
+        System.out.println("\n--- 4. Filtrado con Lógica Combinada ---");
 
         // Aplicamos el decorador de filtrado sobre el motor de la agenda (que ya es
         // indexable)
@@ -175,6 +175,19 @@ public class AgendaApp {
             }
             System.out.println(" [!] " + c.toString());
             impresosNoPerez++;
+        }
+
+        // Ejemplo de uso del nuevo FiltroBuilder interno (sin getters)
+        System.out.println("\n--- 4b. Filtrado con Builder Interno (sin getters) ---");
+        Filtrator<Contacto> filtroInterno = Contacto.nuevoFiltro()
+                .nombreIgual("Juan")
+                .apellidoIgual("Perez")
+                .nacidoAntesDe(LocalDate.of(1995, 1, 1))
+                .build();
+
+        System.out.println("Buscando 'Juan Perez' nacidos antes de 1995:");
+        for (Contacto c : filtrable.filtrar(filtroInterno)) {
+            System.out.println(" [B] " + c.toString());
         }
 
         // 5. Estructura Jerárquica Compleja (Pattern Composite)

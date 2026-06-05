@@ -2,6 +2,7 @@ package ar.unrn.agenda.modelo;
 
 import ar.unrn.agenda.excepciones.DatoInvalidoException;
 import ar.unrn.agenda.patrones.visitor.AgendaVisitor;
+import ar.unrn.secuencias.filtrators.FiltratorBuilder;
 import ar.unrn.secuencias.interfaces.Filtrator;
 
 import java.time.LocalDate;
@@ -68,6 +69,72 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
                     LocalDate cuandoNacio) {
         this(elNombre, elApellido, suEmail, cuandoNacio,
                 LocalDate.now(ZoneId.systemDefault()));
+    }
+
+    /**
+     * Builder especializado para construir criterios de filtrado sobre Contactos
+     * accediendo directamente a sus campos privados.
+     */
+    public static class FiltroBuilder {
+        private Filtrator<Contacto> actual;
+
+        private FiltroBuilder and(Filtrator<Contacto> nuevo) {
+            if (actual == null) {
+                actual = nuevo;
+            } else {
+                actual = new ar.unrn.secuencias.filtrators.AndFiltrator<>(actual, nuevo);
+            }
+            return this;
+        }
+
+        public FiltroBuilder nombreIgual(String nombre) {
+            return and(c -> c.nombre.equals(nombre));
+        }
+
+        public FiltroBuilder apellidoIgual(String apellido) {
+            return and(c -> c.apellido.equals(apellido));
+        }
+
+        public FiltroBuilder emailIgual(String email) {
+            return and(c -> c.email.equals(email));
+        }
+
+        public FiltroBuilder nacidoAntesDe(LocalDate fecha) {
+            return and(c -> c.fechaNacimiento.isBefore(fecha));
+        }
+
+        public FiltroBuilder nacidoDespuesDe(LocalDate fecha) {
+            return and(c -> c.fechaNacimiento.isAfter(fecha));
+        }
+
+        public FiltroBuilder o(Filtrator<Contacto> otro) {
+            if (actual != null) {
+                actual = new ar.unrn.secuencias.filtrators.OrFiltrator<>(actual, otro);
+            }
+            return this;
+        }
+
+        public Filtrator<Contacto> build() {
+            return actual != null ? actual : c -> true;
+        }
+    }
+
+    /**
+     * Retorna un nuevo builder específico para Contacto.
+     *
+     * @return Una instancia de FiltroBuilder.
+     */
+    public static FiltroBuilder nuevoFiltro() {
+        return new FiltroBuilder();
+    }
+
+    /**
+     * Retorna un builder para construir criterios de filtrado sobre Contactos.
+     *
+     * @return Un FiltratorBuilder para Contacto.
+     */
+    public static FiltratorBuilder<Contacto> filtrar() {
+        return FiltratorBuilder.create();
     }
 
     /**
@@ -195,18 +262,7 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
      * @return un Filtrator que retorna true para contactos con este email exacto.
      */
     public static Filtrator<Contacto> filtroPorEmail(String email) {
-        return new Filtrator<Contacto>() {
-            /**
-             * Verifica si el contacto tiene el email especificado.
-             *
-             * @param elemento el contacto a evaluar.
-             * @return true si el email del contacto coincide exactamente.
-             */
-            @Override
-            public boolean cumple(Contacto elemento) {
-                return elemento.email.equals(email);
-            }
-        };
+        return filtrar().igual(c -> c.email, email).build();
     }
 
     /**
@@ -357,18 +413,7 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
      * @return un Filtrator que retorna true para contactos nacidos en esta fecha.
      */
     public Filtrator<Contacto> filtroPorFechaNacimiento(LocalDate fecha) {
-        return new Filtrator<Contacto>() {
-            /**
-             * Verifica si el contacto tiene la fecha de nacimiento especificada.
-             *
-             * @param elemento el contacto a evaluar.
-             * @return true si la fecha de nacimiento del contacto coincide exactamente.
-             */
-            @Override
-            public boolean cumple(Contacto elemento) {
-                return elemento.fechaNacimiento.equals(fecha);
-            }
-        };
+        return filtrar().igual(c -> c.fechaNacimiento, fecha).build();
     }
 
     /**
@@ -380,19 +425,7 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
      * @return un Filtrator que retorna true para contactos con este último contacto.
      */
     public Filtrator<Contacto> filtroPorFechaUltimoContacto(LocalDate fecha) {
-        return new Filtrator<Contacto>() {
-            /**
-             * Verifica si el contacto tiene la fecha de último contacto especificada.
-             *
-             * @param elemento el contacto a evaluar.
-             * @return true si la fecha de último contacto del contacto coincide
-             * exactamente.
-             */
-            @Override
-            public boolean cumple(Contacto elemento) {
-                return elemento.fechaUltimoContacto.equals(fecha);
-            }
-        };
+        return filtrar().igual(c -> c.fechaUltimoContacto, fecha).build();
     }
 
     @Override
