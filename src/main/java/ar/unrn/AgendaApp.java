@@ -136,6 +136,7 @@ public class AgendaApp {
                         .build())
                 .build();
 
+        System.out.println("Consulta generada: " + criterioCombinado.toString());
         System.out.println("Buscando contactos con Apellido 'Perez' " +
                 "AND (Nacidos en 1985 o 1988):");
         int impresosFiltro = 0;
@@ -149,8 +150,10 @@ public class AgendaApp {
 
         // Ejemplo de NOT
         System.out.println("\nContactos que NO se apellidan Perez:");
+        Filtrator<Contacto> noPerezFiltro = Contacto.nuevoFiltro().apellidoIgual("Perez").not().build();
+        System.out.println("Consulta generada: " + noPerezFiltro.toString());
         int impresosNoPerez = 0;
-        for (Contacto c : filtrable.filtrar(Contacto.nuevoFiltro().apellidoIgual("Perez").not().build())) {
+        for (Contacto c : filtrable.filtrar(noPerezFiltro)) {
             if (impresosNoPerez >= 8) {
                 break;
             }
@@ -166,6 +169,7 @@ public class AgendaApp {
                 .nacidoAntesDe(LocalDate.of(1995, 1, 1))
                 .build();
 
+        System.out.println("Consulta generada: " + filtroInterno.toString());
         System.out.println("Buscando 'Juan Perez' nacidos antes de 1995:");
         for (Contacto c : filtrable.filtrar(filtroInterno)) {
             System.out.println(" [B] " + c.toString());
@@ -218,9 +222,11 @@ public class AgendaApp {
                 (contactosOrganizados.contiene(carlos) ? "Sí" : "No"));
 
         // 6. Demostración de búsqueda directa
-        System.out.println("\n--- 5. Búsqueda Directa (reemplaza a Strategy) ---");
+        System.out.println("\n--- 5. Búsqueda Directa ---");
+        Filtrator<Contacto> filtroBusqueda = Contacto.nuevoFiltro().emailIgual("ana@test.com").build();
+        System.out.println("Consulta generada: " + filtroBusqueda.toString());
         System.out.println("Buscando 'ana@test.com' usando filtro:");
-        for (Contacto c : agenda.buscar(Contacto.nuevoFiltro().emailIgual("ana@test.com").build())) {
+        for (Contacto c : agenda.buscar(filtroBusqueda)) {
             System.out.println(" [S] " + c.toString());
         }
 
