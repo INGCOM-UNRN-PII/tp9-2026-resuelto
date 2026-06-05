@@ -111,6 +111,10 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
                 public boolean cumple(Contacto c) {
                     return validador.cumple(c.nombre);
                 }
+                @Override
+                public String toString() {
+                    return "nombre " + validador.toString();
+                }
             });
         }
 
@@ -127,6 +131,10 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
                 public boolean cumple(Contacto c) {
                     return c.nombre.toLowerCase(Locale.ROOT).
                             contains(cadena.toLowerCase(Locale.ROOT));
+                }
+                @Override
+                public String toString() {
+                    return "nombre contiene '" + cadena + "'";
                 }
             });
         }
@@ -145,6 +153,10 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
                 public boolean cumple(Contacto c) {
                     return validador.cumple(c.apellido);
                 }
+                @Override
+                public String toString() {
+                    return "apellido " + validador.toString();
+                }
             });
         }
 
@@ -161,6 +173,10 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
                 public boolean cumple(Contacto c) {
                     return c.apellido.toLowerCase(Locale.ROOT).
                             contains(cadena.toLowerCase(Locale.ROOT));
+                }
+                @Override
+                public String toString() {
+                    return "apellido contiene '" + cadena + "'";
                 }
             });
         }
@@ -179,6 +195,10 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
                 public boolean cumple(Contacto c) {
                     return validador.cumple(c.email);
                 }
+                @Override
+                public String toString() {
+                    return "email " + validador.toString();
+                }
             });
         }
 
@@ -190,12 +210,15 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
          * @return Esta instancia del builder.
          */
         public FiltroBuilder nacidoEn(final LocalDate fecha) {
-            final Filtrator<LocalDate> validador =
-                    ar.unrn.secuencias.filtrators.ComparableFiltrator.igualA(fecha);
+            final Filtrator<LocalDate> validador = ComparableFiltrator.igualA(fecha);
             return and(new Filtrator<Contacto>() {
                 @Override
                 public boolean cumple(Contacto c) {
                     return validador.cumple(c.fechaNacimiento);
+                }
+                @Override
+                public String toString() {
+                    return "fechaNacimiento " + validador.toString();
                 }
             });
         }
@@ -208,12 +231,15 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
          * @return Esta instancia del builder.
          */
         public FiltroBuilder nacidoAntesDe(final LocalDate fecha) {
-            final Filtrator<LocalDate> validador =
-                    ComparableFiltrator.menorQue(fecha);
+            final Filtrator<LocalDate> validador = ComparableFiltrator.menorQue(fecha);
             return and(new Filtrator<Contacto>() {
                 @Override
                 public boolean cumple(Contacto c) {
                     return validador.cumple(c.fechaNacimiento);
+                }
+                @Override
+                public String toString() {
+                    return "fechaNacimiento " + validador.toString();
                 }
             });
         }
@@ -226,12 +252,15 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
          * @return Esta instancia del builder.
          */
         public FiltroBuilder nacidoDespuesDe(final LocalDate fecha) {
-            final Filtrator<LocalDate> validador =
-                    ComparableFiltrator.mayorQue(fecha);
+            final Filtrator<LocalDate> validador = ComparableFiltrator.mayorQue(fecha);
             return and(new Filtrator<Contacto>() {
                 @Override
                 public boolean cumple(Contacto c) {
                     return validador.cumple(c.fechaNacimiento);
+                }
+                @Override
+                public String toString() {
+                    return "fechaNacimiento " + validador.toString();
                 }
             });
         }
@@ -244,12 +273,15 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
          * @return Esta instancia del builder.
          */
         public FiltroBuilder ultimoContactoEn(final LocalDate fecha) {
-            final Filtrator<LocalDate> validador =
-                    ComparableFiltrator.igualA(fecha);
+            final Filtrator<LocalDate> validador = ComparableFiltrator.igualA(fecha);
             return and(new Filtrator<Contacto>() {
                 @Override
                 public boolean cumple(Contacto c) {
                     return validador.cumple(c.fechaUltimoContacto);
+                }
+                @Override
+                public String toString() {
+                    return "fechaUltimoContacto " + validador.toString();
                 }
             });
         }

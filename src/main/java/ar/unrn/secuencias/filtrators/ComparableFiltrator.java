@@ -49,16 +49,19 @@ public abstract class ComparableFiltrator<T extends Comparable<? super T>>
             public boolean cumple(T elemento) {
                 return elemento != null && elemento.compareTo(this.valorReferencia) > 0;
             }
+
+            @Override
+            public String toString() {
+                return "> " + this.valorReferencia;
+            }
         };
     }
 
     /**
-     * Crea un filtrador que evalúa si un elemento es estrictamente menor que el valor de
-     * referencia.
+     * Crea un filtrador que evalúa si un elemento es estrictamente menor que el valor de referencia.
      *
      * @param valor El valor de referencia (límite superior exclusivo).
      * @param <T>   El tipo comparable.
-     *
      * @return Un nuevo {@link Filtrator}.
      */
     public static <T extends Comparable<? super T>> Filtrator<T> menorQue(final T valor) {
@@ -67,16 +70,19 @@ public abstract class ComparableFiltrator<T extends Comparable<? super T>>
             public boolean cumple(T elemento) {
                 return elemento != null && elemento.compareTo(this.valorReferencia) < 0;
             }
+
+            @Override
+            public String toString() {
+                return "< " + this.valorReferencia;
+            }
         };
     }
 
     /**
-     * Crea un filtrador que evalúa si un elemento es comparativamente igual al valor de
-     * referencia.
+     * Crea un filtrador que evalúa si un elemento es comparativamente igual al valor de referencia.
      *
      * @param valor El valor de referencia.
      * @param <T>   El tipo comparable.
-     *
      * @return Un nuevo {@link Filtrator}.
      */
     public static <T extends Comparable<? super T>> Filtrator<T> igualA(final T valor) {
@@ -84,6 +90,11 @@ public abstract class ComparableFiltrator<T extends Comparable<? super T>>
             @Override
             public boolean cumple(T elemento) {
                 return elemento != null && elemento.compareTo(this.valorReferencia) == 0;
+            }
+
+            @Override
+            public String toString() {
+                return "== " + this.valorReferencia;
             }
         };
     }

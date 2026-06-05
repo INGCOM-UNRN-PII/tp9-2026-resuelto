@@ -37,4 +37,9 @@ public class NotFiltrator<T> implements Filtrator<T> {
     public boolean cumple(T elemento) {
         return !filtro.cumple(elemento);
     }
+
+    @Override
+    public String toString() {
+        return "NOT (" + filtro.toString() + ")";
+    }
 }

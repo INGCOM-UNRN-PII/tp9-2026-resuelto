@@ -91,6 +91,11 @@ public class FiltratorBuilder<T> {
                 public boolean cumple(T elemento) {
                     return true;
                 }
+
+                @Override
+                public String toString() {
+                    return "TODOS";
+                }
             };
         }
         return current;

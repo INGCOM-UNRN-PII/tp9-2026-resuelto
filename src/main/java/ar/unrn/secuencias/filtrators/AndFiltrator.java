@@ -40,4 +40,9 @@ public class AndFiltrator<T> implements Filtrator<T> {
     public boolean cumple(T elemento) {
         return filtro1.cumple(elemento) && filtro2.cumple(elemento);
     }
+
+    @Override
+    public String toString() {
+        return "(" + filtro1.toString() + " AND " + filtro2.toString() + ")";
+    }
 }
