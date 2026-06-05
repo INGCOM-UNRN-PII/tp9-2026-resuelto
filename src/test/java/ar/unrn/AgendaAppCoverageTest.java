@@ -27,7 +27,7 @@ class AgendaAppCoverageTest {
         String texto = salida.toString(StandardCharsets.UTF_8);
         assertTrue(texto.contains("DEMOSTRACIÓN AVANZADA: AGENDA UNRN"));
         assertTrue(texto.contains("FIN DE LA DEMOSTRACIÓN"));
-        assertTrue(texto.contains("Búsqueda por Estrategia"));
+        assertTrue(texto.contains("Búsqueda Directa"));
         assertTrue(texto.contains("Memento sobre carga grande"));
 
         Matcher matcher = Pattern.compile("Contactos cargados: (\\d+)").matcher(texto);

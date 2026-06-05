@@ -2,8 +2,8 @@ package ar.unrn.agenda.modelo;
 
 import ar.unrn.agenda.excepciones.DatoInvalidoException;
 import ar.unrn.agenda.patrones.visitor.AgendaVisitor;
+import ar.unrn.secuencias.filtrators.ComparableFiltrator;
 import ar.unrn.secuencias.filtrators.FiltratorBuilder;
-import ar.unrn.secuencias.filtrators.Extractor;
 import ar.unrn.secuencias.interfaces.Filtrator;
 
 import java.time.LocalDate;
@@ -84,12 +84,12 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
      * Builder especializado para construir criterios de filtrado sobre Contactos.
      *
      * <p>Esta clase extiende {@link FiltratorBuilder} para reutilizar la lógica
-     * de composición lógica. Al ser una clase interna, tiene acceso directo a los
-     * campos {@code private} de {@code Contacto}, lo que permite definir filtros
-     * sin necesidad de exponer la estructura interna mediante getters públicos.</p>
+     * de composición lógica. Al ser una clase interna, tiene acceso directo a los campos
+     * {@code private} de {@code Contacto}, definiendo los criterios de comparación
+     * directamente.</p>
      */
     public static class FiltroBuilder extends FiltratorBuilder<Contacto> {
-        
+
         /**
          * Crea una nueva instancia de FiltroBuilder.
          */
@@ -101,151 +101,166 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
          * Filtra contactos cuyo nombre coincide exactamente.
          *
          * @param nombre El nombre a buscar.
+         *
          * @return Esta instancia del builder.
          */
         public FiltroBuilder nombreIgual(final String nombre) {
-            this.igual(new Extractor<Contacto, String>() {
+            final Filtrator<String> validador = ComparableFiltrator.igualA(nombre);
+            return and(new Filtrator<Contacto>() {
                 @Override
-                public String extraer(Contacto c) {
-                    return c.nombre;
+                public boolean cumple(Contacto c) {
+                    return validador.cumple(c.nombre);
                 }
-            }, nombre);
-            return this;
+            });
         }
 
         /**
          * Filtra contactos cuyo nombre contiene la cadena especificada.
          *
          * @param cadena La cadena a buscar (case-insensitive).
+         *
          * @return Esta instancia del builder.
          */
         public FiltroBuilder nombreContiene(final String cadena) {
-            this.and(new Filtrator<Contacto>() {
+            return and(new Filtrator<Contacto>() {
                 @Override
                 public boolean cumple(Contacto c) {
                     return c.nombre.toLowerCase(Locale.ROOT).
                             contains(cadena.toLowerCase(Locale.ROOT));
                 }
             });
-            return this;
         }
 
         /**
          * Filtra contactos cuyo apellido coincide exactamente.
          *
          * @param apellido El apellido a buscar.
+         *
          * @return Esta instancia del builder.
          */
         public FiltroBuilder apellidoIgual(final String apellido) {
-            this.igual(new Extractor<Contacto, String>() {
+            final Filtrator<String> validador = ComparableFiltrator.igualA(apellido);
+            return and(new Filtrator<Contacto>() {
                 @Override
-                public String extraer(Contacto c) {
-                    return c.apellido;
+                public boolean cumple(Contacto c) {
+                    return validador.cumple(c.apellido);
                 }
-            }, apellido);
-            return this;
+            });
         }
 
         /**
          * Filtra contactos cuyo apellido contiene la cadena especificada.
          *
          * @param cadena La cadena a buscar (case-insensitive).
+         *
          * @return Esta instancia del builder.
          */
         public FiltroBuilder apellidoContiene(final String cadena) {
-            this.and(new Filtrator<Contacto>() {
+            return and(new Filtrator<Contacto>() {
                 @Override
                 public boolean cumple(Contacto c) {
                     return c.apellido.toLowerCase(Locale.ROOT).
                             contains(cadena.toLowerCase(Locale.ROOT));
                 }
             });
-            return this;
         }
 
         /**
          * Filtra contactos cuyo email coincide exactamente.
          *
          * @param email El email a buscar.
+         *
          * @return Esta instancia del builder.
          */
         public FiltroBuilder emailIgual(final String email) {
-            this.igual(new Extractor<Contacto, String>() {
+            final Filtrator<String> validador = ComparableFiltrator.igualA(email);
+            return and(new Filtrator<Contacto>() {
                 @Override
-                public String extraer(Contacto c) {
-                    return c.email;
+                public boolean cumple(Contacto c) {
+                    return validador.cumple(c.email);
                 }
-            }, email);
-            return this;
+            });
         }
 
         /**
          * Filtra contactos nacidos en la fecha especificada.
          *
          * @param fecha La fecha de nacimiento exacta.
+         *
          * @return Esta instancia del builder.
          */
         public FiltroBuilder nacidoEn(final LocalDate fecha) {
-            this.igual(new Extractor<Contacto, LocalDate>() {
+            final Filtrator<LocalDate> validador =
+                    ar.unrn.secuencias.filtrators.ComparableFiltrator.igualA(fecha);
+            return and(new Filtrator<Contacto>() {
                 @Override
-                public LocalDate extraer(Contacto c) {
-                    return c.fechaNacimiento;
+                public boolean cumple(Contacto c) {
+                    return validador.cumple(c.fechaNacimiento);
                 }
-            }, fecha);
-            return this;
+            });
         }
 
         /**
          * Filtra contactos nacidos antes de la fecha especificada.
          *
          * @param fecha El límite superior exclusivo.
+         *
          * @return Esta instancia del builder.
          */
         public FiltroBuilder nacidoAntesDe(final LocalDate fecha) {
-            this.and(new Filtrator<Contacto>() {
+            final Filtrator<LocalDate> validador =
+                    ComparableFiltrator.menorQue(fecha);
+            return and(new Filtrator<Contacto>() {
                 @Override
                 public boolean cumple(Contacto c) {
-                    return c.fechaNacimiento.isBefore(fecha);
+                    return validador.cumple(c.fechaNacimiento);
                 }
             });
-            return this;
         }
 
         /**
          * Filtra contactos nacidos después de la fecha especificada.
          *
          * @param fecha El límite inferior exclusivo.
+         *
          * @return Esta instancia del builder.
          */
         public FiltroBuilder nacidoDespuesDe(final LocalDate fecha) {
-            this.and(new Filtrator<Contacto>() {
+            final Filtrator<LocalDate> validador =
+                    ComparableFiltrator.mayorQue(fecha);
+            return and(new Filtrator<Contacto>() {
                 @Override
                 public boolean cumple(Contacto c) {
-                    return c.fechaNacimiento.isAfter(fecha);
+                    return validador.cumple(c.fechaNacimiento);
                 }
             });
-            return this;
         }
 
         /**
          * Filtra contactos cuya fecha de último contacto coincide exactamente.
          *
          * @param fecha La fecha de último contacto exacta.
+         *
          * @return Esta instancia del builder.
          */
         public FiltroBuilder ultimoContactoEn(final LocalDate fecha) {
-            this.igual(new Extractor<Contacto, LocalDate>() {
+            final Filtrator<LocalDate> validador =
+                    ComparableFiltrator.igualA(fecha);
+            return and(new Filtrator<Contacto>() {
                 @Override
-                public LocalDate extraer(Contacto c) {
-                    return c.fechaUltimoContacto;
+                public boolean cumple(Contacto c) {
+                    return validador.cumple(c.fechaUltimoContacto);
                 }
-            }, fecha);
-            return this;
+            });
         }
+
 
         /**
          * Combina el criterio actual con otro mediante un AND lógico.
-         * Sobrescribe el método base para mantener el retorno de tipo específico.
+         * <p>Es necesario sobrescribir este método (usando covarianza de tipos de retorno)
+         * para que devuelva {@code FiltroBuilder} en lugar de {@code FiltratorBuilder<Contacto>}.
+         * Esto permite mantener la fluidez de la API, posibilitando el encadenamiento de 
+         * métodos específicos de esta subclase (ej. {@code and(...).nombreIgual(...)}).</p>
          *
          * @param otro El filtro a combinar.
          * @return Esta instancia del builder.
@@ -258,7 +273,9 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
 
         /**
          * Combina el criterio actual con otro mediante un OR lógico.
-         * Sobrescribe el método base para mantener el retorno de tipo específico.
+         * <p>Es necesario sobrescribir este método (usando covarianza de tipos de retorno)
+         * para que devuelva {@code FiltroBuilder} en lugar de {@code FiltratorBuilder<Contacto>}.
+         * Esto permite mantener la fluidez de la API y seguir encadenando métodos específicos.</p>
          *
          * @param otro El filtro a combinar.
          * @return Esta instancia del builder.
@@ -271,7 +288,9 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
 
         /**
          * Niega el criterio acumulado hasta el momento.
-         * Sobrescribe el método base para mantener el retorno de tipo específico.
+         * <p>Es necesario sobrescribir este método (usando covarianza de tipos de retorno)
+         * para que devuelva {@code FiltroBuilder} en lugar de {@code FiltratorBuilder<Contacto>}.
+         * Esto permite mantener la fluidez de la API y seguir encadenando métodos específicos.</p>
          *
          * @return Esta instancia del builder.
          */
@@ -283,22 +302,13 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
     }
 
     /**
-     * Crea un nuevo {@link FiltroBuilder} para realizar búsquedas avanzadas
-     * sobre contactos de forma fluida.
+     * Crea un nuevo {@link FiltroBuilder} para realizar búsquedas avanzadas sobre
+     * contactos de forma fluida.
      *
      * @return Una nueva instancia de FiltroBuilder.
      */
     public static FiltroBuilder nuevoFiltro() {
         return new FiltroBuilder();
-    }
-
-    /**
-     * Crea un {@link FiltratorBuilder} genérico para tipos {@code Contacto}.
-     *
-     * @return Una instancia de FiltratorBuilder.
-     */
-    public static FiltratorBuilder<Contacto> filtrar() {
-        return FiltratorBuilder.create();
     }
 
     /**
@@ -409,6 +419,7 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
      * Formatea los datos del contacto según una plantilla especificada.
      *
      * @param formato La plantilla con placeholders (ej: "{nombre}").
+     *
      * @return La cadena formateada.
      */
     public String formatear(String formato) {
@@ -426,6 +437,7 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
      * Compara este contacto con otro utilizando el email como clave natural.
      *
      * @param otro El contacto a comparar.
+     *
      * @return Un entero negativo, cero o positivo según el orden lexicográfico.
      */
     @Override

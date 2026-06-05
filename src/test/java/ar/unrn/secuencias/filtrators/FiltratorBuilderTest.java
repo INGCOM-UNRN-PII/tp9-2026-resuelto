@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@DisplayName("Tests para FiltratorBuilder (OO)")
+@DisplayName("Tests para FiltratorBuilder (OO Puro)")
 public class FiltratorBuilderTest {
 
     static class Persona {
@@ -20,53 +20,25 @@ public class FiltratorBuilderTest {
     }
 
     @Test
-    @DisplayName("Debe filtrar por igualdad")
-    void testIgualdad() {
-        Filtrator<Persona> filtro = FiltratorBuilder.<Persona>create()
-                .igual(new Extractor<Persona, String>() {
-                    @Override
-                    public String extraer(Persona p) {
-                        return p.nombre;
-                    }
-                }, "Juan")
-                .build();
-
-        assertTrue(filtro.cumple(new Persona("Juan", 20)));
-        assertFalse(filtro.cumple(new Persona("Pedro", 20)));
-    }
-
-    @Test
-    @DisplayName("Debe filtrar por mayor")
-    void testMayor() {
-        Filtrator<Persona> filtro = FiltratorBuilder.<Persona>create()
-                .mayor(new Extractor<Persona, Integer>() {
-                    @Override
-                    public Integer extraer(Persona p) {
-                        return p.edad;
-                    }
-                }, 18)
-                .build();
-
-        assertTrue(filtro.cumple(new Persona("Juan", 20)));
-        assertFalse(filtro.cumple(new Persona("Nene", 10)));
-    }
-
-    @Test
-    @DisplayName("Debe combinar con AND por defecto")
+    @DisplayName("Debe combinar con AND por defecto (usando clases anónimas)")
     void testAndDefault() {
+        Filtrator<Persona> nombreJuan = new Filtrator<Persona>() {
+            @Override
+            public boolean cumple(Persona p) {
+                return p.nombre.equals("Juan");
+            }
+        };
+
+        Filtrator<Persona> mayor18 = new Filtrator<Persona>() {
+            @Override
+            public boolean cumple(Persona p) {
+                return p.edad > 18;
+            }
+        };
+
         Filtrator<Persona> filtro = FiltratorBuilder.<Persona>create()
-                .igual(new Extractor<Persona, String>() {
-                    @Override
-                    public String extraer(Persona p) {
-                        return p.nombre;
-                    }
-                }, "Juan")
-                .mayor(new Extractor<Persona, Integer>() {
-                    @Override
-                    public Integer extraer(Persona p) {
-                        return p.edad;
-                    }
-                }, 18)
+                .and(nombreJuan)
+                .and(mayor18)
                 .build();
 
         assertTrue(filtro.cumple(new Persona("Juan", 20)));
@@ -77,13 +49,15 @@ public class FiltratorBuilderTest {
     @Test
     @DisplayName("Debe negar con NOT")
     void testNot() {
+        Filtrator<Persona> nombreJuan = new Filtrator<Persona>() {
+            @Override
+            public boolean cumple(Persona p) {
+                return p.nombre.equals("Juan");
+            }
+        };
+
         Filtrator<Persona> filtro = FiltratorBuilder.<Persona>create()
-                .igual(new Extractor<Persona, String>() {
-                    @Override
-                    public String extraer(Persona p) {
-                        return p.nombre;
-                    }
-                }, "Juan")
+                .and(nombreJuan)
                 .not()
                 .build();
 
@@ -94,20 +68,24 @@ public class FiltratorBuilderTest {
     @Test
     @DisplayName("Debe soportar composición manual (OR)")
     void testOrManual() {
+        Filtrator<Persona> nombreJuan = new Filtrator<Persona>() {
+            @Override
+            public boolean cumple(Persona p) {
+                return p.nombre.equals("Juan");
+            }
+        };
+
+        Filtrator<Persona> nombrePedro = new Filtrator<Persona>() {
+            @Override
+            public boolean cumple(Persona p) {
+                return p.nombre.equals("Pedro");
+            }
+        };
+
         FiltratorBuilder<Persona> builder = FiltratorBuilder.create();
         Filtrator<Persona> filtro = builder
-                .igual(new Extractor<Persona, String>() {
-                    @Override
-                    public String extraer(Persona p) {
-                        return p.nombre;
-                    }
-                }, "Juan")
-                .or(new EqualFiltrator<>(new Extractor<Persona, String>() {
-                    @Override
-                    public String extraer(Persona p) {
-                        return p.nombre;
-                    }
-                }, "Pedro"))
+                .and(nombreJuan)
+                .or(nombrePedro)
                 .build();
 
         assertTrue(filtro.cumple(new Persona("Juan", 20)));

@@ -2,27 +2,19 @@ package ar.unrn;
 
 import ar.unrn.agenda.modelo.Agenda;
 import ar.unrn.agenda.modelo.Contacto;
+import ar.unrn.agenda.modelo.ContactoCodec;
 import ar.unrn.agenda.modelo.Grupo;
 import ar.unrn.agenda.patrones.adapter.RepositorioAdapter;
-import ar.unrn.agenda.patrones.strategy.BusquedaEmailStrategy;
-import ar.unrn.agenda.patrones.strategy.BusquedaStrategy;
 import ar.unrn.secuencias.base.decorator.FiltrableDecorador;
 import ar.unrn.secuencias.base.decorator.OrdenableDecorator;
 import ar.unrn.secuencias.base.decorator.SetDecorador;
-import ar.unrn.secuencias.filtrators.AndFiltrator;
-import ar.unrn.secuencias.filtrators.NotFiltrator;
 import ar.unrn.secuencias.interfaces.Filtrator;
 import ar.unrn.secuencias.memento.ArregloPersistente;
-import ar.unrn.secuencias.memento.ElementoCodec;
 import ar.unrn.secuencias.memento.InMemoryMementoStorage;
 
-import java.io.DataInput;
-import java.io.DataOutput;
-import java.io.IOException;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
 
 /**
  * Aplicación de demostración para el sistema de Agenda.
@@ -36,7 +28,6 @@ public class AgendaApp {
     private static final int CONTACTOS_MASIVOS = 20000;
     private static final DateTimeFormatter FORMATO_FECHA =
             DateTimeFormatter.ofPattern("dd/MM/yyyy");
-    private static final String SEPARADOR_CODEC = "\u001F";
 
     /**
      * Punto de entrada principal de la aplicación.
@@ -136,19 +127,14 @@ public class AgendaApp {
         // indexable)
         FiltrableDecorador<Contacto> filtrable = new FiltrableDecorador<>(motorBase);
 
-        Filtrator<Contacto> apellidoPerez = Contacto.nuevoFiltro().apellidoIgual("Perez").build();
-
-        Filtrator<Contacto> nacidoAntesDe1990 = new Filtrator<Contacto>() {
-            @Override
-            public boolean cumple(Contacto c) {
-                return c.formatear("{nacimiento}").endsWith("1985") ||
-                        c.formatear("{nacimiento}").endsWith("1988");
-            }
-        };
-
         // Composición: (Apellido Perez) AND (Nacido en 1985 o 1988)
-        Filtrator<Contacto> criterioCombinado = new ar.unrn.secuencias.filtrators.AndFiltrator<>(apellidoPerez,
-                nacidoAntesDe1990);
+        Filtrator<Contacto> criterioCombinado = Contacto.nuevoFiltro()
+                .apellidoIgual("Perez")
+                .and(Contacto.nuevoFiltro()
+                        .nacidoEn(LocalDate.of(1985, 3, 10))
+                        .or(Contacto.nuevoFiltro().nacidoEn(LocalDate.of(1988, 8, 20)).build())
+                        .build())
+                .build();
 
         System.out.println("Buscando contactos con Apellido 'Perez' " +
                 "AND (Nacidos en 1985 o 1988):");
@@ -231,44 +217,15 @@ public class AgendaApp {
         System.out.println(" ¿Está Carlos (Hoja directa) en la raíz? " +
                 (contactosOrganizados.contiene(carlos) ? "Sí" : "No"));
 
-        // 6. Patrón Strategy
-        System.out.println("\n--- 5. Búsqueda por Estrategia (Pattern Strategy) ---");
-        BusquedaStrategy estrategiaEmail = new BusquedaEmailStrategy();
-        System.out.println("Buscando 'ana@test.com' usando BusquedaEmailStrategy:");
-        for (Contacto c : agenda.buscar("ana@test.com", estrategiaEmail)) {
+        // 6. Demostración de búsqueda directa
+        System.out.println("\n--- 5. Búsqueda Directa (reemplaza a Strategy) ---");
+        System.out.println("Buscando 'ana@test.com' usando filtro:");
+        for (Contacto c : agenda.buscar(Contacto.nuevoFiltro().emailIgual("ana@test.com").build())) {
             System.out.println(" [S] " + c.toString());
         }
 
         System.out.println("\n==================================================");
         System.out.println("      FIN DE LA DEMOSTRACIÓN                      ");
         System.out.println("==================================================");
-    }
-
-    private static final class ContactoCodec implements ElementoCodec<Contacto> {
-
-        @Override
-        public void escribir(Contacto valor, DataOutput out) throws IOException {
-            out.writeUTF(valor.formatear(
-                    "{nombre}" + SEPARADOR_CODEC +
-                            "{apellido}" + SEPARADOR_CODEC +
-                            "{email}" + SEPARADOR_CODEC +
-                            "{nacimiento}"
-            ));
-        }
-
-        @Override
-        public Contacto leer(DataInput in) throws IOException {
-            String serializado = in.readUTF();
-            String[] partes = serializado.split(SEPARADOR_CODEC, -1);
-            if (partes.length != 4) {
-                throw new IOException("Formato de Contacto inválido.");
-            }
-            try {
-                LocalDate nacimiento = LocalDate.parse(partes[3], FORMATO_FECHA);
-                return new Contacto(partes[0], partes[1], partes[2], nacimiento);
-            } catch (DateTimeParseException e) {
-                throw new IOException("Fecha de nacimiento inválida.", e);
-            }
-        }
     }
 }

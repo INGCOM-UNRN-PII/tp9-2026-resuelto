@@ -15,20 +15,14 @@ public class ExhaustiveFiltratorTest {
     @Test
     @DisplayName("Null Safety: Filtradores deben manejar elementos nulos")
     void testNullSafety() {
-        Extractor<String, Integer> largoExtractor = new Extractor<String, Integer>() {
+        Filtrator<String> largoIgual5 = new Filtrator<String>() {
             @Override
-            public Integer extraer(String s) {
-                return s.length();
+            public boolean cumple(String s) {
+                return s != null && s.length() == 5;
             }
         };
 
-        Filtrator<String> igual = new EqualFiltrator<>(largoExtractor, 5);
-        Filtrator<String> mayor = new GreaterFiltrator<>(largoExtractor, 5);
-        Filtrator<String> menor = new LessFiltrator<>(largoExtractor, 5);
-
-        assertFalse(igual.cumple(null), "EqualFiltrator debe retornar false para null");
-        assertFalse(mayor.cumple(null), "GreaterFiltrator debe retornar false para null");
-        assertFalse(menor.cumple(null), "LessFiltrator debe retornar false para null");
+        assertFalse(largoIgual5.cumple(null), "Filtrator debe retornar false para null");
     }
 
     @Test
@@ -39,16 +33,20 @@ public class ExhaustiveFiltratorTest {
             int v;
             Item(int v) { this.v = v; }
         }
-        
-        Extractor<Item, Integer> ext = new Extractor<Item, Integer>() {
-            @Override public Integer extraer(Item i) { return i.v; }
-        };
 
         // Construcción manual siguiendo la estructura: (v > 10 AND v < 20) OR (v == 5 AND NOT v < 0)
-        Filtrator<Item> vMayor10 = new GreaterFiltrator<>(ext, 10);
-        Filtrator<Item> vMenor20 = new LessFiltrator<>(ext, 20);
-        Filtrator<Item> vIgual5 = new EqualFiltrator<>(ext, 5);
-        Filtrator<Item> vMenor0 = new LessFiltrator<>(ext, 0);
+        Filtrator<Item> vMayor10 = new Filtrator<Item>() {
+            @Override public boolean cumple(Item i) { return i != null && i.v > 10; }
+        };
+        Filtrator<Item> vMenor20 = new Filtrator<Item>() {
+            @Override public boolean cumple(Item i) { return i != null && i.v < 20; }
+        };
+        Filtrator<Item> vIgual5 = new Filtrator<Item>() {
+            @Override public boolean cumple(Item i) { return i != null && i.v == 5; }
+        };
+        Filtrator<Item> vMenor0 = new Filtrator<Item>() {
+            @Override public boolean cumple(Item i) { return i != null && i.v < 0; }
+        };
 
         Filtrator<Item> parte1 = new AndFiltrator<>(vMayor10, vMenor20);
         Filtrator<Item> parte2 = new AndFiltrator<>(vIgual5, new NotFiltrator<>(vMenor0));
@@ -92,23 +90,6 @@ public class ExhaustiveFiltratorTest {
         
         assertFalse(notEmail.cumple(c));
         assertTrue(notEmail.cumple(new Contacto("A", "B", "otro@test.com", nac)));
-    }
-
-    @Test
-    @DisplayName("Greater/Less Filtrator: Diferentes tipos Comparables")
-    void testComparableTypes() {
-        Extractor<String, String> self = new Extractor<String, String>() {
-            @Override public String extraer(String s) { return s; }
-        };
-
-        Filtrator<String> alfabetico = new GreaterFiltrator<>(self, "M");
-        assertTrue(alfabetico.cumple("Z"));
-        assertFalse(alfabetico.cumple("A"));
-        assertFalse(alfabetico.cumple("M"));
-
-        Filtrator<String> menorAlfabetico = new LessFiltrator<>(self, "M");
-        assertTrue(menorAlfabetico.cumple("A"));
-        assertFalse(menorAlfabetico.cumple("Z"));
     }
 
     @Test

@@ -7,7 +7,6 @@ import ar.unrn.agenda.patrones.adapter.RepositorioAdapter;
 import ar.unrn.agenda.patrones.command.AgregarContactoCommand;
 import ar.unrn.agenda.patrones.factory.AgendaFactory;
 import ar.unrn.agenda.patrones.observer.ConsoleLoggerObserver;
-import ar.unrn.agenda.patrones.strategy.BusquedaEmailStrategy;
 import ar.unrn.agenda.patrones.visitor.ReporteTextoVisitor;
 import ar.unrn.secuencias.base.ArregloDinamico;
 import ar.unrn.secuencias.base.decorator.OrdenableDecorator;
@@ -80,23 +79,21 @@ public class PatronesTest {
     }
 
     @Test
-    @DisplayName("Strategy: Intercambio de algoritmos de búsqueda")
-    void testStrategy() {
+    @DisplayName("Búsqueda Directa: Reemplaza a Strategy usando Filtros")
+    void testBusquedaDirecta() {
         Agenda agenda = new Agenda();
         Contacto c = new Contacto("Test", "User", "test@strategy.com",
                 LocalDate.now(ZoneId.systemDefault()),
                 LocalDate.now(ZoneId.systemDefault()));
         agenda.agregarContacto(c);
 
-        Iterable<Contacto> r1 = agenda.buscar("test@strategy.com",
-                new BusquedaEmailStrategy());
+        Iterable<Contacto> r1 = agenda.buscar(Contacto.nuevoFiltro().emailIgual("test@strategy.com").build());
         java.util.Iterator<Contacto> it1 = r1.iterator();
         assertTrue(it1.hasNext());
         assertEquals(c, it1.next());
         assertFalse(it1.hasNext());
 
-        Iterable<Contacto> r2 = agenda.buscar("inexistente",
-                new BusquedaEmailStrategy());
+        Iterable<Contacto> r2 = agenda.buscar(Contacto.nuevoFiltro().emailIgual("inexistente").build());
         assertFalse(r2.iterator().hasNext());
     }
 
