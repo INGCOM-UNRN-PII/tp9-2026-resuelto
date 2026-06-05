@@ -2,7 +2,6 @@ package ar.unrn;
 
 import ar.unrn.agenda.modelo.Agenda;
 import ar.unrn.agenda.modelo.Contacto;
-import ar.unrn.agenda.modelo.ContactoCodec;
 import ar.unrn.agenda.modelo.Grupo;
 import ar.unrn.agenda.patrones.adapter.RepositorioAdapter;
 import ar.unrn.secuencias.base.decorator.FiltrableDecorador;
@@ -44,7 +43,7 @@ public class AgendaApp {
         // 1. Motor persistente + Decoradores (Set/Ordenable)
         ArregloPersistente<Contacto> motorBase = new ArregloPersistente<>(
                 new InMemoryMementoStorage(),
-                new ContactoCodec()
+                Contacto.codec()
         );
         SetDecorador<Contacto> decoradorSet = new SetDecorador<>(motorBase);
         OrdenableDecorator<Contacto> motorOrdenable =

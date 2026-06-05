@@ -5,10 +5,15 @@ import ar.unrn.agenda.patrones.visitor.AgendaVisitor;
 import ar.unrn.secuencias.filtrators.ComparableFiltrator;
 import ar.unrn.secuencias.filtrators.FiltratorBuilder;
 import ar.unrn.secuencias.interfaces.Filtrator;
+import ar.unrn.secuencias.memento.ElementoCodec;
 
+import java.io.DataInput;
+import java.io.DataOutput;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.Comparator;
 import java.util.Locale;
 import java.util.Objects;
@@ -334,13 +339,58 @@ public class Contacto implements ContactoComposite, Comparable<Contacto> {
     }
 
     /**
-     * Crea un nuevo {@link FiltroBuilder} para realizar búsquedas avanzadas sobre
-     * contactos de forma fluida.
+     * Crea un nuevo {@link FiltroBuilder} para realizar búsquedas avanzadas
+     * sobre contactos de forma fluida.
      *
      * @return Una nueva instancia de FiltroBuilder.
      */
     public static FiltroBuilder nuevoFiltro() {
         return new FiltroBuilder();
+    }
+
+    /**
+     * Provee un codificador/decodificador (Codec) para objetos de tipo Contacto
+     * implementado como una clase anónima interna. Esto simplifica la extracción
+     * de los atributos privados del contacto durante la serialización.
+     *
+     * @return una instancia de {@link ElementoCodec} configurada para Contacto.
+     */
+    public static ElementoCodec<Contacto> codec() {
+        return new ElementoCodec<Contacto>() {
+            private static final String SEPARADOR_CODEC = "::";
+            private static final DateTimeFormatter FORMATO_FECHA =
+                    DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+            @Override
+            public void escribir(Contacto valor, DataOutput out) throws IOException {
+                if (valor == null) {
+                    throw new IOException("No se puede serializar un contacto nulo.");
+                }
+                out.writeUTF(
+                        valor.nombre + SEPARADOR_CODEC +
+                        valor.apellido + SEPARADOR_CODEC +
+                        valor.email + SEPARADOR_CODEC +
+                        valor.fechaNacimiento.format(FORMATO_FECHA)
+                );
+            }
+
+            @Override
+            public Contacto leer(DataInput in) throws IOException {
+                String serializado = in.readUTF();
+                String[] partes = serializado.split(SEPARADOR_CODEC, -1);
+
+                if (partes.length < 4) {
+                    throw new IOException("Formato de contacto inválido en disco: " + serializado);
+                }
+
+                try {
+                    LocalDate nac = LocalDate.parse(partes[3], FORMATO_FECHA);
+                    return new Contacto(partes[0], partes[1], partes[2], nac, LocalDate.now(ZoneId.systemDefault()));
+                } catch (DateTimeParseException e) {
+                    throw new IOException("Error al parsear fecha de contacto: " + partes[3], e);
+                }
+            }
+        };
     }
 
     /**
