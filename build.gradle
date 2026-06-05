@@ -49,9 +49,6 @@ javadoc {
 
 application {
     mainClass = 'ar.unrn.AgendaApp'
-    applicationDefaultJvmArgs = [
-            "-XX:StartFlightRecording=duration=60s,settings=profile"
-    ]
 }
 
 run {
